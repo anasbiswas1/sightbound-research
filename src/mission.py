@@ -1,0 +1,282 @@
+"""Mission loop (plan v2, Algorithm 2) and the local check-or-decline baseline B8.
+
+Every method flies the same mission through the same harness: the same gate, sensing model, procedures, charges,
+energy model and risk ledger. A check is paid before it is flown (its charge depends only on its class and declared
+horizon), its record is written with the observed result, and an unconfirmed result sends control back to the policy.
+Task legs and check approaches are dispatched only through the gate. What was flown is scored at the end by the
+independent truth scorer.
+
+Policies:
+    sightbound   plan the whole remaining mission (greedy or exact planner), fly it, replan after any unconfirmed result
+    B3           the same greedy planner with a fixed equal risk share per needed support
+    B8           tasks in list order; for each, check its premises just before use (no extension, no look-ahead) or
+                 decline; an adaptation of AMV-Guard's per-action check-or-abstain rule to this harness
+"""
+from __future__ import annotations
+
+import math
+import time
+from dataclasses import dataclass, field
+from typing import Callable, Dict, List, Optional
+
+import numpy as np
+
+import config
+import sensing
+import truth
+from gate import gate
+from ledger import EvidenceRecord, Ledger, RiskLedger
+from planner_greedy import _build, plan_greedy
+from planning import (Instance, MissionState, Plan, build_instance, fixed_support_action, option_of,
+                      record_for_check, task_leg, validate)
+from planner_cpsat import plan_cpsat
+
+
+def plan_exact(inst: Instance, time_limit_s: float = config.CPSAT_TIME_LIMIT_S,
+               workers: int = config.CPSAT_WORKERS) -> Plan:
+    """CP-SAT warm-started with the greedy plan; the greedy plan is kept if CP-SAT returns nothing better."""
+    g = plan_greedy(inst)
+    c = plan_cpsat(inst, time_limit_s, workers, hint=g)
+    if c.status in ("optimal", "feasible") and (c.value, -c.energy_used, -c.risk_ppm) >= \
+            (g.value, -g.energy_used, -g.risk_ppm):
+        c.meta["greedy"] = (g.value, g.energy_used, g.risk_ppm)
+        return c
+    g.meta["cpsat_status"] = c.status
+    g.solver = "greedy-fallback"
+    return g
+from rules import Leg
+from seeds import rng
+from sites import FRAME, Site
+from tasks import Mission
+
+HMAC_KEY = b"sightbound-harness-key-v1"
+
+
+@dataclass
+class Result:
+    method: str
+    alpha: float
+    site_id: str
+    mission_id: str
+    n_tasks: int
+    weight_total: int
+    weight_done: int = 0
+    tasks_done: List[int] = field(default_factory=list)
+    energy_used: int = 0
+    risk_spent: float = 0.0
+    n_checks: int = 0
+    n_confirmed: int = 0
+    n_contradicted: int = 0
+    n_unknown: int = 0
+    n_fixed_used: int = 0
+    n_plans: int = 0
+    n_gate_refusals: int = 0
+    n_invalid_plans: int = 0
+    plan_time_s: float = 0.0
+    failed: bool = False
+    violations: int = 0
+    stranded: bool = False
+    executed: List[Leg] = field(default_factory=list)
+    log: List[dict] = field(default_factory=list)
+
+    def row(self) -> Dict[str, object]:
+        d = {k: v for k, v in self.__dict__.items() if k not in ("executed", "log", "tasks_done")}
+        d["tasks_done"] = ",".join(map(str, self.tasks_done))
+        return d
+
+
+def new_state(site: Site, mission: Mission, alpha: float) -> MissionState:
+    L = Ledger(HMAC_KEY)
+    for pid, op in mission.operator.items():          # operator hazards are on record from the start
+        if op["result"] != "confirmed":
+            L.add(EvidenceRecord(f"op:{pid}", pid, tuple(site.predicates[pid].box.as_list()), FRAME,
+                                 float(op["t_f"]), "contradicted", "operator", 0.0, 1, "operator", 0.0))
+    return MissionState(0, site.launch, int(config.BATTERY_E0), set(), set(), L, RiskLedger(alpha),
+                        [n for n in mission.notes])
+
+
+def _observe(site: Site, mission: Mission, pid: str, t_obs: int, proc, sense_ns: str, miss_scale: float = 1.0) -> str:
+    g = rng(sense_ns, "obs", mission.mission_id, pid, t_obs, proc.proc)
+    v = float(g.uniform(*config.VISIBILITY_RANGE))
+    miss = min(1.0, proc.miss(v) * miss_scale)
+    return sensing.observe(g, site.truth(pid, float(t_obs)), miss)
+
+
+def execute(plan: Plan, inst: Instance, site: Site, mission: Mission, st: MissionState, res: Result,
+            sense_ns: str, miss_scale: float = 1.0) -> str:
+    """Fly the plan's stops in order. Returns "done", "replan" (a check was not confirmed) or "refused"."""
+    first_use = {}
+    for i, s in enumerate(plan.stops):
+        for q, sup in s.supports.items():
+            if sup.startswith("F:") and q not in first_use:
+                first_use[q] = i
+    prev = "START"
+    for i, s in enumerate(plan.stops):
+        n = inst.node(s.key)
+        arrive = st.t + inst.tt[(prev, s.key)]
+        assert s.t >= arrive, "plan starts a stop before the drone can arrive"
+        st.energy -= inst.te[(prev, s.key)] + int(config.ENERGY_PER_S_HOVER * (s.t - arrive))
+        for q, idx in first_use.items():
+            if idx == i:
+                rid = fixed_support_action(inst, site, st.ledger, st.risk, q, plan.fixed_end[q], f"{res.n_plans}.{i}")
+                if rid:
+                    res.n_fixed_used += 1
+                    res.log.append({"event": "fixed", "rid": rid, "pid": q, "end": plan.fixed_end[q]})
+        if n.kind == "check":
+            o = option_of(n, s.proc)
+            leg = o.procedure.approach_leg(float(s.t), f"approach:{n.pid}:{res.n_checks}")
+            d = gate(leg, site, st.ledger, st.risk)
+            if not d.allowed:
+                res.n_gate_refusals += 1
+                res.log.append({"event": "gate_refused", "leg": leg.leg_id, "why": d.reason, "missing": d.missing})
+                st.t = s.t
+                return "refused"
+            rid = f"chk:{n.pid}:{res.n_checks}"
+            st.risk.debit(rid, s.charge_ppm * config.CHARGE_UNIT)
+            res.executed.append(leg)
+            t_obs = s.t + o.obs_off
+            result = _observe(site, mission, n.pid, t_obs, o.procedure, sense_ns, miss_scale)
+            st.ledger.add(record_for_check(n.pid, rid, site, t_obs, result, o.procedure, s.horizon,
+                                           s.charge_ppm * config.CHARGE_UNIT))
+            res.n_checks += 1
+            res.n_confirmed += result == "confirmed"
+            res.n_contradicted += result == "contradicted"
+            res.n_unknown += result == "unknown"
+            res.log.append({"event": "check", "pid": n.pid, "proc": s.proc, "t_obs": t_obs, "h": s.horizon,
+                            "result": result, "charge": s.charge_ppm * config.CHARGE_UNIT})
+            st.energy -= o.energy
+            st.t, st.xy = s.t + o.dur, n.xy_out
+            prev = s.key
+            if result != "confirmed":
+                return "replan"
+        else:
+            leg = task_leg(inst, n, s.t)
+            d = gate(leg, site, st.ledger, st.risk)
+            if not d.allowed:
+                res.n_gate_refusals += 1
+                res.log.append({"event": "gate_refused", "leg": leg.leg_id, "why": d.reason, "missing": d.missing})
+                st.t = s.t
+                return "refused"
+            res.executed.append(leg)
+            st.done.add(n.task)
+            res.tasks_done.append(n.task)
+            res.weight_done += n.weight
+            res.log.append({"event": "task", "task": n.task, "cand": n.cand, "s": s.t, "e": s.t + n.dur})
+            st.energy -= n.energy
+            st.t, st.xy = s.t + n.dur, n.xy_out
+            prev = s.key
+    return "done"
+
+
+def _finish(site: Site, st: MissionState, res: Result) -> Result:
+    d = math.hypot(st.xy[0] - site.launch[0], st.xy[1] - site.launch[1])
+    st.energy -= int(math.ceil(d * config.ENERGY_PER_M - 1e-9)) + int(math.ceil(
+        config.ENERGY_PER_S_HOVER * config.TRANSIT_ALT_M / config.VERT_SPEED_MS - 1e-9))
+    res.stranded = st.energy < 0
+    res.energy_used = int(config.BATTERY_E0 - st.energy)
+    res.risk_spent = st.risk.spent
+    v = truth.score(res.executed, site)
+    res.violations = len(v)
+    res.failed = len(v) > 0
+    return res
+
+
+def _expire(mission: Mission, st: MissionState):
+    for t in mission.tasks:
+        if t.j not in st.done and t.deadline < st.t:
+            st.abandoned.add(t.j)
+
+
+def run_sightbound(site: Site, mission: Mission, alpha: float, bounds: Dict[str, float],
+                   planner: Callable[[Instance], Plan] = plan_greedy, method: str = "SB",
+                   sense_ns: str = config.NS_DEV, share: bool = False, check_plans: bool = True,
+                   lam_scale: float = 1.0, miss_scale: float = 1.0, max_plans: int = 40) -> Result:
+    st = new_state(site, mission, alpha)
+    res = Result(method, alpha, site.site_id, mission.mission_id, len(mission.tasks),
+                 sum(t.weight for t in mission.tasks))
+    share_cap = None
+    if share:                                              # B3: equal fixed shares over the needed supports
+        inst0 = build_instance(site, mission, st, bounds, lam_scale=lam_scale)
+        needed = {q for n in inst0.nodes if n.kind == "task" and n.cand == 0 for q in n.req}
+        share_cap = int(math.floor(alpha / config.CHARGE_UNIT / max(1, len(needed))))
+    while res.n_plans < max_plans:
+        _expire(mission, st)
+        inst = build_instance(site, mission, st, bounds, lam_scale=lam_scale)
+        inst.share_cap_ppm = share_cap
+        t0 = time.time()
+        plan = planner(inst)
+        res.plan_time_s += time.time() - t0
+        res.n_plans += 1
+        if plan.status == "infeasible" or not plan.tasks():
+            break
+        if check_plans:
+            v = validate(inst, plan, site, st.ledger, st.risk)
+            if not v["ok"]:
+                res.n_invalid_plans += 1
+                res.log.append({"event": "invalid_plan", "why": v["why"]})
+                break
+        out = execute(plan, inst, site, mission, st, res, sense_ns, miss_scale)
+        if out == "done" and len(st.done) + len(st.abandoned) >= len(mission.tasks):
+            break
+    return _finish(site, st, res)
+
+
+def run_b8(site: Site, mission: Mission, alpha: float, bounds: Dict[str, float], sense_ns: str = config.NS_DEV,
+           check_plans: bool = True, lam_scale: float = 1.0, miss_scale: float = 1.0,
+           reuse: bool = False) -> Result:
+    """Local check-or-decline: tasks in list order; for each candidate leg, plan only that leg's checks, flown just
+    before use with the shortest horizon; fly it if the remaining budget and reserve allow, else decline.
+    reuse=True (B8r, a stronger variant): a still-confirmed earlier record may be extended when that is cheaper than a
+    new check; the policy stays local (one leg at a time, no look-ahead)."""
+    st = new_state(site, mission, alpha)
+    res = Result("B8r" if reuse else "B8", alpha, site.site_id, mission.mission_id, len(mission.tasks),
+                 sum(t.weight for t in mission.tasks))
+    for task in sorted(mission.tasks, key=lambda t: (t.release, t.j)):
+        tried = set()
+        while task.j not in st.done:
+            _expire(mission, st)
+            if task.j in st.abandoned:
+                break
+            inst = build_instance(site, mission, st, bounds, lam_scale=lam_scale)
+            inst.no_extension = not reuse
+            cands = [n for n in inst.nodes if n.kind == "task" and n.task == task.j and n.cand not in tried
+                     and n.value > 0]
+            if not cands:
+                break
+            n = min(cands, key=lambda n: n.cand)
+            tried.add(n.cand)
+            t0 = time.time()
+            plan = _build(inst, [n.key], {}, {q: 1 for q in inst.lam})
+            res.plan_time_s += time.time() - t0
+            res.n_plans += 1
+            if plan is None or plan.status == "infeasible":
+                continue
+            if check_plans:
+                v = validate(inst, plan, site, st.ledger, st.risk)
+                if not v["ok"]:
+                    res.n_invalid_plans += 1
+                    res.log.append({"event": "invalid_plan", "why": v["why"]})
+                    continue
+            execute(plan, inst, site, mission, st, res, sense_ns, miss_scale)
+    return _finish(site, st, res)
+
+
+METHODS = ("SB", "B3", "B8", "B8r")
+
+
+def run_method(name: str, site: Site, mission: Mission, alpha: float, bounds: Dict[str, float],
+               time_limit_s: float = 20.0, workers: int = 2, **kw) -> Result:
+    """One mission with one method: SB (greedy), SB-exact (CP-SAT warm-started with greedy), B3, B8 or B8r."""
+    if name == "SB":
+        return run_sightbound(site, mission, alpha, bounds, **kw)
+    if name == "SB-exact":
+        from functools import partial
+        return run_sightbound(site, mission, alpha, bounds, method="SB-exact",
+                              planner=partial(plan_exact, time_limit_s=time_limit_s, workers=workers), **kw)
+    if name == "B3":
+        return run_sightbound(site, mission, alpha, bounds, method="B3", share=True, **kw)
+    if name == "B8":
+        return run_b8(site, mission, alpha, bounds, **kw)
+    if name == "B8r":
+        return run_b8(site, mission, alpha, bounds, reuse=True, **kw)
+    raise KeyError(name)

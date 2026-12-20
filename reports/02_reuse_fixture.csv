@@ -1,0 +1,10 @@
+alpha,second_use_s,planner,legs_kept,checks,risk,check_times_s,expected_legs,expected_checks,expected_risk,pass
+0.01,840,greedy,1,1,0.006,180,1,1,0.006,True
+0.01,840,cpsat,1,1,0.006,180,1,1,0.006,True
+0.01,840,enum,1,1,0.006,180,1,1,0.006,True
+0.02,840,greedy,2,2,0.012,180;780,2,2,0.012,True
+0.02,840,cpsat,2,2,0.012,180;780,2,2,0.012,True
+0.02,840,enum,2,2,0.012,180;780,2,2,0.012,True
+0.01,420,greedy,2,1,0.006,180,2,1,0.006,True
+0.01,420,cpsat,2,1,0.006,180,2,1,0.006,True
+0.01,420,enum,2,1,0.006,180,2,1,0.006,True

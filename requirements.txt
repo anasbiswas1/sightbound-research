@@ -3,3 +3,4 @@ pandas
 scipy
 pytest
 nbformat
+ortools==9.15.6755

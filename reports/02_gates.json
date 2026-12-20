@@ -1,0 +1,20 @@
+{
+  "G1_reuse_fixture": true,
+  "G1_cpsat_matches_enumeration": true,
+  "tiny_cpsat_proven_optimal": 28,
+  "tiny_instances": 30,
+  "G1_value_at_least_B8_at_alpha_0.05": true,
+  "value_diff_vs_B8_at_alpha_0.05": 1.0266666666666666,
+  "value_diff_se": 0.17208984352105783,
+  "invalid_plans": 0,
+  "gate_refusals": 0,
+  "missions_over_budget": 0,
+  "G1": true,
+  "exact_subset_proposal": {
+    "planner": "CP-SAT warm-started with the greedy plan, 10 s per plan",
+    "measured_wall_s_per_mission": 12.1,
+    "proposal": "A0, A1 and A5 at alpha = 0.05, 300 missions each",
+    "estimated_hours": 3.0,
+    "note": "final choice is fixed in the preregistration (notebook 04)"
+  }
+}

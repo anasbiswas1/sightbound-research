@@ -19,7 +19,7 @@ TESTS = REPO_DIR / "tests"
 DATA = REPO_DIR / "data"                 # gitignored: large run stores
 
 # ---------------------------------------------------------------- versions
-SUITE_VERSION = 1                        # notebook 01: definitions, ledger, gate, sensing model, truth scorer
+SUITE_VERSION = 2                        # 1: notebook 01 definitions; 2: notebook 02 missions, procedures, planners
 
 # ---------------------------------------------------------------- site and predicate types (plan v2, Section 4.1)
 PREDICATE_TYPES = ("pad_clear", "corridor_clear", "no_cable", "roof_safe")
@@ -29,9 +29,9 @@ SAFE_TRANSIT_ALT_M = 60.0                # transit altitude above every modelled
 
 # Change envelope A2: rho_c(h) = min(1, LAMBDA_MAX[c] * h), h in seconds. A true predicate turns false at most at this
 # rate; the simulator draws each site's own rate at or below it (stress tests in notebook 07 go above it on purpose).
-LAMBDA_MAX = {                           # per second
-    "pad_clear": 2.0e-4,                 # vehicles and people on pads: about 0.7% per minute at most
-    "corridor_clear": 1.0e-4,            # cranes, lifts, scaffolding
+LAMBDA_MAX = {                           # per second (amendment 1: pad and corridor values lowered from 2e-4 and 1e-4)
+    "pad_clear": 5.0e-5,                 # vehicles and people on pads: at most 0.3% per minute
+    "corridor_clear": 2.0e-5,            # cranes, lifts, scaffolding: at most 0.12% per minute
     "no_cable": 1.0e-6,                  # cables rarely appear within a mission
     "roof_safe": 5.0e-6,                 # roof works
 }
@@ -66,6 +66,31 @@ ENERGY_PER_S_HOVER = 2.0                 # per second of hover
 RESERVE_FACTOR = 1.2                     # contingency energy = 1.2 x return-to-launch energy from the point
 WAIT_MAX_S = 30.0                        # bounded wait allowed at any point before the next leg
 MAX_RETRIES = 2                          # substitute attempts per task
+
+# ---------------------------------------------------------------- missions (notebook 02, amendment 1)
+TRANSIT_ALT_M = 65.0                     # all transit flown here; above every modelled box (corridor tops at 55 m)
+VERT_SPEED_MS = 3.0                      # descent and climb speed
+VIEW_HOVER_S = 8.0                       # one look
+PAIR_MOVE_S = 2.0                        # move between the two views of a paired procedure
+DROP_S = 10.0                            # delivery at a pad
+ROOF_HOLD_S = 20.0                       # roof inspection hold
+PASS_SPEED_MS = 5.0                      # low inspection pass speed
+BATTERY_E0 = 6000.0                      # energy units at take-off
+TASKS_PER_MISSION = (3, 8)
+RELEASE_SPAN_S = 900.0                   # task release times drawn in [0, RELEASE_SPAN_S]
+WINDOW_S = 300.0                         # a task may start up to WINDOW_S after its release
+OPERATOR_T_F = -600.0                    # operator survey (cables and roofs) signed 10 minutes before take-off
+OPERATOR_TYPES = ("no_cable", "roof_safe")
+CHECK_COPIES = 2                         # at most two planned checks of one predicate per plan
+CHARGE_UNIT = 1e-6                       # planners work in integer parts per million of risk
+PRIOR_FALSE = {"pad_clear": 0.10, "corridor_clear": 0.05, "no_cable": 0.03, "roof_safe": 0.05}
+NOTE_CLEAR_P_FALSE = 0.03                # planning prior after a note saying "clear" (hint only, never support)
+NOTE_BLOCKED_P_FALSE = 0.80              # planning prior after a note saying "blocked"
+CONTRADICTED_P_FALSE = 0.90              # planning prior right after the drone's own contradicted check (then decays
+                                         # at the clearing rate)
+MIN_P_OK = 0.25                          # a candidate leg whose predicates all hold with prior below this is not tried
+CPSAT_TIME_LIMIT_S = 60.0
+CPSAT_WORKERS = 8
 
 # ---------------------------------------------------------------- study grid (plan v2, Sections 6 and 7)
 ALPHAS = (0.01, 0.02, 0.05, 0.10)
