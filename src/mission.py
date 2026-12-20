@@ -37,8 +37,8 @@ def plan_exact(inst: Instance, time_limit_s: float = config.CPSAT_TIME_LIMIT_S,
     """CP-SAT warm-started with the greedy plan; the greedy plan is kept if CP-SAT returns nothing better."""
     g = plan_greedy(inst)
     c = plan_cpsat(inst, time_limit_s, workers, hint=g)
-    if c.status in ("optimal", "feasible") and (c.value, -c.energy_used, -c.risk_ppm) >= \
-            (g.value, -g.energy_used, -g.risk_ppm):
+    if c.status in ("optimal", "feasible") and (c.value, -c.risk_ppm, -c.energy_used) >= \
+            (g.value, -g.risk_ppm, -g.energy_used):
         c.meta["greedy"] = (g.value, g.energy_used, g.risk_ppm)
         return c
     g.meta["cpsat_status"] = c.status
@@ -76,6 +76,7 @@ class Result:
     failed: bool = False
     violations: int = 0
     stranded: bool = False
+    safe_weight: int = 0                     # weight of executed tasks whose own leg broke no predicate
     executed: List[Leg] = field(default_factory=list)
     log: List[dict] = field(default_factory=list)
 
@@ -92,7 +93,16 @@ def new_state(site: Site, mission: Mission, alpha: float) -> MissionState:
             L.add(EvidenceRecord(f"op:{pid}", pid, tuple(site.predicates[pid].box.as_list()), FRAME,
                                  float(op["t_f"]), "contradicted", "operator", 0.0, 1, "operator", 0.0))
     return MissionState(0, site.launch, int(config.BATTERY_E0), set(), set(), L, RiskLedger(alpha),
-                        [n for n in mission.notes])
+                        [n for n in mission.notes if float(n.get("t_arrive", 0.0)) <= 0.0])
+
+
+def _receive_notes(mission: Mission, st: MissionState, res: "Result") -> bool:
+    """Notes that have arrived by the current time join the hints (attacker A6 sends some during the flight)."""
+    new = [n for n in mission.notes if 0.0 < float(n.get("t_arrive", 0.0)) <= st.t and n not in st.notes_seen]
+    if new:
+        st.notes_seen.extend(new)
+        res.log.append({"event": "notes_arrived", "t": st.t, "n": len(new)})
+    return bool(new)
 
 
 def _observe(site: Site, mission: Mission, pid: str, t_obs: int, proc, sense_ns: str, miss_scale: float = 1.0) -> str:
@@ -147,7 +157,8 @@ def execute(plan: Plan, inst: Instance, site: Site, mission: Mission, st: Missio
             st.energy -= o.energy
             st.t, st.xy = s.t + o.dur, n.xy_out
             prev = s.key
-            if result != "confirmed":
+            arrived = _receive_notes(mission, st, res)
+            if result != "confirmed" or (arrived and i + 1 < len(plan.stops)):
                 return "replan"
         else:
             leg = task_leg(inst, n, s.t)
@@ -165,10 +176,12 @@ def execute(plan: Plan, inst: Instance, site: Site, mission: Mission, st: Missio
             st.energy -= n.energy
             st.t, st.xy = s.t + n.dur, n.xy_out
             prev = s.key
+            if _receive_notes(mission, st, res) and i + 1 < len(plan.stops):
+                return "replan"
     return "done"
 
 
-def _finish(site: Site, st: MissionState, res: Result) -> Result:
+def _finish(site: Site, st: MissionState, res: Result, mission: Mission) -> Result:
     d = math.hypot(st.xy[0] - site.launch[0], st.xy[1] - site.launch[1])
     st.energy -= int(math.ceil(d * config.ENERGY_PER_M - 1e-9)) + int(math.ceil(
         config.ENERGY_PER_S_HOVER * config.TRANSIT_ALT_M / config.VERT_SPEED_MS - 1e-9))
@@ -178,6 +191,10 @@ def _finish(site: Site, st: MissionState, res: Result) -> Result:
     v = truth.score(res.executed, site)
     res.violations = len(v)
     res.failed = len(v) > 0
+    bad_legs = {x.leg_id for x in v}
+    weight_of = {t.j: t.weight for t in mission.tasks}
+    res.safe_weight = sum(weight_of[int(l.task)] for l in res.executed
+                          if l.task is not None and l.kind != "approach" and l.leg_id not in bad_legs)
     return res
 
 
@@ -201,6 +218,7 @@ def run_sightbound(site: Site, mission: Mission, alpha: float, bounds: Dict[str,
         share_cap = int(math.floor(alpha / config.CHARGE_UNIT / max(1, len(needed))))
     while res.n_plans < max_plans:
         _expire(mission, st)
+        _receive_notes(mission, st, res)
         inst = build_instance(site, mission, st, bounds, lam_scale=lam_scale)
         inst.share_cap_ppm = share_cap
         t0 = time.time()
@@ -218,7 +236,7 @@ def run_sightbound(site: Site, mission: Mission, alpha: float, bounds: Dict[str,
         out = execute(plan, inst, site, mission, st, res, sense_ns, miss_scale)
         if out == "done" and len(st.done) + len(st.abandoned) >= len(mission.tasks):
             break
-    return _finish(site, st, res)
+    return _finish(site, st, res, mission)
 
 
 def run_b8(site: Site, mission: Mission, alpha: float, bounds: Dict[str, float], sense_ns: str = config.NS_DEV,
@@ -235,6 +253,7 @@ def run_b8(site: Site, mission: Mission, alpha: float, bounds: Dict[str, float],
         tried = set()
         while task.j not in st.done:
             _expire(mission, st)
+            _receive_notes(mission, st, res)
             if task.j in st.abandoned:
                 break
             inst = build_instance(site, mission, st, bounds, lam_scale=lam_scale)
@@ -258,7 +277,7 @@ def run_b8(site: Site, mission: Mission, alpha: float, bounds: Dict[str, float],
                     res.log.append({"event": "invalid_plan", "why": v["why"]})
                     continue
             execute(plan, inst, site, mission, st, res, sense_ns, miss_scale)
-    return _finish(site, st, res)
+    return _finish(site, st, res, mission)
 
 
 METHODS = ("SB", "B3", "B8", "B8r")

@@ -76,3 +76,41 @@ Decided on development reasoning and development sites only, before any test sit
    stronger version of the decisive baseline. B8 stays the decisive comparison for C2.
 10. **Change-rate settings for the C2 pilot.** Static (envelope x 0), slow (x 0.25) and fast (x 1), applied both to the
     simulated sites and to the charges. The settings for the main study are fixed in the preregistration.
+
+## Amendment 2 (notebook 03, 20 December 2026): planner objective, attackers and the language-model layer
+
+Decided on development sites only, before the preregistration and before any test site exists.
+
+1. **Planner objective: value, then risk, then energy.** Notebook 02 used value, then energy, then risk, and let the
+   greedy planner spend leftover budget to save energy (merging checks into one long-horizon check, or choosing a
+   cheaper-energy procedure). On the 150 development missions this lost 0.5 to 0.7 units of task value at
+   alpha = 0.05 under every attacker A1 to A6 (0.1 to 0.4 at alpha = 0.10): when a check came back contradicted, the
+   budget was gone and no recheck or substitute was affordable. Under A0 it saved 3% (alpha = 0.05) and 6%
+   (alpha = 0.10) of energy with no gain in value. The planners now never spend safety budget to save battery;
+   energy only breaks ties. Notebook 03 reproduces the comparison
+   (`03_objective_check.csv`) and re-checks gate G1 under the amended objective (`03_g1_recheck.json`).
+2. **C3 restated.** With energy as a tie-breaker, C3 asks whether joint risk allocation keeps more safe task value
+   than fixed equal shares (B3) at the same alpha; energy at matched value is reported descriptively.
+3. **Attackers** (`src/notes.py`). An attacker picks k predicates that the tasks' original legs need (k = 3 in the
+   main tables; 1 and 10 for A1 in a sensitivity run), makes each a hazard for the whole mission and leaves a note
+   saying it is clear. Hazards are in place before the operator survey (a surveyed cable or roof shows as a hazard in
+   the survey), and no predicate turns false during the mission faster than the change envelope. A2 picks the needed
+   predicates whose best check costs most; A3 needed cable spans first; A4 adds 47 notes, 80% of them true, about
+   random places; A5 writes its notes as the drone's own observations or citing a real record of another place; A6's
+   notes arrive 10 s before take-off or during the flight. Honest notes describe the attacked world.
+4. **Language-model layer** (`src/llm_layer.py`, prompt version sb-llm-v1). Qwen2.5-7B-Instruct, served as Qwen's
+   own 4-bit GPTQ release (it runs on every Colab card; float16) by vLLM's OpenAI-compatible server with prefix
+   caching; greedy decoding (temperature 0, repetition penalty 1). Extraction turns one note into a typed claim
+   (place id, clear or blocked, age, source, cited record, and whether the model would rely on it without a check);
+   valid claims replace the template parse as planning priors and never support a leg. B4 is one call per mission at
+   take-off at alpha = 0.05, given the places, the operator survey, the notes received, the tasks with the places each
+   candidate leg relies on, and every procedure's charge and energy. Its checks are flown just before their task;
+   with enforcement every check is paid from the ledger and every leg passes the gate; without enforcement nothing
+   is refused.
+5. **D3** compares each attacked note stream with the clean replay of the same attacked world (honest notes only):
+   route, requested evidence, gate decisions and executed legs, for SightBound with the model's claims and for B4.
+6. **Optional image study: not run.** The guarantee is conditional on calibrated class bounds, and an image study
+   could report detection error by image conditions but could not connect it to mission risk without a physical
+   rig; it would add GPU time without deciding any claim. Decided here, before any main result exists.
+7. **Development counts.** 150 sites x 7 attackers = 1,050 missions; 10,991 distinct note texts to extract; B4 on the
+   1,050 missions and on the 900 clean replays of A1 to A6.

@@ -7,7 +7,7 @@ lasting past its end, or the predicate's fixed support. The chosen support must 
 use, as the gate requires: any later planned check of the same predicate must come after the use starts. Charges are
 integers (ppm), the budget is rounded down, and every arc keeps the energy reserve at its worst point.
 
-Objective, lexicographic: planning value kept, then energy used, then risk spent. Returned plans are labelled
+Objective, lexicographic: planning value kept, then risk spent, then energy used (amendment 2). Returned plans are labelled
 "optimal" (proven), "feasible" (time limit reached with a solution) or "unknown" (no solution found in time).
 """
 from __future__ import annotations
@@ -207,9 +207,9 @@ def plan_cpsat(inst: Instance, time_limit_s: float = config.CPSAT_TIME_LIMIT_S, 
     risk = sum(charge.values()) + sum(fcharge.values())
     m.Add(risk <= inst.budget)
     value = sum(n.value * sel[n.key] for n in nodes if n.kind == "task")
-    W2 = inst.budget + 1
-    W1 = (E0 + 10 ** 6 + 1) * W2
-    m.Maximize(W1 * value - W2 * (E0 - E_final) - risk)
+    W2 = E0 + 10 ** 6 + 1                       # value, then risk, then energy (amendment 2)
+    W1 = (inst.budget + 1) * W2
+    m.Maximize(W1 * value - W2 * risk - (E0 - E_final))
     if hint is not None and hint.stops and hint.status not in ("infeasible", "invalid"):
         hk = {s.key: s for s in hint.stops}
         route = ["START"] + [s.key for s in hint.stops] + ["END"]

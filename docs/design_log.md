@@ -26,3 +26,8 @@ Build notes that do not change the plan. Changes to plan v2 are recorded in `ame
   baselines B3, B8 and B8r; the reuse fixture, CP-SAT against enumeration on tiny instances, the development pilot,
   risk needed per mission, a change-rate pilot, the solver benchmark and full missions with the exact planner. CPU,
   no model calls. Amendment 1 records the decisions.
+- Notebook 03 (20 December 2026): attackers and note text, the language-model layer (prompts, parsers, cache,
+  vLLM server), SightBound with the model's claims, B4 with and without enforcement, D3 on development data; the
+  objective check and the G1 re-check behind amendment 2; G2; the model revision, vLLM version and prompt version
+  frozen in `docs/frozen_llm.json`. GPU (one 7B model in 4 bits): about 11,000 extraction calls of about 600 tokens,
+  most of them sharing a cached site prefix, and 1,950 B4 calls of about 1,500 tokens.

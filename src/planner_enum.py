@@ -5,9 +5,9 @@ It enumerates every choice of task candidates, number of checks per predicate, p
 For a fixed route the support of every use follows from the gate's rule (the latest record of the predicate at the
 start of use: the last planned check of it earlier in the route, else its fixed support), so what is left is timing.
 The timing of each route is solved exactly as a small integer program with SciPy's HiGHS solver, independently of
-CP-SAT: start times, declared horizons and fixed-support ends, minimising energy and then risk under the windows, the
-horizon caps, the budget and the reserve on every arc. The best plan over all routes, by value, then energy, then
-risk, is the reference that CP-SAT must match.
+CP-SAT: start times, declared horizons and fixed-support ends, minimising risk and then energy under the windows, the
+horizon caps, the budget and the reserve on every arc. The best plan over all routes, by value, then risk, then
+energy, is the reference that CP-SAT must match.
 """
 from __future__ import annotations
 
@@ -145,10 +145,10 @@ def _time_route(inst: Instance, seq: List[Tuple[str, str]]) -> Optional[Plan]:
     A.append(risk_c.copy())
     lo.append(-np.inf)
     up.append(inst.budget - risk_const)
-    # objective: energy used (through t_last) then risk
-    W2 = inst.budget + 1
-    cobj = risk_c.copy()
-    cobj[n - 1] += W2 * HOVER
+    # objective: risk, then energy used (energy depends on the last start time only)
+    W2 = inst.E0 + 10 ** 6 + 1
+    cobj = W2 * risk_c.copy()
+    cobj[n - 1] += HOVER
     best = None
     for combo in itertools.product(*window_sets):
         A2, lo2, up2 = list(A), list(lo), list(up)
@@ -196,7 +196,7 @@ def plan_enum(inst: Instance, max_items: int = 7) -> Plan:
         copies[q].sort(key=lambda k: inst.node(k).copy)
     best = Plan([], {})
     evaluate(inst, best)
-    best_key = (0, -best.energy_used, 0)
+    best_key = (0, 0, -best.energy_used)
     task_choices = [[None] + ks for ks in tasks.values()]
     preds = sorted(copies)
     for tsel in itertools.product(*task_choices):
@@ -225,7 +225,7 @@ def plan_enum(inst: Instance, max_items: int = 7) -> Plan:
                     p = _time_route(inst, seq)
                     if p is None:
                         continue
-                    key = (p.value, -p.energy_used, -p.risk_ppm)
+                    key = (p.value, -p.risk_ppm, -p.energy_used)
                     if key > best_key:
                         best, best_key = p, key
     best.solver = "enum"

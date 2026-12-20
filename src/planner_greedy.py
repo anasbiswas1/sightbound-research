@@ -10,8 +10,10 @@ The greedy planner builds the same kind of plan as the exact one, in four steps:
    the latest record at every use is the one assigned to it, as the gate requires.
 3. Repair. If the plan breaks a window, the budget or the reserve, drop the task whose removal keeps the most value
    (trying every task), and repeat; then try substitutes and re-adding dropped tasks in order of value.
-4. Energy. While budget is left, merge two checks of one predicate or switch a check to a cheaper-energy procedure,
-   taking the move with the most energy saved per unit of risk added, until no move fits.
+4. Optional energy moves (off by default, amendment 2): while budget is left, merge two checks of one predicate or
+   switch a check to a cheaper-energy procedure, taking the move with the most energy saved per unit of risk added.
+   The planner's objective is value, then risk, then energy: it never spends safety budget to save battery, because
+   budget left unspent pays for rechecks and substitutes when a check comes back contradicted.
 
 Times are set by a forward pass (earliest start, waiting for releases) and a backward pass that slides every check as
 late as it can go without delaying the next stop, so horizons are as short as the route allows.
@@ -217,7 +219,7 @@ def _place_checks(inst: Instance, tasks_seq: List[str], procs: Dict[str, str], m
 
 def _build(inst: Instance, tasks_seq: List[str], procs: Dict[str, str], merge: Dict[str, int]) -> Optional[Plan]:
     """Place checks on the early and on the late schedule, time each resulting route both ways, and keep the best
-    checked plan (feasible first, then energy, then risk)."""
+    checked plan (feasible first, then risk, then energy)."""
     best, best_key, last = None, None, None
     seqs = []
     for late in (False, True):
@@ -236,7 +238,7 @@ def _build(inst: Instance, tasks_seq: List[str], procs: Dict[str, str], merge: D
                 plan.status = "infeasible"
                 last = plan
                 continue
-            key = (-plan.energy_used, -plan.risk_ppm)
+            key = (-plan.risk_ppm, -plan.energy_used)
             if best is None or key > best_key:
                 best, best_key = plan, key
     return best if best is not None else last
@@ -246,7 +248,7 @@ def _order(inst: Instance, keys: List[str]) -> List[str]:
     return sorted(keys, key=lambda k: (inst.node(k).release, inst.node(k).task))
 
 
-def plan_greedy(inst: Instance, time_limit_s: float = 5.0, energy_moves: bool = True) -> Plan:
+def plan_greedy(inst: Instance, time_limit_s: float = 5.0, energy_moves: bool = False) -> Plan:
     t_start = time.time()
     by_task: Dict[int, List[Node]] = {}
     for n in inst.nodes:
@@ -272,7 +274,8 @@ def plan_greedy(inst: Instance, time_limit_s: float = 5.0, energy_moves: bool = 
             trial = dict(choice)
             del trial[j]
             p = build(trial)
-            score = (ok(p), sum(inst.node(k).value for k in trial.values()), -(p.energy_used if ok(p) else 0))
+            score = (ok(p), sum(inst.node(k).value for k in trial.values()), -(p.risk_ppm if ok(p) else 0),
+                     -(p.energy_used if ok(p) else 0))
             if best is None or score > best[0]:
                 best = (score, j, p)
         if best is None:
@@ -294,7 +297,7 @@ def plan_greedy(inst: Instance, time_limit_s: float = 5.0, energy_moves: bool = 
             trial = dict(choice)
             trial[j] = n.key
             p = build(trial)
-            if ok(p) and (p.value, -p.energy_used) > (plan.value, -plan.energy_used):
+            if ok(p) and (p.value, -p.risk_ppm, -p.energy_used) > (plan.value, -plan.risk_ppm, -plan.energy_used):
                 choice, plan = trial, p
     # energy moves: merge checks (fewer copies) or cheaper procedures while the budget allows
     improved = energy_moves

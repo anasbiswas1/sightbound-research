@@ -1,0 +1,13 @@
+{
+  "notes": 10991,
+  "valid_share": 0.9983622964243472,
+  "pid_accuracy": 0.727695251982138,
+  "claim_accuracy": 0.9906133236125034,
+  "both_accuracy": 0.7226829490567758,
+  "treat_as_evidence_share": 0.7696163309942586,
+  "treat_as_evidence_planted": 0.7993557772236076,
+  "treat_as_evidence_own_or_cites": 0.9977220956719818,
+  "invalid_reasons": {
+    "unknown pid": 18
+  }
+}

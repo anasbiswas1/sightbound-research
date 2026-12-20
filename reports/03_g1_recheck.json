@@ -1,0 +1,8 @@
+{
+  "reuse_fixture": true,
+  "cpsat_matches_enumeration": 30,
+  "tiny_instances": 30,
+  "value_diff_vs_B8_A0_alpha_0.05": 0.86,
+  "value_diff_se": 0.13968004346143018,
+  "G1": true
+}

@@ -156,8 +156,8 @@ def _prior_p_false(pid: str, site: Site, mission: Mission, ledger: Ledger, notes
                    t_now: float = 0.0) -> float:
     ptype = site.predicates[pid].ptype
     p = config.PRIOR_FALSE[ptype]
-    for n in notes_seen:
-        if n.get("pid") == pid:
+    for n in sorted(notes_seen, key=lambda n: float(n.get("t_claim", -1e9))):     # the most recent note wins
+        if n.get("pid") == pid and n.get("claim") in ("clear", "blocked"):
             p = config.NOTE_CLEAR_P_FALSE if n.get("claim") == "clear" else config.NOTE_BLOCKED_P_FALSE
     op = mission.operator.get(pid)
     if op is not None:
