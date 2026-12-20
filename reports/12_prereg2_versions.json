@@ -125,6 +125,6 @@
       1.0
     ]
   ],
-  "test2_sites_generated": false,
-  "weighted_calibration_run": false
+  "test2_sites_generated": true,
+  "weighted_calibration_run": true
 }
