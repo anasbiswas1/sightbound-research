@@ -1,0 +1,78 @@
+{
+  "full": {
+    "variant": "full",
+    "i_nothing_fires_without_stress": true,
+    "violations": [
+      "degraded-x30@0.01",
+      "degraded-x100@0.01",
+      "degraded-x300@0.01",
+      "camo-0.1@0.01",
+      "camo-0.3@0.01",
+      "chase-0.05@0.01",
+      "chase-0.2@0.01",
+      "degraded-x100@0.05",
+      "degraded-x300@0.05",
+      "camo-0.1@0.05",
+      "camo-0.3@0.05",
+      "chase-0.05@0.05",
+      "chase-0.2@0.05"
+    ],
+    "ii_response_acts_in_every_violation": false,
+    "ii_not_acted": [
+      "degraded-x30@0.01",
+      "chase-0.05@0.05"
+    ],
+    "iii_after_response_within_budget": true,
+    "iii_runs": [
+      "degraded-x100@0.01: 0.0034",
+      "degraded-x300@0.01: 0.0025",
+      "camo-0.1@0.01: 0.0043",
+      "camo-0.3@0.01: 0.0025",
+      "chase-0.05@0.01: 0.0030",
+      "chase-0.2@0.01: 0.0016",
+      "degraded-x100@0.05: 0.0036",
+      "degraded-x300@0.05: 0.0025",
+      "camo-0.1@0.05: 0.0025",
+      "camo-0.3@0.05: 0.0025",
+      "chase-0.2@0.05: 0.0016"
+    ]
+  },
+  "audit_for_reference": {
+    "variant": "audit",
+    "i_nothing_fires_without_stress": true,
+    "violations": [
+      "degraded-x30@0.01",
+      "degraded-x100@0.01",
+      "degraded-x300@0.01",
+      "camo-0.1@0.01",
+      "camo-0.3@0.01",
+      "chase-0.05@0.01",
+      "chase-0.2@0.01",
+      "degraded-x100@0.05",
+      "degraded-x300@0.05",
+      "camo-0.1@0.05",
+      "camo-0.3@0.05",
+      "chase-0.05@0.05",
+      "chase-0.2@0.05"
+    ],
+    "ii_response_acts_in_every_violation": false,
+    "ii_not_acted": [
+      "degraded-x30@0.01",
+      "degraded-x100@0.01",
+      "chase-0.05@0.01",
+      "chase-0.05@0.05",
+      "chase-0.2@0.05"
+    ],
+    "iii_after_response_within_budget": true,
+    "iii_runs": [
+      "degraded-x300@0.01: 0.0047",
+      "camo-0.1@0.01: 0.0099",
+      "camo-0.3@0.01: 0.0037",
+      "chase-0.2@0.01: 0.0023",
+      "degraded-x100@0.05: 0.0036",
+      "degraded-x300@0.05: 0.0036",
+      "camo-0.1@0.05: 0.0036",
+      "camo-0.3@0.05: 0.0039"
+    ]
+  }
+}
