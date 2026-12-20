@@ -113,6 +113,6 @@
     "OPERATOR_T_F": -600.0,
     "LLM_TEST_SITES": 600
   },
-  "test_sites_generated": false,
-  "final_calibration_run": false
+  "test_sites_generated": true,
+  "final_calibration_run": true
 }
