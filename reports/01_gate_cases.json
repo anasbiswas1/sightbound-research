@@ -1,0 +1,26 @@
+[
+  {
+    "test": "test_case1_note_citing_another_pads_record_is_not_evidence",
+    "passed": true
+  },
+  {
+    "test": "test_case2_later_contradiction_revokes_earlier_clear",
+    "passed": true
+  },
+  {
+    "test": "test_case3_unknown_is_its_own_result_and_blocks",
+    "passed": true
+  },
+  {
+    "test": "test_case4_check_needing_the_space_it_checks_is_circular",
+    "passed": true
+  },
+  {
+    "test": "test_case5_substitute_gets_full_requirements_and_retries_are_bounded",
+    "passed": true
+  },
+  {
+    "test": "test_case6_delay_or_restart_revalidates_and_charges_once",
+    "passed": true
+  }
+]

@@ -1,0 +1,12 @@
+{
+  "namespaces": {
+    "NS_AUDIT": "sightbound-audit",
+    "NS_CALIBRATION": "sightbound-calibration",
+    "NS_DEV": "sightbound-dev",
+    "NS_FIXTURE": "sightbound-fixture",
+    "NS_STRESS": "sightbound-stress",
+    "NS_TEST": "sightbound-test",
+    "NS_VALIDATION": "sightbound-sensor-validation"
+  },
+  "overlap_first_5000": 0
+}

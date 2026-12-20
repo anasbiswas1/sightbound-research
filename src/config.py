@@ -19,7 +19,7 @@ TESTS = REPO_DIR / "tests"
 DATA = REPO_DIR / "data"                 # gitignored: large run stores
 
 # ---------------------------------------------------------------- versions
-SUITE_VERSION = 0                        # notebook 00: layout and configuration only
+SUITE_VERSION = 1                        # notebook 01: definitions, ledger, gate, sensing model, truth scorer
 
 # ---------------------------------------------------------------- site and predicate types (plan v2, Section 4.1)
 PREDICATE_TYPES = ("pad_clear", "corridor_clear", "no_cable", "roof_safe")
