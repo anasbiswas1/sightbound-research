@@ -172,3 +172,16 @@ def test_change_test_expects_what_the_planner_charged_per_type():
     assert abs(one["expected"] - per["expected"]) < 1e-12              # a dict with the same scale changes nothing
     big = monitor.change_tests(au, {"pad_clear": 1e4}, 0.001)[0]
     assert big["expected"] > one["expected"] and not big["alarm"]
+
+
+# ---------------------------------------------------------------- amendment 8: the thin audit
+def test_thin_audit_changes_only_the_audit_and_keeps_a_subset_of_its_draws():
+    import runner
+    b = runner.Block("x", "SB", "A1", 0.01, 0, 10)
+    assert "__au" not in b.key                                     # default audit: the same key as before
+    t = runner.Block("x", "SB", "A1", 0.01, 0, 10, audit_share=config.THIN_AUDIT_SHARE)
+    assert "__au0.02" in t.key and t.key != b.key
+    us = [float(seeds.rng(config.NS_AUDIT, "x", "A1", 0.01, i, k).random()) for i in range(200) for k in range(5)]
+    thin = {j for j, u in enumerate(us) if u < config.THIN_AUDIT_SHARE}
+    full = {j for j, u in enumerate(us) if u < config.AUDIT_SHARE}
+    assert thin <= full and 0 < len(thin) < len(full)

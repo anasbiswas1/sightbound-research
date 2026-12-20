@@ -144,3 +144,6 @@ CHASE_STAY_S = 900                       # and left in place this long
 # ---------------------------------------------------------------- incident response (amendment 7, docs/preregistration_3.md)
 NS_STRESS3 = "sightbound-stress-3"       # generated only after docs/preregistration_3.md is committed
 STRESS3_MISSIONS = 2000
+# ---------------------------------------------------------------- thin audit (amendment 8, docs/preregistration_4.md)
+NS_STRESS4 = "sightbound-stress-4"       # generated only after docs/preregistration_4.md is committed
+THIN_AUDIT_SHARE = 0.02                  # 2 checks in 100 audited instead of 10 in 100

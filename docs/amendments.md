@@ -270,3 +270,24 @@ notebook 14.
    confirmed checks; `monitor.py`; new `study3.py`). With the incident response off and no per-type scale, notebook 14,
    Stage 2, found two blocks of notebook 06 and two stress-2 runs of notebook 13 (missions and monitor decisions)
    identical.
+
+## Amendment 8 (after notebook 15, development data only): the full monitor with a thin audit
+
+The results of notebooks 05 to 15 are final and unchanged. This amendment adds one test of the frozen full monitor of
+amendment 7 (`docs/preregistration_4.md`), on stress sites in a namespace never used before.
+
+1. **Why.** In notebook 15 the audit tests caught every world that broke the budget, so the test never needed the
+   incident response for the job it was built for: acting when the audits are too slow. Audits are ground-truth
+   inspections and can be expensive, so a fleet may audit far fewer checks than 10 in 100.
+2. **The change.** Only the audit share: 2 checks in 100 instead of 10 in 100 (`config.THIN_AUDIT_SHARE`), fixed as one
+   fifth of the audit before any run and not tuned. The thinner audit keeps a subset of the same audit draws
+   (`runner.Block.audit_share`). The monitor, its levels and both responses are those of amendment 7.
+3. **Development check (notebook 16, Stage 4; development sites, 2,000 missions per run, A1, the usage-weighted bounds
+   of notebook 12).** With the thin audit, the audit response alone never acted in four worlds that broke the budget
+   (degraded sensor x100 at a 1% budget, 3.15% of missions failed; mild check-aware adversary at 1%, 2.4%, and at 5%,
+   6.9%; strong check-aware adversary at 1%, 9.85%) and acted late in another (degraded sensor x300 at 1%: block 13,
+   5.55% over the whole run). The full monitor responded in every world that broke the budget; after its first response
+   the 95% upper limit stayed at or below the budget in every run (0.16% to 3.3%), and at a 1% budget no world ended
+   above 1.1% over the whole run.
+4. **Code.** Additive (`config.py`, `runner.py`, `monitor.py`, `study3.py`): with the default audit share every block
+   key, mission and monitor decision is unchanged, which notebook 16, Stage 2, checks against notebooks 06 and 15.

@@ -32,8 +32,9 @@ SHOW = ["alpha", "condition", "variant", "fper", "safe_value", "first_response_e
 
 def run_stress(variants: Dict[str, dict], bounds: Dict[str, float], out_dir: Path, n: int, namespace: str,
                processes: int, worlds=study2.STRESS2, alphas=study2.STRESS2_ALPHAS,
-               log=print) -> Tuple[pd.DataFrame, pd.DataFrame, Dict[str, list]]:
-    """Every world x budget x variant as one monitored sequence of n missions (SightBound, attacker A1)."""
+               log=print, audit_share: float = 0.0) -> Tuple[pd.DataFrame, pd.DataFrame, Dict[str, list]]:
+    """Every world x budget x variant as one monitored sequence of n missions (SightBound, attacker A1); audit_share
+    0 keeps the audit of amendment 6 (amendment 8 flies a thinner one)."""
     rows, eps, looks_all = [], [], {}
     t0 = time.time()
     for a in alphas:
@@ -42,7 +43,8 @@ def run_stress(variants: Dict[str, dict], bounds: Dict[str, float], out_dir: Pat
                 kw = dict(kw)
                 respond = kw.pop("respond")
                 m, au, looks = monitor.run_sequence(name, "SB", "A1", a, bounds, st, ms, respond, out_dir, n=n,
-                                                    namespace=namespace, processes=processes, **kw)
+                                                    namespace=namespace, processes=processes,
+                                                    audit_share=audit_share, **kw)
                 rows.append({"alpha": a, "variant": vname, **monitor.summarise(name, respond, a, m, looks)})
                 looks_all[f"{name}|{a}|{vname}"] = looks
                 acted = {lk["epoch"]: lk.get("acted", "") for lk in looks}

@@ -83,3 +83,14 @@ Build notes that do not change the plan. Changes to plan v2 are recorded in `ame
   works on development sites only; amendment 7 records the incident response, its development iterations and its
   development results; `docs/preregistration_3.md` fixes the stress-3 test on fresh sites. The throwaway offline copy
   was recreated for the offline checks of notebooks 14 and 15 and is deleted again when they end.
+- Notebook 14 (20 December 2026): high-memory CPU runtime. Stage 2 found two blocks of notebook 06 and two stress-2
+  runs of notebook 13 identical with the new code; the development record equalled the numbers amendment 7 quotes
+  (112 runs).
+- Notebook 15 (20 December 2026): the stress-3 runs (eight worlds, two budgets, three monitors, 2,000 missions each)
+  on a high-memory CPU runtime, as fixed in `docs/preregistration_3.md`; the frozen files matched their hashes. The
+  throwaway offline copy was deleted when the offline checks ended.
+- Thin-audit test (20 December 2026, after notebook 15). Asked to keep going until the work is as strong as it can be.
+  Notebook 15 never needed the incident response, because the audits caught every broken world. Amendment 8 and
+  `docs/preregistration_4.md` test the same full monitor with 2 checks in 100 audited; notebook 16 runs the development
+  check on development sites, commits the freeze (nb16a) and then flies the stress-4 sites (nb16b). The throwaway
+  offline copy was recreated for its offline check and is deleted again when it ends.

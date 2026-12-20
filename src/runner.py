@@ -46,6 +46,7 @@ class Block:
                                                # the envelope the planner charges (0 = same as rate)
     namespace: str = config.NS_TEST
     rate_by_type: str = ""                     # amendment 7: JSON {fact type: change-envelope scale}, at least `rate`
+    audit_share: float = 0.0                   # amendment 8: share of checks audited (0 = config.AUDIT_SHARE)
 
     @property
     def key(self) -> str:
@@ -54,6 +55,7 @@ class Block:
                 f"{'__s' + hashlib.sha1(self.stress.encode()).hexdigest()[:8] if self.stress else ''}"
                 f"{'__tr' + str(self.truth_rate) if self.truth_rate else ''}"
                 f"{'__rt' + hashlib.sha1(self.rate_by_type.encode()).hexdigest()[:8] if self.rate_by_type else ''}"
+                f"{'__au' + str(self.audit_share) if self.audit_share else ''}"
                 f"__{self.first}-{self.last}")
 
 
@@ -127,7 +129,7 @@ def _one(args) -> Tuple[dict, List[dict]]:
     if b.method in ("SB", "SB-exact"):
         for n_chk, e in enumerate(x for x in r.log if x["event"] == "check"):
             u = float(rng(config.NS_AUDIT, b.label, b.attacker, b.alpha, i, n_chk).random())
-            if u >= config.AUDIT_SHARE:
+            if u >= (b.audit_share or config.AUDIT_SHARE):        # a thinner audit keeps a subset of the same draws
                 continue
             p = s2.predicates[e["pid"]]
             audit.append({"label": b.label, "method": b.method, "attacker": b.attacker, "alpha": b.alpha,

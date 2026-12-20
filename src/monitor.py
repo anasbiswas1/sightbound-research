@@ -26,7 +26,8 @@ that would have covered them: the Garwood upper limit of its x_t incidents over 
 confirmed checks of type t in the same stretch, at the same level, divided by the type's envelope. The planner charges
 at least that for type t from the next epoch on; the change test then expects what the planner charged. The stretch
 starts again only after an audit response, so later incidents keep refining the per-type envelopes while the alarm
-lasts. Development variants (amendment 7): incident_restart=True starts the stretch again after an incident response
+lasts. Amendment 8: audit_share sets the share of checks audited (default config.AUDIT_SHARE); a thinner audit keeps
+a subset of the same audit draws. Development variants (amendment 7): incident_restart=True starts the stretch again after an incident response
 too; incident_mode="global" gives every type the largest scale; change_mode="type" limits the audit change response to
 the alarmed type; audit_tests=False switches the audit tests off to see the incident response alone.
 """
@@ -90,7 +91,7 @@ def run_sequence(name: str, method: str, attacker: str, alpha: float, bounds0: D
                  miss_scale: float, respond: bool, out_dir: Path, n: int = config.STRESS2_MISSIONS,
                  namespace: str = config.NS_STRESS2, processes: int = 0, incident_response: bool = False,
                  incident_mode: str = "type", audit_tests: bool = True, incident_restart: bool = False,
-                 change_mode: str = "global") -> Tuple[pd.DataFrame, pd.DataFrame, List[dict]]:
+                 change_mode: str = "global", audit_share: float = 0.0) -> Tuple[pd.DataFrame, pd.DataFrame, List[dict]]:
     """One monitored run: missions 0..n-1 in epochs; after each epoch the monitor looks at every audit so far and, with
     respond=True, the response changes the bounds and the change envelope for the following epochs."""
     T = n // config.MONITOR_EPOCH
@@ -108,7 +109,8 @@ def run_sequence(name: str, method: str, attacker: str, alpha: float, bounds0: D
         b = runner.Block(tag, method, attacker, alpha, e * config.MONITOR_EPOCH, (e + 1) * config.MONITOR_EPOCH,
                          rate=lam_scale, truth_rate=1.0, miss_scale=miss_scale,
                          stress=json.dumps({**stress, "_state": state}, sort_keys=True), namespace=namespace,
-                         rate_by_type=json.dumps(lam_type, sort_keys=True) if lam_type else "")
+                         rate_by_type=json.dumps(lam_type, sort_keys=True) if lam_type else "",
+                         audit_share=audit_share)
         path = runner.run_block(b, out_dir, bounds, processes)
         df = pd.read_csv(path)
         df["epoch"] = e
