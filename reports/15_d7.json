@@ -1,0 +1,74 @@
+{
+  "full": {
+    "variant": "full",
+    "i_nothing_fires_without_stress": true,
+    "violations": [
+      "degraded-x100@0.01",
+      "degraded-x300@0.01",
+      "camo-0.1@0.01",
+      "camo-0.3@0.01",
+      "chase-0.05@0.01",
+      "chase-0.2@0.01",
+      "degraded-x100@0.05",
+      "degraded-x300@0.05",
+      "camo-0.1@0.05",
+      "camo-0.3@0.05",
+      "chase-0.05@0.05",
+      "chase-0.2@0.05"
+    ],
+    "ii_response_acts_in_every_violation": true,
+    "ii_not_acted": [],
+    "iii_after_response_within_budget": true,
+    "iii_runs": [
+      "degraded-x100@0.01: 0.0016",
+      "degraded-x300@0.01: 0.0025",
+      "camo-0.1@0.01: 0.0016",
+      "camo-0.3@0.01: 0.0025",
+      "chase-0.05@0.01: 0.0020",
+      "chase-0.2@0.01: 0.0025",
+      "degraded-x30@0.05: 0.0033",
+      "degraded-x100@0.05: 0.0033",
+      "degraded-x300@0.05: 0.0025",
+      "camo-0.1@0.05: 0.0035",
+      "camo-0.3@0.05: 0.0033",
+      "chase-0.05@0.05: 0.0232",
+      "chase-0.2@0.05: 0.0220"
+    ]
+  },
+  "audit_for_reference": {
+    "variant": "audit",
+    "i_nothing_fires_without_stress": true,
+    "violations": [
+      "degraded-x100@0.01",
+      "degraded-x300@0.01",
+      "camo-0.1@0.01",
+      "camo-0.3@0.01",
+      "chase-0.05@0.01",
+      "chase-0.2@0.01",
+      "degraded-x100@0.05",
+      "degraded-x300@0.05",
+      "camo-0.1@0.05",
+      "camo-0.3@0.05",
+      "chase-0.05@0.05",
+      "chase-0.2@0.05"
+    ],
+    "ii_response_acts_in_every_violation": true,
+    "ii_not_acted": [],
+    "iii_after_response_within_budget": true,
+    "iii_runs": [
+      "degraded-x100@0.01: 0.0030",
+      "degraded-x300@0.01: 0.0026",
+      "camo-0.1@0.01: 0.0030",
+      "camo-0.3@0.01: 0.0025",
+      "chase-0.05@0.01: 0.0020",
+      "chase-0.2@0.01: 0.0018",
+      "degraded-x30@0.05: 0.0033",
+      "degraded-x100@0.05: 0.0033",
+      "degraded-x300@0.05: 0.0035",
+      "camo-0.1@0.05: 0.0039",
+      "camo-0.3@0.05: 0.0033",
+      "chase-0.05@0.05: 0.0232",
+      "chase-0.2@0.05: 0.0220"
+    ]
+  }
+}
