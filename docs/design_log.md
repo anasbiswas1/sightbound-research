@@ -68,3 +68,18 @@ Build notes that do not change the plan. Changes to plan v2 are recorded in `ame
   check-aware adversary; a fleet monitor with a response) and the development iterations of the monitor;
   `docs/preregistration_2.md` fixes the tests on fresh namespaces. The throwaway offline copy was recreated for the
   extension's offline checks and is deleted again when they end.
+- Notebook 12 (20 December 2026): usage-weighted calibration on 500,000 cases in the new calibration namespace; the
+  held-out validation put all 100 classes at or below their bounds; 3,000 test-2 sites summarised.
+- Notebook 13 (20 December 2026): the test-2 grid (672,000 missions) and the stress-2 runs (8 worlds, budgets 1% and
+  5%, monitor only and with response, 2,000 missions each) on a high-memory CPU runtime, as fixed in
+  `docs/preregistration_2.md`. The throwaway offline copy was deleted when the run ended.
+- Figures 11 and 12, after notebook 13 (20 December 2026). Layout only, drawn from the committed
+  `reports/13_stress2.csv` and `reports/13_stress2_epochs.csv`: Fig. 11 no longer draws a "with response" bar for a
+  run where no audit alarm came (it says so in the panel), and marks the runs with no task done after the alarm;
+  Fig. 12 starts the response line at the first alarm (both runs share every draw before it), uses whole-number
+  block ticks and names the budget in each panel title. No analysis code changed.
+- Second extension round (20 December 2026, after notebook 13). Asked to close the gap that notebook 13 left: the mild
+  check-aware adversary at a 1% budget stayed above the budget because the incident test only reported. Notebook 14
+  works on development sites only; amendment 7 records the incident response, its development iterations and its
+  development results; `docs/preregistration_3.md` fixes the stress-3 test on fresh sites. The throwaway offline copy
+  was recreated for the offline checks of notebooks 14 and 15 and is deleted again when they end.

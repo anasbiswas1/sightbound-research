@@ -224,3 +224,49 @@ notebook 11.
 6. **Code.** The changes are additive (`config.py`, `calibrate.py`, `sensing.py`, `mission.py`, `runner.py`, new
    `monitor.py`): with no new stress setting every mission runs exactly as before, which notebook 11, Stage 2, checked
    by re-running two blocks of notebook 06 (600 missions) and finding them identical.
+
+## Amendment 7 (after the extension study, development data only): the incident response
+
+The results of the first study and of the extension study (notebooks 05 to 13) are final and unchanged. This amendment
+opens a second round of the extension with its own preregistration (`docs/preregistration_3.md`) and its own stress
+sites in a namespace never used before. Every decision below was taken on development sites (`sightbound-dev-2`) in
+notebook 14.
+
+1. **Why.** In notebook 13 the mild check-aware adversary at a 1% budget kept the failure rate at 1.9% for all 2,000
+   missions. The audit tests never fired (a 10% audit sees too few of its changes), and the only alarm, the incident
+   test, reported in block 11 but did not act.
+2. **The incident response (`src/monitor.py`, `incident_response=True`).** An incident is a mission in which a leg ran
+   on a false premise; its report names the place, so the fact type is known (assumption: every such mission is
+   reported). At every look at which no audit response acted, the monitor tests the incidents since the last audit
+   response against Binomial(missions, alpha) at level / T (when the charges hold, each mission fails with
+   probability at most alpha, independently of the others). On an alarm, every fact type with incidents in that stretch
+   gets the change envelope that would have covered them: the Garwood upper limit of its incidents over the declared
+   horizon seconds of its confirmed checks in the same stretch, at the same level. The planner charges at least that
+   for the type from the next block on, and the change test then expects what the planner charged. The audit tests
+   and the audit response are those of amendment 6, at level 0.01; the incident test adds level 0.01, so a run
+   without a fault sees any response with probability at most 0.02.
+3. **Development iterations (notebook 14, Stage 4; 2,000 missions per run, A1, the usage-weighted bounds of notebook
+   12).** (a) Starting the incident stretch again after every incident response left the degraded sensor at x300, 1%
+   budget, at 0.58% after the first response (upper limit 0.96%); counting on until an audit response gave 0.16%
+   (upper limit 0.41%) for the same safe value, so the stretch now starts again only after an audit response.
+   (b) Raising every fact type to the largest incident scale contained the same worlds but left no task value after the
+   response (0 against 0.91 to 0.92 with the per-type scale, 1% budget), so the response stays per type. (c) Limiting the audit
+   change response to the alarmed fact type left the mild check-aware adversary at 2.0% after the response at a 1%
+   budget (upper limit 2.8%), so the audit change response stays as in amendment 6. (d) With the audit tests switched
+   off, the incident response alone met criteria (i) to (iii) of D7 on these sites, which shows it is a working second
+   line, not a replacement for the audits.
+4. **Development results of the full monitor (audit response plus incident response).** No alarm and no response
+   without stress at either budget. Every world whose open failure rate lay above the budget got a response, and after
+   it the 95% upper limit stayed at or below the budget in every run (0.16% to 2.1%). Against the audit response alone,
+   at a 1% budget, the full monitor acted earlier in three worlds: whole-run failures fell from 1.55% to 0.50%
+   (degraded sensor x300), 1.00% to 0.55% (camouflage 0.1) and 0.95% to 0.35% (strong check-aware adversary). Safe
+   value after the response rose from 0 to 0.91 for the strong check-aware adversary and fell from 1.52 to 0.92 for the
+   sensing worlds. At a 5% budget the full monitor matched the audit response except against the strong check-aware
+   adversary, where whole-run failures fell from 4.15% to 1.00% and value after the response rose from 0.66 to 0.91.
+   On these sites the audit tests caught the mild check-aware adversary themselves (block 7 at 1%, block 12 at 5%), so
+   the incident response did not need to act there.
+5. **Code.** The changes are additive (`config.py`, `planning.py`: a change scale per fact type; `runner.py`: a
+   per-type scale for a block and, per mission, the fact types of its incidents and the horizon seconds of its
+   confirmed checks; `monitor.py`; new `study3.py`). With the incident response off and no per-type scale, notebook 14,
+   Stage 2, found two blocks of notebook 06 and two stress-2 runs of notebook 13 (missions and monitor decisions)
+   identical.

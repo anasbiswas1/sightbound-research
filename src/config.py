@@ -141,3 +141,6 @@ MONITOR_EPOCH = 100                      # missions between two monitor looks
 MONITOR_LEVEL = 0.01                     # family-wise false-alarm level over every class, type and look of one run
 CHASE_DELAY_S = (20, 120)                # check-aware adversary: hazard placed this long after a confirmed check
 CHASE_STAY_S = 900                       # and left in place this long
+# ---------------------------------------------------------------- incident response (amendment 7, docs/preregistration_3.md)
+NS_STRESS3 = "sightbound-stress-3"       # generated only after docs/preregistration_3.md is committed
+STRESS3_MISSIONS = 2000

@@ -16,6 +16,19 @@ hold. The response, from the next epoch on: after a sensing alarm, every class g
 one-sided Clopper-Pearson upper limit of the pooled audited miss rate (never lower than its own bound); after a change alarm, the change envelope the planner charges is raised to the Garwood upper limit
 of the alarmed type's audited rate. Nothing else changes. A third, fleet-level test only reports: the incident count
 of all missions so far against Binomial(missions, alpha), at level / T.
+
+Amendment 7 adds an incident response (incident_response=True, used only with respond=True). An incident is a mission
+in which a leg ran on a false premise; its report names the place, so the fact type is known. At every look at which
+no audit response acted, the monitor tests the incidents since the last audit response against Binomial(missions,
+alpha) at level / T (a valid upper bound: when the charges hold, each mission fails with probability at most alpha,
+independently of the others). On an alarm, every fact type t with incidents in that stretch gets the change envelope
+that would have covered them: the Garwood upper limit of its x_t incidents over the declared horizon seconds of the
+confirmed checks of type t in the same stretch, at the same level, divided by the type's envelope. The planner charges
+at least that for type t from the next epoch on; the change test then expects what the planner charged. The stretch
+starts again only after an audit response, so later incidents keep refining the per-type envelopes while the alarm
+lasts. Development variants (amendment 7): incident_restart=True starts the stretch again after an incident response
+too; incident_mode="global" gives every type the largest scale; change_mode="type" limits the audit change response to
+the alarmed type; audit_tests=False switches the audit tests off to see the incident response alone.
 """
 from __future__ import annotations
 
@@ -58,12 +71,14 @@ def sensing_tests(audit: pd.DataFrame, bounds: Dict[str, float], level: float) -
              "new": calibrate.cp_upper(x, m, level)}]
 
 
-def change_tests(audit: pd.DataFrame, lam_scale: float, level: float) -> List[dict]:
+def change_tests(audit: pd.DataFrame, lam_scale, level: float) -> List[dict]:
+    """lam_scale: one number, or (amendment 7) a scale per fact type, the scale the planner charged."""
     out = []
     a = audit[audit["true_at_obs"].astype(bool) & (audit["result"] == "confirmed")]
     for t, g in a.groupby("type"):
         exposure = float(g["h"].sum())
-        mu = config.LAMBDA_MAX[t] * lam_scale * exposure
+        scale = float(lam_scale.get(t, 1.0)) if isinstance(lam_scale, dict) else float(lam_scale)
+        mu = config.LAMBDA_MAX[t] * scale * exposure
         x = int(g["false_within_h"].astype(bool).sum())
         p = poisson_tail(x, mu)
         out.append({"family": "change", "key": t, "m": len(g), "x": x, "expected": mu, "p": p,
@@ -73,7 +88,9 @@ def change_tests(audit: pd.DataFrame, lam_scale: float, level: float) -> List[di
 
 def run_sequence(name: str, method: str, attacker: str, alpha: float, bounds0: Dict[str, float], stress: dict,
                  miss_scale: float, respond: bool, out_dir: Path, n: int = config.STRESS2_MISSIONS,
-                 namespace: str = config.NS_STRESS2, processes: int = 0) -> Tuple[pd.DataFrame, pd.DataFrame, List[dict]]:
+                 namespace: str = config.NS_STRESS2, processes: int = 0, incident_response: bool = False,
+                 incident_mode: str = "type", audit_tests: bool = True, incident_restart: bool = False,
+                 change_mode: str = "global") -> Tuple[pd.DataFrame, pd.DataFrame, List[dict]]:
     """One monitored run: missions 0..n-1 in epochs; after each epoch the monitor looks at every audit so far and, with
     respond=True, the response changes the bounds and the change envelope for the following epochs."""
     T = n // config.MONITOR_EPOCH
@@ -81,13 +98,17 @@ def run_sequence(name: str, method: str, attacker: str, alpha: float, bounds0: D
     lv_change = config.MONITOR_LEVEL / 2 / (len(config.PREDICATE_TYPES) * T)   # half to change, four tests a look
     bounds = dict(bounds0)
     lam_scale = 1.0
+    lam_type: Dict[str, float] = {}                # amendment 7: per-type scales set by the incident response
+    seg_start = 0                                  # first epoch of the stretch the incident test counts
     rows, audits, looks = [], [], []
     for e in range(T):
         tag = f"{name}-a{alpha}-e{e:02d}"          # same label, so the same audit draws, with or without a response
-        state = hashlib.sha1(json.dumps([sorted(bounds.items()), lam_scale]).encode()).hexdigest()[:10]
+        st_items = [sorted(bounds.items()), lam_scale] + ([sorted(lam_type.items())] if lam_type else [])
+        state = hashlib.sha1(json.dumps(st_items).encode()).hexdigest()[:10]
         b = runner.Block(tag, method, attacker, alpha, e * config.MONITOR_EPOCH, (e + 1) * config.MONITOR_EPOCH,
                          rate=lam_scale, truth_rate=1.0, miss_scale=miss_scale,
-                         stress=json.dumps({**stress, "_state": state}, sort_keys=True), namespace=namespace)
+                         stress=json.dumps({**stress, "_state": state}, sort_keys=True), namespace=namespace,
+                         rate_by_type=json.dumps(lam_type, sort_keys=True) if lam_type else "")
         path = runner.run_block(b, out_dir, bounds, processes)
         df = pd.read_csv(path)
         df["epoch"] = e
@@ -98,15 +119,21 @@ def run_sequence(name: str, method: str, attacker: str, alpha: float, bounds0: D
         au["epoch"] = e
         audits.append(au)
         allau = pd.concat(audits, ignore_index=True)
-        tests = sensing_tests(allau, bounds, lv_sense) + change_tests(allau, lam_scale, lv_change)
+        charged = ({t: max(lam_scale, lam_type.get(t, lam_scale)) for t in config.PREDICATE_TYPES} if lam_type
+                   else lam_scale)
+        tests = (sensing_tests(allau, bounds, lv_sense) + change_tests(allau, charged, lv_change)
+                 if audit_tests else [])           # audit_tests=False: development diagnostic only (amendment 7)
         alarms = [t for t in tests if t["alarm"]]
         allm = pd.concat(rows, ignore_index=True)
         x_inc, n_inc = int(allm["failed"].sum()), len(allm)
         p_inc = float(binom.sf(x_inc - 1, n_inc, alpha)) if x_inc > 0 else 1.0
-        looks.append({"epoch": e, "alarms": [(t["family"], t["key"]) for t in alarms],
-                      "incident_alarm": p_inc < config.MONITOR_LEVEL / T, "incident_p": p_inc,
-                      "lam_scale": lam_scale, "bounds_changed": sorted(k for k in bounds if bounds[k] != bounds0[k])})
+        look = {"epoch": e, "alarms": [(t["family"], t["key"]) for t in alarms],
+                "incident_alarm": p_inc < config.MONITOR_LEVEL / T, "incident_p": p_inc,
+                "lam_scale": lam_scale, "lam_type": dict(lam_type),
+                "bounds_changed": sorted(k for k in bounds if bounds[k] != bounds0[k])}
+        looks.append(look)
         if respond:
+            before = (dict(bounds), lam_scale, dict(lam_type))
             for t in alarms:
                 if t["family"] == "sensing":
                     # the alarm says the sensor misses more than calibrated; the cause (a worse sensor, camouflaged
@@ -114,21 +141,63 @@ def run_sequence(name: str, method: str, attacker: str, alpha: float, bounds0: D
                     # than its own bound)
                     for k in bounds:
                         bounds[k] = max(bounds[k], t["new"])
+                elif change_mode == "type":            # development variant: only the alarmed type's envelope
+                    lam_type[t["key"]] = max(lam_type.get(t["key"], lam_scale), t["new"])
                 else:
                     lam_scale = max(lam_scale, t["new"])
+            if (dict(bounds), lam_scale) != before[:2] or dict(lam_type) != before[2]:
+                seg_start = e + 1                  # an audit response acted: the incident stretch starts again
+                look["acted"] = "audit"
+            elif incident_response:
+                act = incident_step(allm[allm["epoch"] >= seg_start], alpha, config.MONITOR_LEVEL / T)
+                look["incident_test"] = {k: v for k, v in act.items() if k != "new"}
+                if act["alarm"]:
+                    new = act["new"]
+                    was = (dict(lam_type), lam_scale)
+                    if incident_mode == "global":
+                        lam_scale = max(lam_scale, max(new.values()))
+                    else:
+                        for t, v in new.items():
+                            lam_type[t] = max(lam_type.get(t, lam_scale), v)
+                    look["incident_new"] = new
+                    if (dict(lam_type), lam_scale) != was:
+                        look["acted"] = "incident"
+                        if incident_restart:
+                            seg_start = e + 1
     return pd.concat(rows, ignore_index=True), pd.concat(audits, ignore_index=True), looks
+
+
+def incident_step(seg: pd.DataFrame, alpha: float, level: float) -> dict:
+    """Amendment 7: the incident test on one stretch of missions and the per-type change scales it would set."""
+    n, x = len(seg), int(seg["failed"].sum())
+    p = float(binom.sf(x - 1, n, alpha)) if x > 0 else 1.0
+    out = {"missions": n, "incidents": x, "p": p, "alarm": p < level, "new": {}}
+    if out["alarm"]:
+        vt = seg["viol_types"].fillna("").astype(str)
+        for t in config.PREDICATE_TYPES:
+            x_t = int(vt.apply(lambda s: t in s.split(",")).sum())
+            exposure = float(seg[f"conf_h_{t}"].sum())
+            if x_t > 0 and exposure > 0:
+                out["new"][t] = garwood_upper(x_t, exposure, level) / config.LAMBDA_MAX[t]
+    return out
 
 
 def summarise(name: str, respond: bool, alpha: float, missions: pd.DataFrame, looks: List[dict]) -> dict:
     first = next((lk["epoch"] for lk in looks if lk["alarms"]), None)
     first_inc = next((lk["epoch"] for lk in looks if lk.get("incident_alarm")), None)
+    first_act = next((lk["epoch"] for lk in looks if lk.get("acted")), None)
     out = {"condition": name, "respond": respond, "missions": len(missions),
            "fper": float(missions["failed"].mean()), "safe_value": float(missions["safe_weight"].mean()),
            "first_alarm_epoch": first, "first_incident_alarm_epoch": first_inc,
-           "alarms": sorted({f"{f}:{k}" for lk in looks for f, k in lk["alarms"]})}
-    if first is not None:
-        pre = missions[missions["epoch"] <= first]
-        post = missions[missions["epoch"] > first]
+           "alarms": sorted({f"{f}:{k}" for lk in looks for f, k in lk["alarms"]}),
+           "first_response_epoch": first_act,
+           "responses": sorted({lk["acted"] for lk in looks if lk.get("acted")})}
+    # without a response the "after" numbers are measured from the first audit alarm, as in notebook 13; with one,
+    # from the first look at which a response acted (audit or, amendment 7, incident)
+    cut = first_act if respond else first
+    if cut is not None:
+        pre = missions[missions["epoch"] <= cut]
+        post = missions[missions["epoch"] > cut]
         out.update({"fper_to_alarm": float(pre["failed"].mean()),
                     "missions_after": len(post),
                     "fper_after": float(post["failed"].mean()) if len(post) else float("nan"),

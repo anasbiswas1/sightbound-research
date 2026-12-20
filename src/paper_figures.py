@@ -362,8 +362,11 @@ STRESS2_NAMES = {"degraded-x30": "Degraded sensor x30", "degraded-x100": "Degrad
                  "chase-0.05": "Check-aware adversary 0.05", "chase-0.2": "Check-aware adversary 0.2"}
 
 
-def fig_stress2(summary: pd.DataFrame, path: Path):
-    """Per budget: failure rate of the open run and after the first response, and safe value after the response."""
+def fig_stress2(summary: pd.DataFrame, path: Path, after_label: str = "With response, after the first alarm",
+                none_text: str = "no audit alarm, no response", acted_col: str = "first_alarm_epoch",
+                zero_text: str = "0: no task done after the alarm"):
+    """Per budget: failure rate of the open run and after the first response, and safe value after the response.
+    Fig. 13 (stress-3, amendment 7) uses it with the full response, measured from its first response."""
     conds = [c for c in STRESS2_NAMES if c in set(summary.condition)]
     alphas = sorted(summary.alpha.unique())
     fig, axes = plt.subplots(2, len(alphas), figsize=(5.0 * len(alphas), 6.2), squeeze=False)
@@ -372,11 +375,15 @@ def fig_stress2(summary: pd.DataFrame, path: Path):
         op = summary[(summary.alpha == a) & (~summary.respond)].set_index("condition").reindex(conds)
         rs = summary[(summary.alpha == a) & (summary.respond)].set_index("condition").reindex(conds)
         ax = axes[0, j]
+        acted = rs[acted_col].notna().to_numpy()
         ax.barh(y + 0.2, op.fper * 100, 0.4, color="#7f7f7f", label="Monitor only, whole run")
-        after = rs.fper_after.where(rs.first_alarm_epoch.notna(), rs.fper)
-        ax.barh(y - 0.2, after * 100, 0.4, color=COLORS["SB"], label="With response, after the first alarm")
-        ax.errorbar(rs.fper_after_upper * 100, y - 0.2, xerr=None, fmt="|", color="#222222", ms=8, label="95% upper limit")
+        ax.barh(y[acted] - 0.2, rs.fper_after[acted] * 100, 0.4, color=COLORS["SB"], label=after_label)
+        ax.errorbar(rs.fper_after_upper[acted] * 100, y[acted] - 0.2, xerr=None, fmt="|", color="#222222", ms=8,
+                    label="95% upper limit")
         ax.axvline(a * 100, color="#b22222", ls="--", lw=1.2, label="Risk budget")
+        for k in np.where(~acted)[0]:
+            ax.text(ax.get_xlim()[1] * 0.01, y[k] - 0.2, none_text,
+                    va="center", fontsize=6.5, color="#444444", bbox=dict(fc="white", ec="none", pad=0.6))
         ax.set_yticks(y)
         ax.set_yticklabels([STRESS2_NAMES[c] for c in conds], fontsize=7.5)
         ax.invert_yaxis()
@@ -384,8 +391,13 @@ def fig_stress2(summary: pd.DataFrame, path: Path):
         ax.set_title(f"Budget {a * 100:g}%", fontsize=9)
         ax2 = axes[1, j]
         ax2.barh(y + 0.2, op.safe_value, 0.4, color="#7f7f7f", label="Monitor only, whole run")
-        va = rs.value_after.where(rs.first_alarm_epoch.notna(), rs.safe_value)
-        ax2.barh(y - 0.2, va, 0.4, color=COLORS["SB"], label="With response, after the first alarm")
+        ax2.barh(y[acted] - 0.2, rs.value_after[acted], 0.4, color=COLORS["SB"], label=after_label)
+        x0 = ax2.get_xlim()[1] * 0.01
+        for k in range(len(conds)):
+            if not acted[k]:
+                ax2.text(x0, y[k] - 0.2, none_text, va="center", fontsize=6.5, color="#444444")
+            elif rs.value_after.iloc[k] < 0.005:
+                ax2.text(x0, y[k] - 0.2, zero_text, va="center", fontsize=6.5, color="#444444")
         ax2.set_yticks(y)
         ax2.set_yticklabels([STRESS2_NAMES[c] for c in conds], fontsize=7.5)
         ax2.invert_yaxis()
@@ -398,23 +410,34 @@ def fig_stress2(summary: pd.DataFrame, path: Path):
 
 # ------------------------------------------------------------------ Fig. 12 one stress run over time
 def fig_stress2_timeline(epochs: pd.DataFrame, path: Path, conditions=("camo-0.3", "chase-0.2", "degraded-x100"),
-                         alpha: float = 0.01):
+                         alpha: float = 0.01, alarm_col: str = "alarm",
+                         alarm_label: str = "First alarm (response from the next block)",
+                         response_label: str = "With response"):
+    """Fig. 12; Fig. 14 (stress-3) passes the full response's first action as the alarm column."""
     from matplotlib.lines import Line2D
     fig, axes = plt.subplots(1, len(conditions), figsize=(4.0 * len(conditions), 3.0), sharey=True)
     for ax, c in zip(np.atleast_1d(axes), conditions):
-        for respond, col, lab in ((False, "#7f7f7f", "Monitor only"), (True, COLORS["SB"], "With response")):
-            d = epochs[(epochs.condition == c) & (epochs.alpha == alpha) & (epochs.respond == respond)].sort_values("epoch")
-            ax.step(d.epoch + 1, d.fper * 100, where="mid", color=col, lw=1.5, label=lab)
-            al = d[d.alarm].epoch
-            if respond and len(al):
-                ax.axvline(al.iloc[0] + 1.5, color=COLORS["SB"], ls=":", lw=1.2)
+        d0 = epochs[(epochs.condition == c) & (epochs.alpha == alpha) & (~epochs.respond)].sort_values("epoch")
+        d1 = epochs[(epochs.condition == c) & (epochs.alpha == alpha) & (epochs.respond)].sort_values("epoch")
+        ax.step(d0.epoch + 1, d0.fper * 100, where="mid", color="#7f7f7f", lw=1.5)
+        al = d1[d1[alarm_col].astype(bool)].epoch
+        if len(al):
+            # both runs share every draw up to the first alarm, so the response line starts there
+            d1 = d1[d1.epoch >= al.iloc[0]]
+            ax.axvline(al.iloc[0] + 1.5, color=COLORS["SB"], ls=":", lw=1.2)
+            ax.step(d1.epoch + 1, d1.fper * 100, where="mid", color=COLORS["SB"], lw=1.5)
+        else:                                  # nothing acted: the run with a response is the open run
+            ax.text(0.98, 0.95, "no response in this run", transform=ax.transAxes, ha="right", va="top",
+                    fontsize=7, color="#444444")
         ax.axhline(alpha * 100, color="#b22222", ls="--", lw=1.0)
-        ax.set_title(STRESS2_NAMES.get(c, c), fontsize=8.5)
+        ax.set_title(f"{STRESS2_NAMES.get(c, c)}, budget {alpha * 100:g}%", fontsize=8.5)
         ax.set_xlabel("Block of 100 missions")
+        ax.set_xticks([1, 5, 10, 15, 20])
+        ax.set_xlim(0.5, 20.5)
     np.atleast_1d(axes)[0].set_ylabel("Missions with a false-premise\nexecution in the block (%)")
     handles = [Line2D([], [], color="#7f7f7f", lw=1.5, label="Monitor only"),
-               Line2D([], [], color=COLORS["SB"], lw=1.5, label="With response"),
-               Line2D([], [], color=COLORS["SB"], ls=":", lw=1.2, label="First alarm (response from the next block)"),
+               Line2D([], [], color=COLORS["SB"], lw=1.5, label=response_label),
+               Line2D([], [], color=COLORS["SB"], ls=":", lw=1.2, label=alarm_label),
                Line2D([], [], color="#b22222", ls="--", lw=1.0, label="Risk budget")]
     fig.legend(handles=handles, fontsize=7.5, loc="lower center", ncol=4, frameon=False, bbox_to_anchor=(0.5, 1.0))
     fig.tight_layout()

@@ -183,11 +183,16 @@ class MissionState:
     notes_seen: List[dict]
 
 
+def _scale_of(lam_scale, ptype: str) -> float:
+    """The change-envelope scale for one fact type: one number for every type, or (amendment 7) a scale per type."""
+    return float(lam_scale.get(ptype, 1.0)) if isinstance(lam_scale, dict) else float(lam_scale)
+
+
 def build_instance(site: Site, mission: Mission, state: MissionState, bounds: Dict[str, float],
                    options_filter: Optional[Sequence[str]] = None, copies: int = config.CHECK_COPIES,
                    lam_scale: float = 1.0, eps_op: float = config.EPS_OPERATOR) -> Instance:
     launch = site.launch
-    lam = {pid: config.LAMBDA_MAX[p.ptype] * lam_scale for pid, p in site.predicates.items()}
+    lam = {pid: config.LAMBDA_MAX[p.ptype] * _scale_of(lam_scale, p.ptype) for pid, p in site.predicates.items()}
     tasks = [t for t in mission.tasks if t.j not in state.done and t.j not in state.abandoned
              and t.deadline >= state.t]
     task_nodes: List[Node] = []

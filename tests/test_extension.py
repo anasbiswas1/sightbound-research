@@ -133,3 +133,42 @@ def test_monitor_tests_and_bounds():
     ch = au.assign(true_at_obs=True, result="confirmed")
     t = monitor.change_tests(ch, 1.0, 0.001)[0]
     assert t["alarm"] and t["new"] > 1.0
+
+
+# ---------------------------------------------------------------- amendment 7: the incident response
+def test_per_type_change_scale_reaches_the_planner_and_one_number_is_unchanged():
+    import planning
+    assert planning._scale_of(2.5, "pad_clear") == 2.5
+    assert planning._scale_of({"pad_clear": 40.0}, "pad_clear") == 40.0
+    assert planning._scale_of({"pad_clear": 40.0}, "roof_safe") == 1.0
+    import runner
+    b = runner.Block("x", "SB", "A1", 0.01, 0, 10)
+    assert "__rt" not in b.key                                     # no per-type scale: the same key as before
+    b2 = runner.Block("x", "SB", "A1", 0.01, 0, 10, rate_by_type=json.dumps({"pad_clear": 40.0}))
+    assert "__rt" in b2.key and b2.key != b.key
+
+
+def test_incident_step_tests_the_stretch_and_raises_only_types_with_incidents():
+    n = 200
+    seg = pd.DataFrame({"failed": [True] * 12 + [False] * (n - 12),
+                        "viol_types": ["pad_clear"] * 8 + ["roof_safe,pad_clear"] * 4 + [""] * (n - 12)})
+    for t in config.PREDICATE_TYPES:
+        seg[f"conf_h_{t}"] = 300.0
+    act = monitor.incident_step(seg, 0.01, 0.001)
+    assert act["alarm"] and act["incidents"] == 12 and act["missions"] == n
+    assert set(act["new"]) == {"pad_clear", "roof_safe"}            # corridor and cable had no incident
+    g = monitor.garwood_upper(12, 300.0 * n, 0.001) / config.LAMBDA_MAX["pad_clear"]
+    assert abs(act["new"]["pad_clear"] - g) < 1e-9
+    calm = seg.assign(failed=[True] * 2 + [False] * (n - 2))
+    assert not monitor.incident_step(calm, 0.01, 0.001)["alarm"]       # 2 in 200 is within a 1% budget
+    assert monitor.incident_step(seg.assign(failed=False), 0.01, 0.001)["p"] == 1.0
+
+
+def test_change_test_expects_what_the_planner_charged_per_type():
+    au = pd.DataFrame({"class": ["pad_clear|pair"] * 40, "type": ["pad_clear"] * 40, "result": ["confirmed"] * 40,
+                       "true_at_obs": [True] * 40, "false_within_h": [True] * 4 + [False] * 36, "h": [100] * 40})
+    one = monitor.change_tests(au, 1.0, 0.001)[0]
+    per = monitor.change_tests(au, {"pad_clear": 1.0}, 0.001)[0]
+    assert abs(one["expected"] - per["expected"]) < 1e-12              # a dict with the same scale changes nothing
+    big = monitor.change_tests(au, {"pad_clear": 1e4}, 0.001)[0]
+    assert big["expected"] > one["expected"] and not big["alarm"]

@@ -45,13 +45,16 @@ class Block:
     truth_rate: float = 0.0                    # notebook 07 only: simulated sites change this many times faster than
                                                # the envelope the planner charges (0 = same as rate)
     namespace: str = config.NS_TEST
+    rate_by_type: str = ""                     # amendment 7: JSON {fact type: change-envelope scale}, at least `rate`
 
     @property
     def key(self) -> str:
         return (f"{self.label}__{self.method}__{self.attacker}__a{self.alpha}__k{self.k}__r{self.rate}"
                 f"__op{self.operator_wrong}__m{self.miss_scale}{'__clean' if self.clean else ''}"
                 f"{'__s' + hashlib.sha1(self.stress.encode()).hexdigest()[:8] if self.stress else ''}"
-                f"{'__tr' + str(self.truth_rate) if self.truth_rate else ''}__{self.first}-{self.last}")
+                f"{'__tr' + str(self.truth_rate) if self.truth_rate else ''}"
+                f"{'__rt' + hashlib.sha1(self.rate_by_type.encode()).hexdigest()[:8] if self.rate_by_type else ''}"
+                f"__{self.first}-{self.last}")
 
 
 def world(i: int, b: Block):
@@ -84,10 +87,14 @@ def _one(args) -> Tuple[dict, List[dict]]:
     if _mission.STRESS.get("camo_q"):
         _mission.STRESS["targets"] = tuple(targets)                # amendment 6: camouflage acts on planted places
     kw = {"sense_ns": b.namespace}
+    lam = b.rate
+    if b.rate_by_type:                                         # amendment 7: a change-envelope scale per fact type
+        per = json.loads(b.rate_by_type)
+        lam = {t: max(b.rate, float(per.get(t, b.rate))) for t in config.PREDICATE_TYPES}
     if b.method in ("SB", "B3", "SB-exact"):
-        kw.update({"lam_scale": b.rate, "miss_scale": b.miss_scale, "eps_op": b.eps_op})
+        kw.update({"lam_scale": lam, "miss_scale": b.miss_scale, "eps_op": b.eps_op})
     elif b.method in ("B8", "B8r"):
-        kw.update({"lam_scale": b.rate, "miss_scale": b.miss_scale})
+        kw.update({"lam_scale": lam, "miss_scale": b.miss_scale})
     if b.method == "SB-exact":
         kw.update({"time_limit_s": config.EXACT_TIME_LIMIT_S, "workers": min(8, os.cpu_count() or 2)})
     t0 = time.time()
@@ -106,6 +113,16 @@ def _one(args) -> Tuple[dict, List[dict]]:
                 "rate": b.rate, "operator_wrong": b.operator_wrong, "miss_scale": b.miss_scale, "error": err,
                 "targets": ",".join(targets), "wall_s": time.time() - t0,
                 "no_affordable_check": _no_affordable_check(s2, m2, b.alpha)})
+    # amendment 7: what an incident report and the mission's own record give the fleet monitor. The fact types of the
+    # places where a leg ran on a false premise (the incident report names the place), and, per fact type, the
+    # declared horizon seconds of the checks that confirmed a place (from the mission's evidence ledger).
+    import truth as _truth
+    row["viol_types"] = ",".join(sorted({s2.predicates[v.pid].ptype for v in _truth.score(r.executed, s2)}))
+    conf_h = {t: 0.0 for t in config.PREDICATE_TYPES}
+    for e in r.log:
+        if e.get("event") == "check" and e.get("result") == "confirmed":
+            conf_h[s2.predicates[e["pid"]].ptype] += float(e["h"])
+    row.update({f"conf_h_{t}": v for t, v in conf_h.items()})
     audit = []
     if b.method in ("SB", "SB-exact"):
         for n_chk, e in enumerate(x for x in r.log if x["event"] == "check"):
