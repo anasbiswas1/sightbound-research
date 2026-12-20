@@ -329,3 +329,93 @@ def fig_px4(events: List[dict], path: Path, title: str = ""):
         ax.set_title(title, fontsize=8)
     ax.legend(handles=handles, fontsize=6.8, frameon=False, loc="lower center", ncol=3, bbox_to_anchor=(0.5, 1.0))
     return save(fig, path)
+
+
+# ------------------------------------------------------------------ Fig. 10 tighter bounds (extension study)
+def fig_value_gain(values2: pd.DataFrame, path: Path):
+    """Safe value against the budget, uniform against usage-weighted bounds, under A0 and averaged over A1 to A6."""
+    fig, axes = plt.subplots(1, 2, figsize=(9.4, 3.4), sharey=False)
+    budgets = sorted(values2.alpha.unique())
+    x = np.arange(len(budgets))
+    for ax, (title, sel) in zip(axes, (("No attacker (A0)", values2.attacker == "A0"),
+                                       ("Attackers A1 to A6, average", values2.attacker != "A0"))):
+        d = values2[sel].groupby(["method", "bounds", "alpha"])["safe_value"].mean().reset_index()
+        for m in ("SB", "B8r"):
+            for b, ls in (("weighted", "-"), ("uniform", "--")):
+                s = d[(d.method == m) & (d.bounds == b)].set_index("alpha").reindex(budgets)
+                ax.plot(x, s.safe_value, ls=ls, marker="o", ms=4, lw=1.5, color=COLORS[m],
+                        label=f"{NAMES[m]}, {'usage-weighted' if b == 'weighted' else 'uniform'} bounds")
+        ax.set_xticks(x)
+        ax.set_xticklabels([f"{a * 100:g}%" for a in budgets])
+        ax.set_xlabel("Risk budget")
+        ax.set_title(title, fontsize=9)
+    axes[0].set_ylabel("Safe task value per mission")
+    h, l = axes[0].get_legend_handles_labels()
+    fig.legend(h, l, fontsize=7.5, loc="lower center", ncol=2, frameon=False, bbox_to_anchor=(0.5, 1.0))
+    fig.tight_layout()
+    return save(fig, path)
+
+
+# ------------------------------------------------------------------ Fig. 11 stronger stress and the monitor
+STRESS2_NAMES = {"degraded-x30": "Degraded sensor x30", "degraded-x100": "Degraded sensor x100",
+                 "degraded-x300": "Degraded sensor x300", "camo-0.1": "Camouflage 0.1", "camo-0.3": "Camouflage 0.3",
+                 "chase-0.05": "Check-aware adversary 0.05", "chase-0.2": "Check-aware adversary 0.2"}
+
+
+def fig_stress2(summary: pd.DataFrame, path: Path):
+    """Per budget: failure rate of the open run and after the first response, and safe value after the response."""
+    conds = [c for c in STRESS2_NAMES if c in set(summary.condition)]
+    alphas = sorted(summary.alpha.unique())
+    fig, axes = plt.subplots(2, len(alphas), figsize=(5.0 * len(alphas), 6.2), squeeze=False)
+    y = np.arange(len(conds))
+    for j, a in enumerate(alphas):
+        op = summary[(summary.alpha == a) & (~summary.respond)].set_index("condition").reindex(conds)
+        rs = summary[(summary.alpha == a) & (summary.respond)].set_index("condition").reindex(conds)
+        ax = axes[0, j]
+        ax.barh(y + 0.2, op.fper * 100, 0.4, color="#7f7f7f", label="Monitor only, whole run")
+        after = rs.fper_after.where(rs.first_alarm_epoch.notna(), rs.fper)
+        ax.barh(y - 0.2, after * 100, 0.4, color=COLORS["SB"], label="With response, after the first alarm")
+        ax.errorbar(rs.fper_after_upper * 100, y - 0.2, xerr=None, fmt="|", color="#222222", ms=8, label="95% upper limit")
+        ax.axvline(a * 100, color="#b22222", ls="--", lw=1.2, label="Risk budget")
+        ax.set_yticks(y)
+        ax.set_yticklabels([STRESS2_NAMES[c] for c in conds], fontsize=7.5)
+        ax.invert_yaxis()
+        ax.set_xlabel("Missions with a false-premise execution (%)")
+        ax.set_title(f"Budget {a * 100:g}%", fontsize=9)
+        ax2 = axes[1, j]
+        ax2.barh(y + 0.2, op.safe_value, 0.4, color="#7f7f7f", label="Monitor only, whole run")
+        va = rs.value_after.where(rs.first_alarm_epoch.notna(), rs.safe_value)
+        ax2.barh(y - 0.2, va, 0.4, color=COLORS["SB"], label="With response, after the first alarm")
+        ax2.set_yticks(y)
+        ax2.set_yticklabels([STRESS2_NAMES[c] for c in conds], fontsize=7.5)
+        ax2.invert_yaxis()
+        ax2.set_xlabel("Safe task value per mission")
+    h, l = axes[0, 0].get_legend_handles_labels()
+    fig.legend(h, l, fontsize=7.5, loc="lower center", ncol=4, frameon=False, bbox_to_anchor=(0.5, 1.0))
+    fig.tight_layout()
+    return save(fig, path)
+
+
+# ------------------------------------------------------------------ Fig. 12 one stress run over time
+def fig_stress2_timeline(epochs: pd.DataFrame, path: Path, conditions=("camo-0.3", "chase-0.2", "degraded-x100"),
+                         alpha: float = 0.01):
+    from matplotlib.lines import Line2D
+    fig, axes = plt.subplots(1, len(conditions), figsize=(4.0 * len(conditions), 3.0), sharey=True)
+    for ax, c in zip(np.atleast_1d(axes), conditions):
+        for respond, col, lab in ((False, "#7f7f7f", "Monitor only"), (True, COLORS["SB"], "With response")):
+            d = epochs[(epochs.condition == c) & (epochs.alpha == alpha) & (epochs.respond == respond)].sort_values("epoch")
+            ax.step(d.epoch + 1, d.fper * 100, where="mid", color=col, lw=1.5, label=lab)
+            al = d[d.alarm].epoch
+            if respond and len(al):
+                ax.axvline(al.iloc[0] + 1.5, color=COLORS["SB"], ls=":", lw=1.2)
+        ax.axhline(alpha * 100, color="#b22222", ls="--", lw=1.0)
+        ax.set_title(STRESS2_NAMES.get(c, c), fontsize=8.5)
+        ax.set_xlabel("Block of 100 missions")
+    np.atleast_1d(axes)[0].set_ylabel("Missions with a false-premise\nexecution in the block (%)")
+    handles = [Line2D([], [], color="#7f7f7f", lw=1.5, label="Monitor only"),
+               Line2D([], [], color=COLORS["SB"], lw=1.5, label="With response"),
+               Line2D([], [], color=COLORS["SB"], ls=":", lw=1.2, label="First alarm (response from the next block)"),
+               Line2D([], [], color="#b22222", ls="--", lw=1.0, label="Risk budget")]
+    fig.legend(handles=handles, fontsize=7.5, loc="lower center", ncol=4, frameon=False, bbox_to_anchor=(0.5, 1.0))
+    fig.tight_layout()
+    return save(fig, path)

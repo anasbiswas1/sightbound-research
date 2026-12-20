@@ -177,3 +177,50 @@ Decided on development sites only, before the preregistration and before any tes
    The strict reader is kept in the code (`parse_b4_strict`) and in notebook 03's reports.
 4. **Test runs.** Notebooks 05 and 08 read every B4 answer with the new reader and record the dropped entries per
    answer.
+
+## Amendment 6 (after the first study, development data only): tighter bounds and stronger stress
+
+The first study's test results (notebooks 05 to 08 and 10) are final and unchanged. This amendment opens an extension
+study with its own preregistration (`docs/preregistration_2.md`), its own calibration draw, its own test sites and its
+own stress sites, all in namespaces never used before. Every decision below was taken on development data in
+notebook 11.
+
+1. **Where the risk goes (notebook 11, Stage 3; development sites, A0 and A1).** Every planner flies only the paired
+   look: 100% of the checks of SightBound, B8r, B8 and B3. The sensing part of the charge (the class bound) is 39% of
+   the risk SightBound spends at a 1% budget and 45% at a 5% budget, yet the paired bounds (0.24% to 0.66%) are 2.5 to
+   5 times the true envelope miss rates (0.053% to 0.26%). The gap is statistical: 5,000 cases per class with the
+   error allowance split evenly over 100 classes, most of which no planner uses.
+2. **Usage-weighted calibration.** The same 500,000 calibration cases and the same delta = 0.05: the four paired
+   classes get 80% of the cases (100,000 each) and 95% of delta (weighted Bonferroni, 0.2375 x delta each); the 96
+   single-look classes share the rest (1,041 cases and 0.05 x delta / 96 each). All bounds still hold together with
+   probability at least 1 - delta. On a development calibration draw the paired bounds fall to 0.065% to 0.29%; the
+   single-look bounds rise (median 7.2% to 8.9%). On development sites (A0, A1, A5) SightBound's safe value rises by
+   16.8% at a 1% budget, 15.2% at 2% and 3.0% at 5%, and B8r's by 24.4%, 14.5% and 5.0%; failure rates stay at or
+   below 1.1% in every pilot cell.
+3. **Stronger stress worlds.** The first study's stress worlds never reached the paired look (its misses are dominated
+   by a common cause that a miss multiplier on single looks does not touch), so none could break the bound. The new
+   worlds act on what SightBound relies on: a degraded sensor (every look's miss probability times 30, 100 or 300),
+   camouflaged planted hazards (a planted hazard is missed with probability 0.1 or 0.3 by any look) and a check-aware
+   adversary (after a look confirms a place, a hazard is placed there 20 to 120 s later with probability 0.05 or 0.2,
+   for 900 s). All are outside assumptions A1 or A2.
+4. **Fleet monitor and response (`src/monitor.py`).** Every 100 missions the monitor tests everything audited so far
+   (the first study's 10% audit): one pooled sensing test (audited misses against the sum of their class bounds) and
+   one change test per fact type (audited records that turned unsafe within their horizon against the charged
+   expectation), with Poisson tails (valid upper bounds for sums of Bernoulli variables when x >= mu + 1) at a
+   family-wise level of 0.01 per run; a third test of the incident count against Binomial(missions, alpha) only
+   reports. After a sensing alarm every class bound is raised to the Clopper-Pearson upper limit of the pooled audited
+   miss rate; after a change alarm the charged change envelope is raised to the Garwood upper limit of the alarmed
+   type's audited rate. Development iterations, recorded here: a per-class test with a response limited to the alarmed
+   class, then to its fact type, left failures above the budget after the alarm (camouflage at 0.3, 1% budget: 1.56%
+   after the alarm), because the cause was not confined to one class; Chernoff tails detected a mild check-aware
+   adversary too slowly. The pooled test, the sensor-wide response and Poisson tails were chosen on these grounds.
+5. **Development stress results (notebook 11, Stage 5; 1,000 missions per run, A1, weighted pilot bounds).** No alarm
+   without stress at either budget. At a 1% budget, open (no response) failure rates were 0.9%, 2.6% and 7.5% for the
+   degraded sensor (x30, x100, x300), 4.7% and 14.3% for camouflage, and 2.4% and 9.7% for the check-aware adversary;
+   with the response, no mission failed after the first alarm in any run that raised one, and safe value after the
+   alarm fell to 0 to 1.5. At a 5% budget the degraded sensor at x30 stayed within the budget (2.4%); after the first
+   alarm the response runs failed in 0% of missions except the strong check-aware adversary (2.5%, upper limit 3.6%);
+   the mild check-aware adversary (7.0%) raised no alarm within 1,000 missions.
+6. **Code.** The changes are additive (`config.py`, `calibrate.py`, `sensing.py`, `mission.py`, `runner.py`, new
+   `monitor.py`): with no new stress setting every mission runs exactly as before, which notebook 11, Stage 2, checked
+   by re-running two blocks of notebook 06 (600 missions) and finding them identical.

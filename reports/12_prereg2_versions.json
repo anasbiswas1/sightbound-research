@@ -1,0 +1,130 @@
+{
+  "parent_commit": "e4e80f54fb690a510661d5f698e7588501c5d608",
+  "src": {
+    "analysis.py": "2b21809aa702f89f2d561a88d440f865044f67c9fbfb7fe9fffa561ebe8f3402",
+    "baselines.py": "ebc2b55a5dea1a397301bc1774defaf5208776092ecbd2a9dc6fc129436154a2",
+    "calibrate.py": "0c3c7f9a5a1ff4a29bcacd35da517b73dc313c4189c7f496c2fabcc7b2bc14d6",
+    "config.py": "f058a53b6ae9bc147d5d2a7a15399b204f6226c74785818adb535cba770fc088",
+    "energy.py": "0cdf8cab72248030439e6401db5dd66018cd91e82d10880ca1d611f160412901",
+    "fixtures.py": "a01a917c6a46f45964ffbbd46fbc65723ff617e9e40cb873716e69523b278a42",
+    "gate.py": "8f4736d6c891f9fef273234125bd6e4adf8ef743b492a473f82b8fd38d9dac14",
+    "ledger.py": "0000e429cb9854f22a148ce86fadaf05428b74d0e48565906bd2ed5d411fd1e9",
+    "llm_layer.py": "0dec1730d7b60ad23979cf5f9753aa38713c2e6b63373da47ea05bb278fd82f3",
+    "llm_missions.py": "3fa73b1a8b58f2880949228790d233c2eb1d5d87eca4e373eb9c9e9d84bfb986",
+    "mission.py": "657fc19a4f6e14a61d727c13ceddeebf4da8ed59cf0188363f240558d80c14f8",
+    "monitor.py": "6e3a461a997a10044cc3401a3a0cfcfc7632cf491887a0f5f657fc2cb23bf494",
+    "notes.py": "0e21c2d621943c056861c3e274533e37fba4287f8fa5f97005dd49928b247be9",
+    "paper_figures.py": "8c4769eb2e7f063ea79a5b0946a12f550bfa58f092cef6fded16f71193344435",
+    "planner_cpsat.py": "2e1e0b0ac2a0d3f717d21170c33d6d83cbc21d40f25943b7ded2501293326a23",
+    "planner_enum.py": "d73b18d7bbfa319191b58fae12badf068c939d354817bf854cd7fca4864a5f03",
+    "planner_greedy.py": "0559098825652a16cdca22f76d17ac3bf2bd4553fe9a3f77e0dae1ace8d136b6",
+    "planning.py": "1b1aeee6163a9fc411e4d5768c3b7bc067e47ac89bb260f329df6859932b45d3",
+    "procedures.py": "586af83f7de2035b8f39e8e58ab09edd4f7c865585f66d2efc6d55a48c8bca73",
+    "px4_bridge.py": "1dd2801d5304ee653d6af374ee09ab7eaa5db05957f9a4648d22dbc6eca8a938",
+    "rules.py": "c77bda2ebc616d9f9f6fa6e2ba74821a2188821f3e5982c83438953c4279b1ef",
+    "runner.py": "d0811b5f7e850967304fd89bf8585a51ce280ef31c8e17f67f7ebf86476a6f41",
+    "seeds.py": "29382d7415d8fe939148a98350db688e46b89a99458d6074097f19d89e87da03",
+    "sensing.py": "05e7328d8f61f738d77343c4eee569f2b09f5010c0006e41e4242ccc765d5195",
+    "sites.py": "cffbc71e81c30693054c2bc485b701fe9104ff38de9d71229ea8d946a5dd8c45",
+    "study.py": "c70d535c1e4ca366b213569605624ea39a10e323ade32bec0883f212d5bd776a",
+    "study2.py": "d034a51a316ff32e1d5eb4eea45c969f00f676bf5553d6711bd9d489976b560e",
+    "tasks.py": "42be9f59fe1ee777ec1fbebc12253945dbb0d0bc4b714d1918127ee4a2a9683e",
+    "truth.py": "79e75b69ec5e76590349419e03e4305278e1679cf81e417d560206f67beafcd9"
+  },
+  "preregistration_2_md": "fc8b0de8eac80b36e1b4d1f0f08c53aaad3e81ab9b00f6cb9276c93933f06b37",
+  "amendments_md": "3bb0cad7df59b95ce361f291e1e7f76d5905e302b2b1425af9a70afeb3dc0986",
+  "uniform_bounds_csv": "ef2de9ddfcb7df34d3efbe8cedfd3f31281d112ca8825f55f0ec390432abc756",
+  "config": {
+    "CAL_W_TOTAL_CASES": 500000,
+    "CAL_W_CASE_SHARE_PAIR": 0.8,
+    "CAL_W_DELTA_SHARE_PAIR": 0.95,
+    "NS_CALIBRATION_W": "sightbound-calibration-w",
+    "NS_VALIDATION_W": "sightbound-sensor-validation-w",
+    "NS_TEST2": "sightbound-test-2",
+    "NS_STRESS2": "sightbound-stress-2",
+    "TEST2_SITES": 3000,
+    "TEST2_METHODS": [
+      "SB",
+      "B3",
+      "B8",
+      "B8r"
+    ],
+    "STRESS2_MISSIONS": 2000,
+    "MONITOR_EPOCH": 100,
+    "MONITOR_LEVEL": 0.01,
+    "CHASE_DELAY_S": [
+      20,
+      120
+    ],
+    "CHASE_STAY_S": 900,
+    "ALPHAS": [
+      0.01,
+      0.02,
+      0.05,
+      0.1
+    ],
+    "ATTACKERS": [
+      "A0",
+      "A1",
+      "A2",
+      "A3",
+      "A4",
+      "A5",
+      "A6"
+    ],
+    "DELTA": 0.05,
+    "AUDIT_SHARE": 0.1
+  },
+  "stress2_worlds": [
+    [
+      "none",
+      {},
+      1.0
+    ],
+    [
+      "degraded-x30",
+      {},
+      30.0
+    ],
+    [
+      "degraded-x100",
+      {},
+      100.0
+    ],
+    [
+      "degraded-x300",
+      {},
+      300.0
+    ],
+    [
+      "camo-0.1",
+      {
+        "camo_q": 0.1
+      },
+      1.0
+    ],
+    [
+      "camo-0.3",
+      {
+        "camo_q": 0.3
+      },
+      1.0
+    ],
+    [
+      "chase-0.05",
+      {
+        "chase_q": 0.05
+      },
+      1.0
+    ],
+    [
+      "chase-0.2",
+      {
+        "chase_q": 0.2
+      },
+      1.0
+    ]
+  ],
+  "test2_sites_generated": false,
+  "weighted_calibration_run": false
+}

@@ -61,3 +61,10 @@ Build notes that do not change the plan. Changes to plan v2 are recorded in `ame
 - Notebook 10 (20 December 2026): figures, tables and the numbers JSON, read only from committed reports. Figure
   layout in `src/paper_figures.py` was changed after the freeze (legend placement in Figs. 3, 4 and 9, three look
   types in Fig. 7, validity windows drawn in separate rows in Fig. 9); no analysis code changed.
+- Extension study (20 December 2026, after the first study's results). Asked for tighter bounds and a stronger stress
+  world. Notebook 11 works on development data only and found that every planner flies only the paired look while the
+  calibration effort was spread evenly over 100 classes, and that the first study's stress worlds never reached the
+  paired look. Amendment 6 records the decisions (usage-weighted calibration; degraded sensor, camouflaged hazards and a
+  check-aware adversary; a fleet monitor with a response) and the development iterations of the monitor;
+  `docs/preregistration_2.md` fixes the tests on fresh namespaces. The throwaway offline copy was recreated for the
+  extension's offline checks and is deleted again when they end.
