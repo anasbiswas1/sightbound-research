@@ -48,3 +48,7 @@ Build notes that do not change the plan. Changes to plan v2 are recorded in `ame
   of B4's answers valid. The cached answers showed two causes: place ids written without quotes (the prompt shows the
   id as a bare placeholder) and checks on places the site does not have. Amendment 5 reads answers entry by entry;
   notebook 04, Stage 1c, measures both readers on the same cached answers.
+- Notebooks 05, 06 and 07 (20 December 2026) ran at the same time on three Colab runtimes (05 on an L4 GPU after
+  the A100 was not available; 06 and 07 on high-memory CPU runtimes) sharing the repository on Drive. Notebook 07
+  committed first, and its commit (nb07) also carries `reports/05_notes_test.csv`, which notebook 05 had already
+  written in its Stage 2; the file is notebook 05's output, unchanged by any later stage.

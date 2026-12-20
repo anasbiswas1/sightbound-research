@@ -1,0 +1,14 @@
+{
+  "audited_checks": 32726,
+  "audited_false_at_obs": 7826,
+  "audited_misses": 1,
+  "no_affordable_check_share": {
+    "0.01": 0.0,
+    "0.02": 0.0,
+    "0.05": 0.0,
+    "0.1": 0.0
+  },
+  "procedure_share_sb": {
+    "pair": 1.0
+  }
+}
