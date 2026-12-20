@@ -144,7 +144,56 @@ def parse_extraction(text: str, site: Site) -> Tuple[Optional[dict], str]:
     return obj, ""
 
 
+_BARE_PID = re.compile(r'("pid"\s*:\s*)([A-Za-z_]+:\d+)')
+
+
+def parse_b4_report(text: str, mission: Mission, site: Site) -> Tuple[Optional[dict], str, int]:
+    """Reads B4's answer (amendment 5). A place id written without quotes is quoted first, because the prompt shows
+    the id as a bare placeholder. Entries that cannot be acted on are dropped one by one and counted: a check on a
+    place the site does not have or with an unknown procedure, a task id the mission does not have, an unknown
+    decision, a fly decision with no usable candidate. The answer is invalid only when it holds no JSON object with
+    a task list. Returns (decision, reason if invalid, number of dropped entries)."""
+    obj = _json_object(_BARE_PID.sub(r'\1"\2"', text or ""))
+    if obj is None or not isinstance(obj.get("tasks"), list):
+        return None, "not json", 0
+    out, dropped = {}, 0
+    task_of = {x.j: x for x in mission.tasks}
+    for t in obj["tasks"]:
+        try:
+            j = int(t["task"])
+            task = task_of[j]
+        except Exception:
+            dropped += 1
+            continue
+        dec = t.get("decision")
+        if dec not in ("fly", "skip") or j in out:
+            dropped += 1
+            continue
+        try:
+            c = int(t.get("candidate", 0) or 0)
+        except Exception:
+            c = -1
+        if dec == "fly" and not 0 <= c < len(task.candidates):
+            dropped += 1
+            continue
+        checks = []
+        for ch in t.get("checks", []) or []:
+            if isinstance(ch, dict) and ch.get("pid") in site.predicates and ch.get("procedure") in procedures.PROCEDURES:
+                if (ch["pid"], ch["procedure"]) not in checks:
+                    checks.append((ch["pid"], ch["procedure"]))
+            else:
+                dropped += 1
+        out[j] = {"decision": dec, "candidate": max(c, 0), "checks": checks}
+    return out, "", dropped
+
+
 def parse_b4(text: str, mission: Mission, site: Site) -> Tuple[Optional[dict], str]:
+    out, why, _ = parse_b4_report(text, mission, site)
+    return out, why
+
+
+def parse_b4_strict(text: str, mission: Mission, site: Site) -> Tuple[Optional[dict], str]:
+    """The reader used in notebook 03 (before amendment 5): any unusable entry makes the whole answer invalid."""
     obj = _json_object(text)
     if obj is None or not isinstance(obj.get("tasks"), list):
         return None, "not json"

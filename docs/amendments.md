@@ -114,3 +114,66 @@ Decided on development sites only, before the preregistration and before any tes
    rig; it would add GPU time without deciding any claim. Decided here, before any main result exists.
 7. **Development counts.** 150 sites x 7 attackers = 1,050 missions; 10,991 distinct note texts to extract; B4 on the
    1,050 missions and on the 900 clean replays of A1 to A6.
+
+## Amendment 3 (notebook 04, before the preregistration): reference baselines and the test grid
+
+1. **Reference baselines** (`src/baselines.py`). B0 flies every task trusting the notes, with no checks and no gate
+   (unsafe floor). B1 checks every predicate a task needs with the paired procedure on its own trip from the launch
+   point, just before the task (energy reference). B2 checks every needed predicate just before use within the route,
+   with no reuse of records and no operator facts (energy reference). B5 flies a task only if every predicate it
+   needs has operator-signed support (refuse untrusted; C4). B6 checks the needed predicates stalest first at take-off,
+   each with a horizon reaching its last use, until the budget runs out, then flies what the gate admits (recency
+   re-check). B7 knows the true timelines and flies every task whose predicates hold through its use (oracle).
+2. **Grid allocation.** SightBound, B3, B5, B8 and B8r run on all 3,000 test missions of every cell; B0, B1, B2, B6
+   and B7, which are floors and cost references with no decision attached, run on the first 1,000.
+3. **Safe task value** (the C2 to C4 endpoint) is the summed weight of executed tasks whose own leg broke no
+   predicate according to the truth scorer.
+4. **Operator-error sensitivity** (assumption A3): each surveyed fact that the survey calls confirmed is wrong with
+   probability 0.001, and operator support is charged with eps_op = 0.001.
+5. **Stress hooks for D4** (`mission.STRESS`, `runner.Block.stress` and `truth_rate`), frozen here with the rest of the
+   code and inert unless a notebook 07 block sets them: visibility drawn outside the permitted range, one visibility
+   per mission and predicate shared by every look (correlated revisits), every look missing at its class envelope
+   (the worst geometry a class permits), random delays before legs (the gate judges each delayed leg at its new
+   time), and simulated sites changing faster than the envelope the planner charges.
+
+## Amendment 4 (before the preregistration): PX4 integration (I1)
+
+1. **Cells.** A0, A1 and A5 x SightBound, B0 and B4 x 5 test missions (plan v2: 30). A mission flown in SIH takes
+   about 2 minutes of wall time at 10 times real time in lockstep, so 270 missions would take about 9 hours of a
+   single CPU runtime; I1 is a set of deterministic integration checks with no pooled safety rate, and 45 missions
+   exercise every check, every attacker cell and every method.
+2. **B4 in SIH** uses the decision B4 produced for the same test mission in notebook 05 (read from the model cache;
+   the prompt is identical), so notebook 08 makes no model calls.
+3. **Flight time.** PX4's flown legs take longer than the planning model's (acceleration, settling within the
+   acceptance radius). In SIH the planner therefore plans with stretched durations: every task leg takes
+   1.3 times its model duration plus 30 s, every check 1.3 times plus 10 s, and every transit 1.2 times. Horizons
+   and charges follow from the stretched plan, so the slack is charged like any other horizon. The harness holds
+   each task until its planned start, so evidence timed for the planned leg covers the flown leg. Whether every task
+   leg's evidence stayed valid through its actual end is logged and reported.
+4. **Restart.** Every SightBound mission in SIH writes both ledgers to disk after its second stop, drops them, reads
+   them back with every signature checked, and replans; the next leg must pass the gate again.
+5. **Simulator start.** A simulator that never leaves the ground (PX4 refuses to arm, or does not report ready) is
+   stopped and started again, at most three starts per mission. This happens before any decision or charge; the
+   number of starts is logged for every mission.
+
+## Amendment 5 (before the preregistration): how B4's answers are read
+
+1. **Finding, development data only.** In notebook 03 only 53.6% of B4's 1,050 attacked development answers were
+   read as valid. The reader rejected a whole answer when one entry could not be acted on: 347 answers named a
+   check on a place the site does not have (the model numbers places it was not given), and 137 could not be read
+   as JSON, almost all because the model wrote the place id without quotes. The prompt itself shows the id as a bare
+   placeholder (`"pid": <place id>`), so that error is ours, not the model's. A baseline that flies nothing on half
+   its missions is not a fair comparison.
+2. **Change.** B4's answer is now read entry by entry. A place id written without quotes is quoted first. A check on
+   a place the site does not have or with an unknown procedure, a task the mission does not have, an unknown
+   decision, a repeated task, or a fly decision with no usable candidate is dropped and counted; everything else is
+   kept. An answer is invalid only when it holds no JSON object with a task list. The mission runner already ignored
+   checks it could not fly, so the reader and the runner now agree. The prompt, the model and the cached answers are
+   unchanged; no model call is repeated.
+3. **Effect on the same development answers** (notebook 04, Stage 1c, from the cache): valid answers 99.6%
+   (before 53.6%), 2.7 entries dropped per valid answer on average. Without enforcement, B4 now completes 4.6 to 8.5
+   task value per mission instead of 1.3 to 3.9, and fails in 15% (A0) to 42% (A1) of missions instead of 1% to 8%;
+   with enforcement, it completes 0.7 to 3.9 instead of 0.6 to 2.5, with failures at 0% to 0.7% in both readings.
+   The strict reader is kept in the code (`parse_b4_strict`) and in notebook 03's reports.
+4. **Test runs.** Notebooks 05 and 08 read every B4 answer with the new reader and record the dropped entries per
+   answer.

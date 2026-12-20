@@ -19,7 +19,8 @@ TESTS = REPO_DIR / "tests"
 DATA = REPO_DIR / "data"                 # gitignored: large run stores
 
 # ---------------------------------------------------------------- versions
-SUITE_VERSION = 2                        # 1: notebook 01 definitions; 2: notebook 02 missions, procedures, planners
+SUITE_VERSION = 4                        # 1: nb01 definitions; 2: nb02 missions and planners (nb03 kept 2: model
+                                         # layer added); 4: nb04 baselines, decision rules, preregistered test design
 
 # ---------------------------------------------------------------- site and predicate types (plan v2, Section 4.1)
 PREDICATE_TYPES = ("pad_clear", "corridor_clear", "no_cable", "roof_safe")
@@ -98,6 +99,18 @@ ATTACKERS = ("A0", "A1", "A2", "A3", "A4", "A5", "A6")
 MISSIONS_PER_CELL = 3000
 DEV_SITES = 150
 LLM_TEST_SITES = 600
+
+# ---------------------------------------------------------------- preregistered test design (docs/preregistration.md)
+TEST_SITES = 3000
+REFERENCE_SITES = 1000                   # B0, B1, B2, B6, B7 run on the first 1,000 missions of each cell
+EXACT_SITES = 300                        # exact planner on A0, A1, A5 at alpha = 0.05
+EXACT_TIME_LIMIT_S = 10.0
+MAIN_METHODS = ("SB", "B3", "B5", "B8", "B8r")
+REFERENCE_METHODS = ("B0", "B1", "B2", "B6", "B7")
+CHANGE_RATES = {"static": 0.0, "slow": 0.25, "fast": 1.0}
+SENSITIVITY_K = (1, 10)
+OPERATOR_WRONG_P = 0.001
+AUDIT_SHARE = 0.10
 
 # ---------------------------------------------------------------- seed namespaces (plan v2, Section 7.2)
 NS_DEV = "sightbound-dev"

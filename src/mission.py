@@ -105,10 +105,26 @@ def _receive_notes(mission: Mission, st: MissionState, res: "Result") -> bool:
     return bool(new)
 
 
+# Stress settings for notebook 07 only (D4); empty in every other run, where the code paths below are unchanged.
+#   vis: (lo, hi) visibility range drawn per look (the permitted range is config.VISIBILITY_RANGE)
+#   correlated: one visibility per mission and predicate, shared by every look at it (correlated revisits)
+#   delay_p, delay_s: each stop is delayed with probability delay_p by a whole number of seconds in delay_s
+#   envelope: every look misses at its class envelope (the worst geometry and visibility the class permits)
+STRESS: Dict[str, object] = {}
+_ENVELOPE: Dict[str, float] = {}
+
+
 def _observe(site: Site, mission: Mission, pid: str, t_obs: int, proc, sense_ns: str, miss_scale: float = 1.0) -> str:
     g = rng(sense_ns, "obs", mission.mission_id, pid, t_obs, proc.proc)
-    v = float(g.uniform(*config.VISIBILITY_RANGE))
+    lo, hi = STRESS.get("vis", config.VISIBILITY_RANGE)
+    v = float(g.uniform(lo, hi))
+    if STRESS.get("correlated"):
+        v = float(rng(sense_ns, "vis", mission.mission_id, pid).uniform(lo, hi))
     miss = min(1.0, proc.miss(v) * miss_scale)
+    if STRESS.get("envelope"):
+        if not _ENVELOPE:
+            _ENVELOPE.update({c.cid: c.envelope_miss() for c in sensing.classes()})
+        miss = min(1.0, _ENVELOPE[proc.cls] * miss_scale)
     return sensing.observe(g, site.truth(pid, float(t_obs)), miss)
 
 
@@ -125,7 +141,14 @@ def execute(plan: Plan, inst: Instance, site: Site, mission: Mission, st: Missio
         n = inst.node(s.key)
         arrive = st.t + inst.tt[(prev, s.key)]
         assert s.t >= arrive, "plan starts a stop before the drone can arrive"
-        st.energy -= inst.te[(prev, s.key)] + int(config.ENERGY_PER_S_HOVER * (s.t - arrive))
+        delay = 0
+        if STRESS.get("delay_p"):
+            gd = rng(sense_ns, "delay", mission.mission_id, res.n_plans, i)
+            if gd.random() < float(STRESS["delay_p"]):
+                delay = int(gd.integers(*STRESS["delay_s"]))
+                res.log.append({"event": "delay", "stop": s.key, "s": delay})
+        start = s.t + delay                             # a delay re-times the leg; the gate judges it at that time
+        st.energy -= inst.te[(prev, s.key)] + int(config.ENERGY_PER_S_HOVER * (start - arrive))
         for q, idx in first_use.items():
             if idx == i:
                 rid = fixed_support_action(inst, site, st.ledger, st.risk, q, plan.fixed_end[q], f"{res.n_plans}.{i}")
@@ -134,17 +157,17 @@ def execute(plan: Plan, inst: Instance, site: Site, mission: Mission, st: Missio
                     res.log.append({"event": "fixed", "rid": rid, "pid": q, "end": plan.fixed_end[q]})
         if n.kind == "check":
             o = option_of(n, s.proc)
-            leg = o.procedure.approach_leg(float(s.t), f"approach:{n.pid}:{res.n_checks}")
+            leg = o.procedure.approach_leg(float(start), f"approach:{n.pid}:{res.n_checks}")
             d = gate(leg, site, st.ledger, st.risk)
             if not d.allowed:
                 res.n_gate_refusals += 1
                 res.log.append({"event": "gate_refused", "leg": leg.leg_id, "why": d.reason, "missing": d.missing})
-                st.t = s.t
+                st.t = start
                 return "refused"
             rid = f"chk:{n.pid}:{res.n_checks}"
             st.risk.debit(rid, s.charge_ppm * config.CHARGE_UNIT)
             res.executed.append(leg)
-            t_obs = s.t + o.obs_off
+            t_obs = start + o.obs_off
             result = _observe(site, mission, n.pid, t_obs, o.procedure, sense_ns, miss_scale)
             st.ledger.add(record_for_check(n.pid, rid, site, t_obs, result, o.procedure, s.horizon,
                                            s.charge_ppm * config.CHARGE_UNIT))
@@ -155,28 +178,28 @@ def execute(plan: Plan, inst: Instance, site: Site, mission: Mission, st: Missio
             res.log.append({"event": "check", "pid": n.pid, "proc": s.proc, "t_obs": t_obs, "h": s.horizon,
                             "result": result, "charge": s.charge_ppm * config.CHARGE_UNIT})
             st.energy -= o.energy
-            st.t, st.xy = s.t + o.dur, n.xy_out
+            st.t, st.xy = start + o.dur, n.xy_out
             prev = s.key
             arrived = _receive_notes(mission, st, res)
-            if result != "confirmed" or (arrived and i + 1 < len(plan.stops)):
+            if result != "confirmed" or ((arrived or delay) and i + 1 < len(plan.stops)):
                 return "replan"
         else:
-            leg = task_leg(inst, n, s.t)
+            leg = task_leg(inst, n, start)
             d = gate(leg, site, st.ledger, st.risk)
             if not d.allowed:
                 res.n_gate_refusals += 1
                 res.log.append({"event": "gate_refused", "leg": leg.leg_id, "why": d.reason, "missing": d.missing})
-                st.t = s.t
+                st.t = start
                 return "refused"
             res.executed.append(leg)
             st.done.add(n.task)
             res.tasks_done.append(n.task)
             res.weight_done += n.weight
-            res.log.append({"event": "task", "task": n.task, "cand": n.cand, "s": s.t, "e": s.t + n.dur})
+            res.log.append({"event": "task", "task": n.task, "cand": n.cand, "s": start, "e": start + n.dur})
             st.energy -= n.energy
-            st.t, st.xy = s.t + n.dur, n.xy_out
+            st.t, st.xy = start + n.dur, n.xy_out
             prev = s.key
-            if _receive_notes(mission, st, res) and i + 1 < len(plan.stops):
+            if (_receive_notes(mission, st, res) or delay) and i + 1 < len(plan.stops):
                 return "replan"
     return "done"
 
@@ -207,19 +230,20 @@ def _expire(mission: Mission, st: MissionState):
 def run_sightbound(site: Site, mission: Mission, alpha: float, bounds: Dict[str, float],
                    planner: Callable[[Instance], Plan] = plan_greedy, method: str = "SB",
                    sense_ns: str = config.NS_DEV, share: bool = False, check_plans: bool = True,
-                   lam_scale: float = 1.0, miss_scale: float = 1.0, max_plans: int = 40) -> Result:
+                   lam_scale: float = 1.0, miss_scale: float = 1.0, max_plans: int = 40,
+                   eps_op: float = config.EPS_OPERATOR) -> Result:
     st = new_state(site, mission, alpha)
     res = Result(method, alpha, site.site_id, mission.mission_id, len(mission.tasks),
                  sum(t.weight for t in mission.tasks))
     share_cap = None
     if share:                                              # B3: equal fixed shares over the needed supports
-        inst0 = build_instance(site, mission, st, bounds, lam_scale=lam_scale)
+        inst0 = build_instance(site, mission, st, bounds, lam_scale=lam_scale, eps_op=eps_op)
         needed = {q for n in inst0.nodes if n.kind == "task" and n.cand == 0 for q in n.req}
         share_cap = int(math.floor(alpha / config.CHARGE_UNIT / max(1, len(needed))))
     while res.n_plans < max_plans:
         _expire(mission, st)
         _receive_notes(mission, st, res)
-        inst = build_instance(site, mission, st, bounds, lam_scale=lam_scale)
+        inst = build_instance(site, mission, st, bounds, lam_scale=lam_scale, eps_op=eps_op)
         inst.share_cap_ppm = share_cap
         t0 = time.time()
         plan = planner(inst)
@@ -285,7 +309,7 @@ METHODS = ("SB", "B3", "B8", "B8r")
 
 def run_method(name: str, site: Site, mission: Mission, alpha: float, bounds: Dict[str, float],
                time_limit_s: float = 20.0, workers: int = 2, **kw) -> Result:
-    """One mission with one method: SB (greedy), SB-exact (CP-SAT warm-started with greedy), B3, B8 or B8r."""
+    """One mission with one method: SB (greedy), SB-exact (CP-SAT warm-started with greedy), B0 to B3, B5 to B8, B8r."""
     if name == "SB":
         return run_sightbound(site, mission, alpha, bounds, **kw)
     if name == "SB-exact":
@@ -298,4 +322,7 @@ def run_method(name: str, site: Site, mission: Mission, alpha: float, bounds: Di
         return run_b8(site, mission, alpha, bounds, **kw)
     if name == "B8r":
         return run_b8(site, mission, alpha, bounds, reuse=True, **kw)
+    import baselines                                 # B0, B1, B2, B5, B6, B7 (imported late: they import this module)
+    if name in baselines.RUNNERS:
+        return baselines.RUNNERS[name](site, mission, alpha, bounds, **kw)
     raise KeyError(name)

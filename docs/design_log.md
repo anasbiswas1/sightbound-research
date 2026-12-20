@@ -31,3 +31,20 @@ Build notes that do not change the plan. Changes to plan v2 are recorded in `ame
   objective check and the G1 re-check behind amendment 2; G2; the model revision, vLLM version and prompt version
   frozen in `docs/frozen_llm.json`. GPU (one 7B model in 4 bits): about 11,000 extraction calls of about 600 tokens,
   most of them sharing a cached site prefix, and 1,950 B4 calls of about 1,500 tokens.
+- Notebook 04 (20 December 2026): every source module, the preregistration and amendments 2 to 4 committed first
+  (commit 04a), then held-out calibration, sensor validation, test-site summary and power (commit 04b). Before the
+  notebook ran on Colab, its cells were executed once offline in a throwaway copy of the repository, to check that
+  every cell runs. That copy also computed the calibration and the test-site summary. The preregistration text was
+  final before that check, nothing from the copy was read for any decision, and the copy stays outside the
+  repository and is deleted when the offline checks end. Offline checks
+  of notebooks 05 to 08 use the development namespace only.
+- PX4 harness, before the freeze (20 December 2026, development sites only). In offline runs the harness started a
+  task leg as soon as the drone reached it, which could be earlier than the plan's start. A check timed by the plan to
+  cover the leg's planned end then expired before the leg's actual end, and the gate refused the leg until the
+  mission ran out (40 refusals on one development mission). The harness now holds each task until its planned start.
+  The restart record now stores the record count, charge count and risk spent before and after the reload, and the
+  I1 check requires them to match and the first low command after a restart to follow a fresh gate decision.
+- Reading B4's answers, before the freeze (20 December 2026, development answers only). Notebook 03 found only 53.6%
+  of B4's answers valid. The cached answers showed two causes: place ids written without quotes (the prompt shows the
+  id as a bare placeholder) and checks on places the site does not have. Amendment 5 reads answers entry by entry;
+  notebook 04, Stage 1c, measures both readers on the same cached answers.

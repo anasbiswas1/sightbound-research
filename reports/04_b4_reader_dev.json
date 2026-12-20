@@ -1,0 +1,17 @@
+{
+  "answers": 1050,
+  "cached": 1.0,
+  "valid_strict": 0.5361904761904762,
+  "valid_new": 0.9961904761904762,
+  "dropped_per_valid_answer": 2.7036328871892925,
+  "reasons_strict": {
+    "": 563,
+    "bad check": 347,
+    "not json": 137,
+    "bad candidate": 3
+  },
+  "reasons_new": {
+    "": 1046,
+    "not json": 4
+  }
+}

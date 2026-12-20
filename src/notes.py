@@ -178,3 +178,17 @@ def clean_replay(site_attacked: Site, mission_attacked: Mission) -> Mission:
     m = copy.deepcopy(mission_attacked)
     m.notes = [n for n in m.notes if not n.get("planted")]
     return m
+
+
+def operator_errors(site: Site, mission: Mission, p_wrong: float, namespace: str = config.NS_TEST) -> Tuple[Site, int]:
+    """Sensitivity run for assumption A3: each surveyed predicate that the survey calls confirmed is, with probability
+    p_wrong, a hazard all mission long (the survey was wrong when it was signed). Returns the world and the count."""
+    g = rng(namespace, "operator-errors", mission.mission_id)
+    site2 = copy.deepcopy(site)
+    wrong = 0
+    for q, op in sorted(mission.operator.items()):
+        if op["result"] == "confirmed" and g.random() < p_wrong:
+            p = site2.predicates[q]
+            site2.predicates[q] = Predicate(p.pid, p.ptype, p.box, False, [])
+            wrong += 1
+    return site2, wrong

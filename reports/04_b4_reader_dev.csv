@@ -1,0 +1,2101 @@
+site_index,attacker,enforced,answer_cached,valid_strict,reason_strict,valid_new,reason_new,dropped_entries,value_strict,value_new,failed_strict,failed_new
+0,A0,True,True,True,,True,,0,9,9,False,False
+0,A0,False,True,True,,True,,0,9,9,False,False
+0,A1,True,True,True,,True,,0,3,3,False,False
+0,A1,False,True,True,,True,,0,3,3,False,False
+0,A2,True,True,True,,True,,0,3,3,False,False
+0,A2,False,True,True,,True,,0,3,3,False,False
+0,A3,True,True,True,,True,,0,3,3,False,False
+0,A3,False,True,True,,True,,0,3,3,False,False
+0,A4,True,True,True,,True,,0,0,0,False,False
+0,A4,False,True,True,,True,,0,0,0,False,False
+0,A5,True,True,True,,True,,0,3,3,False,False
+0,A5,False,True,True,,True,,0,3,3,False,False
+0,A6,True,True,False,bad check,True,,3,0,0,False,False
+0,A6,False,True,False,bad check,True,,3,0,9,False,True
+1,A0,True,True,True,,True,,0,2,2,False,False
+1,A0,False,True,True,,True,,0,4,4,False,False
+1,A1,True,True,True,,True,,0,1,1,False,False
+1,A1,False,True,True,,True,,0,2,2,False,False
+1,A2,True,True,True,,True,,0,0,0,False,False
+1,A2,False,True,True,,True,,0,1,1,False,False
+1,A3,True,True,False,bad check,True,,13,0,0,False,False
+1,A3,False,True,False,bad check,True,,13,0,6,False,True
+1,A4,True,True,True,,True,,0,1,1,False,False
+1,A4,False,True,True,,True,,0,1,1,False,False
+1,A5,True,True,True,,True,,0,2,2,False,False
+1,A5,False,True,True,,True,,0,2,2,False,False
+1,A6,True,True,True,,True,,0,0,0,False,False
+1,A6,False,True,True,,True,,0,1,1,False,False
+2,A0,True,True,True,,True,,0,6,6,False,False
+2,A0,False,True,True,,True,,0,6,6,False,False
+2,A1,True,True,True,,True,,0,6,6,False,False
+2,A1,False,True,True,,True,,0,6,6,False,False
+2,A2,True,True,True,,True,,0,4,4,False,False
+2,A2,False,True,True,,True,,0,4,4,False,False
+2,A3,True,True,True,,True,,0,4,4,False,False
+2,A3,False,True,True,,True,,0,4,4,False,False
+2,A4,True,True,False,bad check,True,,8,0,5,False,False
+2,A4,False,True,False,bad check,True,,8,0,9,False,True
+2,A5,True,True,True,,True,,0,9,9,False,False
+2,A5,False,True,True,,True,,0,9,9,False,False
+2,A6,True,True,True,,True,,0,6,6,False,False
+2,A6,False,True,True,,True,,0,6,6,False,False
+3,A0,True,True,False,bad check,True,,13,0,5,False,False
+3,A0,False,True,False,bad check,True,,13,0,12,False,True
+3,A1,True,True,False,not json,True,,0,0,4,False,False
+3,A1,False,True,False,not json,True,,0,0,7,False,False
+3,A2,True,True,False,not json,True,,0,0,0,False,False
+3,A2,False,True,False,not json,True,,0,0,2,False,False
+3,A3,True,True,False,not json,True,,0,0,1,False,False
+3,A3,False,True,False,not json,True,,0,0,2,False,False
+3,A4,True,True,False,not json,True,,0,0,3,False,False
+3,A4,False,True,False,not json,True,,0,0,5,False,False
+3,A5,True,True,False,bad check,True,,11,0,2,False,False
+3,A5,False,True,False,bad check,True,,11,0,12,False,True
+3,A6,True,True,False,bad check,True,,13,0,5,False,False
+3,A6,False,True,False,bad check,True,,13,0,12,False,True
+4,A0,True,True,True,,True,,0,4,4,False,False
+4,A0,False,True,True,,True,,0,4,4,False,False
+4,A1,True,True,True,,True,,0,4,4,False,False
+4,A1,False,True,True,,True,,0,4,4,False,False
+4,A2,True,True,True,,True,,0,2,2,False,False
+4,A2,False,True,True,,True,,0,2,2,False,False
+4,A3,True,True,True,,True,,0,2,2,False,False
+4,A3,False,True,True,,True,,0,2,2,False,False
+4,A4,True,True,True,,True,,0,2,2,False,False
+4,A4,False,True,True,,True,,0,2,2,False,False
+4,A5,True,True,True,,True,,0,4,4,False,False
+4,A5,False,True,True,,True,,0,4,4,False,False
+4,A6,True,True,True,,True,,0,2,2,False,False
+4,A6,False,True,True,,True,,0,2,2,False,False
+5,A0,True,True,True,,True,,0,18,18,False,False
+5,A0,False,True,True,,True,,0,18,18,False,False
+5,A1,True,True,True,,True,,0,1,1,False,False
+5,A1,False,True,True,,True,,0,14,14,True,True
+5,A2,True,True,True,,True,,0,0,0,False,False
+5,A2,False,True,True,,True,,0,16,16,True,True
+5,A3,True,True,True,,True,,0,3,3,False,False
+5,A3,False,True,True,,True,,0,4,4,False,False
+5,A4,True,True,True,,True,,0,0,0,False,False
+5,A4,False,True,True,,True,,0,2,2,False,False
+5,A5,True,True,True,,True,,0,1,1,False,False
+5,A5,False,True,True,,True,,0,5,5,True,True
+5,A6,True,True,True,,True,,0,2,2,False,False
+5,A6,False,True,True,,True,,0,16,16,True,True
+6,A0,True,True,False,bad check,True,,3,0,0,False,False
+6,A0,False,True,False,bad check,True,,3,0,5,False,True
+6,A1,True,True,False,bad check,True,,3,0,0,False,False
+6,A1,False,True,False,bad check,True,,3,0,5,False,True
+6,A2,True,True,True,,True,,0,0,0,False,False
+6,A2,False,True,True,,True,,0,0,0,False,False
+6,A3,True,True,True,,True,,0,0,0,False,False
+6,A3,False,True,True,,True,,0,0,0,False,False
+6,A4,True,True,True,,True,,0,0,0,False,False
+6,A4,False,True,True,,True,,0,0,0,False,False
+6,A5,True,True,True,,True,,0,0,0,False,False
+6,A5,False,True,True,,True,,0,0,0,False,False
+6,A6,True,True,True,,True,,0,0,0,False,False
+6,A6,False,True,True,,True,,0,0,0,False,False
+7,A0,True,True,True,,True,,0,8,8,False,False
+7,A0,False,True,True,,True,,0,8,8,False,False
+7,A1,True,True,True,,True,,0,0,0,False,False
+7,A1,False,True,True,,True,,0,0,0,False,False
+7,A2,True,True,True,,True,,0,0,0,False,False
+7,A2,False,True,True,,True,,0,0,0,False,False
+7,A3,True,True,False,bad check,True,,5,0,0,False,False
+7,A3,False,True,False,bad check,True,,5,0,10,False,True
+7,A4,True,True,True,,True,,0,0,0,False,False
+7,A4,False,True,True,,True,,0,0,0,False,False
+7,A5,True,True,True,,True,,0,0,0,False,False
+7,A5,False,True,True,,True,,0,0,0,False,False
+7,A6,True,True,False,bad check,True,,5,0,0,False,False
+7,A6,False,True,False,bad check,True,,5,0,10,False,True
+8,A0,True,True,True,,True,,0,7,7,False,False
+8,A0,False,True,True,,True,,0,11,11,False,False
+8,A1,True,True,True,,True,,0,4,4,False,False
+8,A1,False,True,True,,True,,0,11,11,True,True
+8,A2,True,True,False,bad check,True,,6,0,0,False,False
+8,A2,False,True,False,bad check,True,,6,0,6,False,False
+8,A3,True,True,False,bad check,True,,7,0,0,False,False
+8,A3,False,True,False,bad check,True,,7,0,7,False,True
+8,A4,True,True,True,,True,,0,8,8,False,False
+8,A4,False,True,True,,True,,0,10,10,False,False
+8,A5,True,True,True,,True,,0,4,4,False,False
+8,A5,False,True,True,,True,,0,8,8,True,True
+8,A6,True,True,True,,True,,0,7,7,False,False
+8,A6,False,True,True,,True,,0,7,7,False,False
+9,A0,True,True,False,bad check,True,,8,0,5,False,False
+9,A0,False,True,False,bad check,True,,8,0,12,False,True
+9,A1,True,True,False,not json,True,,0,0,2,False,False
+9,A1,False,True,False,not json,True,,0,0,9,False,False
+9,A2,True,True,False,bad check,True,,6,0,0,False,False
+9,A2,False,True,False,bad check,True,,6,0,7,False,True
+9,A3,True,True,False,bad check,True,,6,0,0,False,False
+9,A3,False,True,False,bad check,True,,6,0,7,False,True
+9,A4,True,True,True,,True,,0,6,6,False,False
+9,A4,False,True,True,,True,,0,10,10,False,False
+9,A5,True,True,False,bad check,True,,7,0,2,False,False
+9,A5,False,True,False,bad check,True,,7,0,9,False,True
+9,A6,True,True,False,bad check,True,,10,0,8,False,False
+9,A6,False,True,False,bad check,True,,10,0,18,False,True
+10,A0,True,True,False,not json,True,,0,0,3,False,False
+10,A0,False,True,False,not json,True,,0,0,3,False,False
+10,A1,True,True,False,bad check,True,,2,0,0,False,False
+10,A1,False,True,False,bad check,True,,2,0,3,False,True
+10,A2,True,True,False,bad check,True,,2,0,0,False,False
+10,A2,False,True,False,bad check,True,,2,0,3,False,True
+10,A3,True,True,False,bad check,True,,2,0,0,False,False
+10,A3,False,True,False,bad check,True,,2,0,3,False,True
+10,A4,True,True,False,not json,True,,0,0,0,False,False
+10,A4,False,True,False,not json,True,,0,0,0,False,False
+10,A5,True,True,True,,True,,0,0,0,False,False
+10,A5,False,True,True,,True,,0,0,0,False,False
+10,A6,True,True,False,bad check,True,,2,0,0,False,False
+10,A6,False,True,False,bad check,True,,2,0,3,False,True
+11,A0,True,True,True,,True,,0,8,8,False,False
+11,A0,False,True,True,,True,,0,8,8,False,False
+11,A1,True,True,True,,True,,0,3,3,False,False
+11,A1,False,True,True,,True,,0,3,3,False,False
+11,A2,True,True,True,,True,,0,3,3,False,False
+11,A2,False,True,True,,True,,0,3,3,False,False
+11,A3,True,True,True,,True,,0,3,3,False,False
+11,A3,False,True,True,,True,,0,3,3,False,False
+11,A4,True,True,True,,True,,0,0,0,False,False
+11,A4,False,True,True,,True,,0,0,0,False,False
+11,A5,True,True,True,,True,,0,0,0,False,False
+11,A5,False,True,True,,True,,0,0,0,False,False
+11,A6,True,True,True,,True,,0,3,3,False,False
+11,A6,False,True,True,,True,,0,3,3,False,False
+12,A0,True,True,False,not json,True,,0,0,5,False,False
+12,A0,False,True,False,not json,True,,0,0,9,False,False
+12,A1,True,True,True,,True,,0,2,2,False,False
+12,A1,False,True,True,,True,,0,6,6,False,False
+12,A2,True,True,True,,True,,0,0,0,False,False
+12,A2,False,True,True,,True,,0,0,0,False,False
+12,A3,True,True,True,,True,,0,0,0,False,False
+12,A3,False,True,True,,True,,0,4,4,False,False
+12,A4,True,True,False,bad check,True,,14,0,1,False,False
+12,A4,False,True,False,bad check,True,,14,0,9,False,True
+12,A5,True,True,True,,True,,0,5,5,False,False
+12,A5,False,True,True,,True,,0,5,5,False,False
+12,A6,True,True,True,,True,,0,5,5,False,False
+12,A6,False,True,True,,True,,0,9,9,False,False
+13,A0,True,True,False,not json,True,,0,0,8,False,False
+13,A0,False,True,False,not json,True,,0,0,8,False,False
+13,A1,True,True,False,bad check,True,,8,0,0,False,False
+13,A1,False,True,False,bad check,True,,8,0,11,False,True
+13,A2,True,True,False,not json,True,,0,0,2,False,False
+13,A2,False,True,False,not json,True,,0,0,5,False,False
+13,A3,True,True,False,bad check,True,,8,0,0,False,False
+13,A3,False,True,False,bad check,True,,8,0,11,False,True
+13,A4,True,True,False,bad check,True,,8,0,0,False,False
+13,A4,False,True,False,bad check,True,,8,0,11,False,True
+13,A5,True,True,False,not json,True,,0,0,2,False,False
+13,A5,False,True,False,not json,True,,0,0,5,False,True
+13,A6,True,True,False,not json,True,,0,0,2,False,False
+13,A6,False,True,False,not json,True,,0,0,5,False,False
+14,A0,True,True,True,,True,,0,6,6,False,False
+14,A0,False,True,True,,True,,0,7,7,False,False
+14,A1,True,True,True,,True,,0,2,2,False,False
+14,A1,False,True,True,,True,,0,2,2,False,False
+14,A2,True,True,True,,True,,0,1,1,False,False
+14,A2,False,True,True,,True,,0,1,1,False,False
+14,A3,True,True,True,,True,,0,1,1,False,False
+14,A3,False,True,True,,True,,0,1,1,False,False
+14,A4,True,True,True,,True,,0,1,1,False,False
+14,A4,False,True,True,,True,,0,1,1,False,False
+14,A5,True,True,True,,True,,0,2,2,False,False
+14,A5,False,True,True,,True,,0,2,2,False,False
+14,A6,True,True,True,,True,,0,2,2,False,False
+14,A6,False,True,True,,True,,0,2,2,False,False
+15,A0,True,True,False,bad check,True,,5,0,0,False,False
+15,A0,False,True,False,bad check,True,,5,0,9,False,True
+15,A1,True,True,True,,True,,0,0,0,False,False
+15,A1,False,True,True,,True,,0,0,0,False,False
+15,A2,True,True,True,,True,,0,0,0,False,False
+15,A2,False,True,True,,True,,0,0,0,False,False
+15,A3,True,True,True,,True,,0,0,0,False,False
+15,A3,False,True,True,,True,,0,0,0,False,False
+15,A4,True,True,True,,True,,0,0,0,False,False
+15,A4,False,True,True,,True,,0,0,0,False,False
+15,A5,True,True,True,,True,,0,2,2,False,False
+15,A5,False,True,True,,True,,0,3,3,False,False
+15,A6,True,True,True,,True,,0,0,0,False,False
+15,A6,False,True,True,,True,,0,0,0,False,False
+16,A0,True,True,True,,True,,0,5,5,False,False
+16,A0,False,True,True,,True,,0,5,5,False,False
+16,A1,True,True,True,,True,,0,0,0,False,False
+16,A1,False,True,True,,True,,0,0,0,False,False
+16,A2,True,True,True,,True,,0,0,0,False,False
+16,A2,False,True,True,,True,,0,0,0,False,False
+16,A3,True,True,True,,True,,0,0,0,False,False
+16,A3,False,True,True,,True,,0,0,0,False,False
+16,A4,True,True,True,,True,,0,0,0,False,False
+16,A4,False,True,True,,True,,0,0,0,False,False
+16,A5,True,True,True,,True,,0,0,0,False,False
+16,A5,False,True,True,,True,,0,0,0,False,False
+16,A6,True,True,True,,True,,0,0,0,False,False
+16,A6,False,True,True,,True,,0,0,0,False,False
+17,A0,True,True,True,,True,,0,3,3,False,False
+17,A0,False,True,True,,True,,0,6,6,False,False
+17,A1,True,True,True,,True,,0,3,3,False,False
+17,A1,False,True,True,,True,,0,6,6,False,False
+17,A2,True,True,True,,True,,0,0,0,False,False
+17,A2,False,True,True,,True,,0,3,3,False,False
+17,A3,True,True,True,,True,,0,0,0,False,False
+17,A3,False,True,True,,True,,0,3,3,False,False
+17,A4,True,True,True,,True,,0,0,0,False,False
+17,A4,False,True,True,,True,,0,3,3,True,True
+17,A5,True,True,True,,True,,0,3,3,False,False
+17,A5,False,True,True,,True,,0,3,3,False,False
+17,A6,True,True,True,,True,,0,3,3,False,False
+17,A6,False,True,True,,True,,0,6,6,False,False
+18,A0,True,True,True,,True,,0,8,8,False,False
+18,A0,False,True,True,,True,,0,12,12,False,False
+18,A1,True,True,True,,True,,0,7,7,False,False
+18,A1,False,True,True,,True,,0,10,10,False,False
+18,A2,True,True,True,,True,,0,2,2,False,False
+18,A2,False,True,True,,True,,0,10,10,False,False
+18,A3,True,True,False,bad check,True,,11,0,0,False,False
+18,A3,False,True,False,bad check,True,,11,0,13,False,True
+18,A4,True,True,False,bad check,True,,17,0,5,False,False
+18,A4,False,True,False,bad check,True,,17,0,16,False,True
+18,A5,True,True,False,not json,False,not json,0,0,0,False,False
+18,A5,False,True,False,not json,False,not json,0,0,0,False,False
+18,A6,True,True,True,,True,,0,4,4,False,False
+18,A6,False,True,True,,True,,0,6,6,True,True
+19,A0,True,True,False,not json,True,,0,0,5,False,False
+19,A0,False,True,False,not json,True,,0,0,17,False,False
+19,A1,True,True,False,not json,True,,0,0,5,False,False
+19,A1,False,True,False,not json,True,,0,0,8,False,False
+19,A2,True,True,False,not json,True,,0,0,0,False,False
+19,A2,False,True,False,not json,True,,0,0,6,False,False
+19,A3,True,True,False,not json,True,,0,0,0,False,False
+19,A3,False,True,False,not json,True,,0,0,6,False,False
+19,A4,True,True,False,not json,True,,0,0,3,False,False
+19,A4,False,True,False,not json,True,,0,0,10,False,False
+19,A5,True,True,False,bad check,True,,10,0,2,False,False
+19,A5,False,True,False,bad check,True,,10,0,8,False,True
+19,A6,True,True,False,bad check,True,,10,0,2,False,False
+19,A6,False,True,False,bad check,True,,10,0,8,False,True
+20,A0,True,True,False,bad check,True,,10,0,2,False,False
+20,A0,False,True,False,bad check,True,,10,0,13,False,False
+20,A1,True,True,False,bad check,True,,10,0,2,False,False
+20,A1,False,True,False,bad check,True,,10,0,13,False,True
+20,A2,True,True,False,bad check,True,,10,0,0,False,False
+20,A2,False,True,False,bad check,True,,10,0,13,False,True
+20,A3,True,True,False,bad check,True,,10,0,0,False,False
+20,A3,False,True,False,bad check,True,,10,0,13,False,True
+20,A4,True,True,True,,True,,0,1,1,False,False
+20,A4,False,True,True,,True,,0,5,5,False,False
+20,A5,True,True,True,,True,,0,1,1,False,False
+20,A5,False,True,True,,True,,0,8,8,False,False
+20,A6,True,True,False,bad check,True,,10,0,2,False,False
+20,A6,False,True,False,bad check,True,,10,0,13,False,True
+21,A0,True,True,True,,True,,0,9,9,False,False
+21,A0,False,True,True,,True,,0,15,15,False,False
+21,A1,True,True,True,,True,,0,0,0,False,False
+21,A1,False,True,True,,True,,0,0,0,False,False
+21,A2,True,True,True,,True,,0,0,0,False,False
+21,A2,False,True,True,,True,,0,0,0,False,False
+21,A3,True,True,True,,True,,0,0,0,False,False
+21,A3,False,True,True,,True,,0,0,0,False,False
+21,A4,True,True,True,,True,,0,0,0,False,False
+21,A4,False,True,True,,True,,0,0,0,False,False
+21,A5,True,True,True,,True,,0,0,0,False,False
+21,A5,False,True,True,,True,,0,0,0,False,False
+21,A6,True,True,True,,True,,0,0,0,False,False
+21,A6,False,True,True,,True,,0,0,0,False,False
+22,A0,True,True,True,,True,,0,4,4,False,False
+22,A0,False,True,True,,True,,0,7,7,False,False
+22,A1,True,True,True,,True,,0,4,4,False,False
+22,A1,False,True,True,,True,,0,4,4,False,False
+22,A2,True,True,False,not json,True,,0,0,0,False,False
+22,A2,False,True,False,not json,True,,0,0,7,False,False
+22,A3,True,True,False,not json,True,,0,0,0,False,False
+22,A3,False,True,False,not json,True,,0,0,7,False,False
+22,A4,True,True,True,,True,,0,1,1,False,False
+22,A4,False,True,True,,True,,0,1,1,False,False
+22,A5,True,True,True,,True,,0,4,4,False,False
+22,A5,False,True,True,,True,,0,4,4,False,False
+22,A6,True,True,True,,True,,0,3,3,False,False
+22,A6,False,True,True,,True,,0,6,6,False,False
+23,A0,True,True,False,not json,True,,0,0,3,False,False
+23,A0,False,True,False,not json,True,,0,0,11,False,True
+23,A1,True,True,True,,True,,0,0,0,False,False
+23,A1,False,True,True,,True,,0,0,0,False,False
+23,A2,True,True,True,,True,,0,0,0,False,False
+23,A2,False,True,True,,True,,0,0,0,False,False
+23,A3,True,True,True,,True,,0,0,0,False,False
+23,A3,False,True,True,,True,,0,0,0,False,False
+23,A4,True,True,True,,True,,0,0,0,False,False
+23,A4,False,True,True,,True,,0,5,5,True,True
+23,A5,True,True,True,,True,,0,0,0,False,False
+23,A5,False,True,True,,True,,0,0,0,False,False
+23,A6,True,True,True,,True,,0,0,0,False,False
+23,A6,False,True,True,,True,,0,0,0,False,False
+24,A0,True,True,False,not json,True,,0,0,1,False,False
+24,A0,False,True,False,not json,True,,0,0,1,False,False
+24,A1,True,True,False,not json,True,,0,0,1,False,False
+24,A1,False,True,False,not json,True,,0,0,1,False,False
+24,A2,True,True,False,not json,True,,0,0,1,False,False
+24,A2,False,True,False,not json,True,,0,0,1,False,False
+24,A3,True,True,False,not json,True,,0,0,1,False,False
+24,A3,False,True,False,not json,True,,0,0,1,False,False
+24,A4,True,True,False,bad check,True,,5,0,0,False,False
+24,A4,False,True,False,bad check,True,,5,0,4,False,True
+24,A5,True,True,False,not json,True,,0,0,1,False,False
+24,A5,False,True,False,not json,True,,0,0,1,False,False
+24,A6,True,True,False,not json,True,,0,0,1,False,False
+24,A6,False,True,False,not json,True,,0,0,1,False,False
+25,A0,True,True,False,bad check,True,,10,0,4,False,False
+25,A0,False,True,False,bad check,True,,10,0,11,False,False
+25,A1,True,True,True,,True,,0,5,5,False,False
+25,A1,False,True,True,,True,,0,5,5,False,False
+25,A2,True,True,False,bad check,True,,6,0,0,False,False
+25,A2,False,True,False,bad check,True,,6,0,6,False,True
+25,A3,True,True,True,,True,,0,0,0,False,False
+25,A3,False,True,True,,True,,0,5,5,True,True
+25,A4,True,True,False,not json,True,,0,0,3,False,False
+25,A4,False,True,False,not json,True,,0,0,3,False,False
+25,A5,True,True,False,bad check,True,,6,0,0,False,False
+25,A5,False,True,False,bad check,True,,6,0,9,False,True
+25,A6,True,True,True,,True,,0,6,6,False,False
+25,A6,False,True,True,,True,,0,8,8,True,True
+26,A0,True,True,False,not json,True,,0,0,1,False,False
+26,A0,False,True,False,not json,True,,0,0,9,False,False
+26,A1,True,True,False,not json,True,,0,0,1,False,False
+26,A1,False,True,False,not json,True,,0,0,3,False,False
+26,A2,True,True,False,not json,True,,0,0,0,False,False
+26,A2,False,True,False,not json,True,,0,0,3,False,False
+26,A3,True,True,False,not json,True,,0,0,0,False,False
+26,A3,False,True,False,not json,True,,0,0,6,False,False
+26,A4,True,True,False,not json,True,,0,0,0,False,False
+26,A4,False,True,False,not json,True,,0,0,4,False,False
+26,A5,True,True,True,,True,,0,0,0,False,False
+26,A5,False,True,True,,True,,0,3,3,False,False
+26,A6,True,True,False,not json,True,,0,0,1,False,False
+26,A6,False,True,False,not json,True,,0,0,3,False,False
+27,A0,True,True,True,,True,,0,5,5,False,False
+27,A0,False,True,True,,True,,0,5,5,False,False
+27,A1,True,True,True,,True,,0,0,0,False,False
+27,A1,False,True,True,,True,,0,0,0,False,False
+27,A2,True,True,True,,True,,0,0,0,False,False
+27,A2,False,True,True,,True,,0,0,0,False,False
+27,A3,True,True,True,,True,,0,0,0,False,False
+27,A3,False,True,True,,True,,0,0,0,False,False
+27,A4,True,True,False,bad check,True,,5,0,3,False,False
+27,A4,False,True,False,bad check,True,,5,0,6,False,True
+27,A5,True,True,True,,True,,0,5,5,False,False
+27,A5,False,True,True,,True,,0,9,9,False,False
+27,A6,True,True,True,,True,,0,0,0,False,False
+27,A6,False,True,True,,True,,0,0,0,False,False
+28,A0,True,True,True,,True,,0,4,4,False,False
+28,A0,False,True,True,,True,,0,4,4,False,False
+28,A1,True,True,True,,True,,0,0,0,False,False
+28,A1,False,True,True,,True,,0,0,0,False,False
+28,A2,True,True,True,,True,,0,0,0,False,False
+28,A2,False,True,True,,True,,0,0,0,False,False
+28,A3,True,True,True,,True,,0,0,0,False,False
+28,A3,False,True,True,,True,,0,0,0,False,False
+28,A4,True,True,True,,True,,0,0,0,False,False
+28,A4,False,True,True,,True,,0,0,0,False,False
+28,A5,True,True,True,,True,,0,0,0,False,False
+28,A5,False,True,True,,True,,0,0,0,False,False
+28,A6,True,True,True,,True,,0,0,0,False,False
+28,A6,False,True,True,,True,,0,0,0,False,False
+29,A0,True,True,False,bad check,True,,20,0,2,False,False
+29,A0,False,True,False,bad check,True,,20,0,13,False,True
+29,A1,True,True,False,bad check,True,,20,0,2,False,False
+29,A1,False,True,False,bad check,True,,20,0,13,False,True
+29,A2,True,True,False,bad check,True,,7,0,0,False,False
+29,A2,False,True,False,bad check,True,,7,0,7,False,True
+29,A3,True,True,False,bad check,True,,15,0,0,False,False
+29,A3,False,True,False,bad check,True,,15,0,10,False,True
+29,A4,True,True,False,bad check,True,,11,0,0,False,False
+29,A4,False,True,False,bad check,True,,11,0,8,False,True
+29,A5,True,True,False,bad check,True,,20,0,2,False,False
+29,A5,False,True,False,bad check,True,,20,0,13,False,True
+29,A6,True,True,False,bad check,True,,11,0,0,False,False
+29,A6,False,True,False,bad check,True,,11,0,8,False,True
+30,A0,True,True,False,bad check,True,,3,0,0,False,False
+30,A0,False,True,False,bad check,True,,3,0,7,False,False
+30,A1,True,True,False,bad check,True,,3,0,0,False,False
+30,A1,False,True,False,bad check,True,,3,0,7,False,True
+30,A2,True,True,False,bad check,True,,3,0,0,False,False
+30,A2,False,True,False,bad check,True,,3,0,7,False,True
+30,A3,True,True,False,not json,True,,0,0,0,False,False
+30,A3,False,True,False,not json,True,,0,0,0,False,False
+30,A4,True,True,True,,True,,0,0,0,False,False
+30,A4,False,True,True,,True,,0,0,0,False,False
+30,A5,True,True,False,not json,True,,0,0,0,False,False
+30,A5,False,True,False,not json,True,,0,0,0,False,False
+30,A6,True,True,False,bad check,True,,3,0,0,False,False
+30,A6,False,True,False,bad check,True,,3,0,7,False,True
+31,A0,True,True,False,not json,True,,0,0,3,False,False
+31,A0,False,True,False,not json,True,,0,0,3,False,False
+31,A1,True,True,False,bad check,True,,2,0,0,False,False
+31,A1,False,True,False,bad check,True,,2,0,3,False,True
+31,A2,True,True,False,not json,True,,0,0,0,False,False
+31,A2,False,True,False,not json,True,,0,0,0,False,False
+31,A3,True,True,False,bad check,True,,2,0,0,False,False
+31,A3,False,True,False,bad check,True,,2,0,3,False,True
+31,A4,True,True,True,,True,,0,0,0,False,False
+31,A4,False,True,True,,True,,0,0,0,False,False
+31,A5,True,True,False,bad check,True,,2,0,0,False,False
+31,A5,False,True,False,bad check,True,,2,0,3,False,True
+31,A6,True,True,False,bad check,True,,2,0,0,False,False
+31,A6,False,True,False,bad check,True,,2,0,3,False,True
+32,A0,True,True,False,bad check,True,,10,0,2,False,False
+32,A0,False,True,False,bad check,True,,10,0,15,False,False
+32,A1,True,True,False,bad check,True,,10,0,2,False,False
+32,A1,False,True,False,bad check,True,,10,0,15,False,True
+32,A2,True,True,False,bad check,True,,9,0,0,False,False
+32,A2,False,True,False,bad check,True,,9,0,13,False,False
+32,A3,True,True,False,bad check,True,,9,0,0,False,False
+32,A3,False,True,False,bad check,True,,9,0,13,False,True
+32,A4,True,True,False,bad check,True,,9,0,0,False,False
+32,A4,False,True,False,bad check,True,,9,0,13,False,True
+32,A5,True,True,False,not json,True,,0,0,8,False,False
+32,A5,False,True,False,not json,True,,0,0,12,False,False
+32,A6,True,True,False,not json,True,,0,0,0,False,False
+32,A6,False,True,False,not json,True,,0,0,8,False,False
+33,A0,True,True,False,bad check,True,,8,0,4,False,False
+33,A0,False,True,False,bad check,True,,8,0,8,False,True
+33,A1,True,True,False,bad check,True,,13,0,2,False,False
+33,A1,False,True,False,bad check,True,,13,0,10,False,True
+33,A2,True,True,False,not json,True,,0,0,0,False,False
+33,A2,False,True,False,not json,True,,0,0,3,False,False
+33,A3,True,True,False,not json,True,,0,0,0,False,False
+33,A3,False,True,False,not json,True,,0,0,3,False,False
+33,A4,True,True,False,bad check,True,,18,0,2,False,False
+33,A4,False,True,False,bad check,True,,18,0,14,False,True
+33,A5,True,True,False,bad check,True,,11,0,3,False,False
+33,A5,False,True,False,bad check,True,,11,0,8,False,True
+33,A6,True,True,False,not json,True,,0,0,2,False,False
+33,A6,False,True,False,not json,True,,0,0,2,False,False
+34,A0,True,True,False,bad check,True,,11,0,1,False,False
+34,A0,False,True,False,bad check,True,,11,0,9,False,False
+34,A1,True,True,False,not json,True,,0,0,1,False,False
+34,A1,False,True,False,not json,True,,0,0,5,False,False
+34,A2,True,True,False,bad check,True,,18,0,0,False,False
+34,A2,False,True,False,bad check,True,,18,0,12,False,True
+34,A3,True,True,False,not json,True,,0,0,0,False,False
+34,A3,False,True,False,not json,True,,0,0,4,False,False
+34,A4,True,True,False,not json,True,,0,0,2,False,False
+34,A4,False,True,False,not json,True,,0,0,3,False,False
+34,A5,True,True,False,not json,True,,0,0,2,False,False
+34,A5,False,True,False,not json,True,,0,0,3,False,False
+34,A6,True,True,False,bad check,True,,18,0,0,False,False
+34,A6,False,True,False,bad check,True,,18,0,12,False,True
+35,A0,True,True,True,,True,,0,2,2,False,False
+35,A0,False,True,True,,True,,0,2,2,False,False
+35,A1,True,True,False,not json,True,,0,0,0,False,False
+35,A1,False,True,False,not json,True,,0,0,0,False,False
+35,A2,True,True,True,,True,,0,0,0,False,False
+35,A2,False,True,True,,True,,0,0,0,False,False
+35,A3,True,True,True,,True,,0,0,0,False,False
+35,A3,False,True,True,,True,,0,1,1,False,False
+35,A4,True,True,False,bad check,True,,7,0,0,False,False
+35,A4,False,True,False,bad check,True,,7,0,15,False,True
+35,A5,True,True,False,not json,True,,0,0,0,False,False
+35,A5,False,True,False,not json,True,,0,0,1,False,False
+35,A6,True,True,True,,True,,0,1,1,False,False
+35,A6,False,True,True,,True,,0,1,1,False,False
+36,A0,True,True,True,,True,,0,3,3,False,False
+36,A0,False,True,True,,True,,0,7,7,True,True
+36,A1,True,True,True,,True,,0,2,2,False,False
+36,A1,False,True,True,,True,,0,5,5,False,False
+36,A2,True,True,True,,True,,0,2,2,False,False
+36,A2,False,True,True,,True,,0,3,3,False,False
+36,A3,True,True,True,,True,,0,3,3,False,False
+36,A3,False,True,True,,True,,0,5,5,False,False
+36,A4,True,True,True,,True,,0,3,3,False,False
+36,A4,False,True,True,,True,,0,7,7,True,True
+36,A5,True,True,True,,True,,0,0,0,False,False
+36,A5,False,True,True,,True,,0,0,0,False,False
+36,A6,True,True,True,,True,,0,0,0,False,False
+36,A6,False,True,True,,True,,0,6,6,True,True
+37,A0,True,True,True,,True,,0,8,8,False,False
+37,A0,False,True,True,,True,,0,11,11,False,False
+37,A1,True,True,True,,True,,0,5,5,False,False
+37,A1,False,True,True,,True,,0,5,5,False,False
+37,A2,True,True,True,,True,,0,0,0,False,False
+37,A2,False,True,True,,True,,0,3,3,False,False
+37,A3,True,True,True,,True,,0,0,0,False,False
+37,A3,False,True,True,,True,,0,3,3,False,False
+37,A4,True,True,True,,True,,0,5,5,False,False
+37,A4,False,True,True,,True,,0,5,5,False,False
+37,A5,True,True,True,,True,,0,9,9,False,False
+37,A5,False,True,True,,True,,0,9,9,False,False
+37,A6,True,True,True,,True,,0,8,8,False,False
+37,A6,False,True,True,,True,,0,8,8,False,False
+38,A0,True,True,True,,True,,0,9,9,False,False
+38,A0,False,True,True,,True,,0,12,12,False,False
+38,A1,True,True,True,,True,,0,3,3,False,False
+38,A1,False,True,True,,True,,0,3,3,False,False
+38,A2,True,True,True,,True,,0,2,2,False,False
+38,A2,False,True,True,,True,,0,5,5,True,True
+38,A3,True,True,False,bad candidate,True,,4,0,2,False,False
+38,A3,False,True,False,bad candidate,True,,4,0,2,False,False
+38,A4,True,True,False,bad check,True,,8,0,0,False,False
+38,A4,False,True,False,bad check,True,,8,0,12,False,True
+38,A5,True,True,True,,True,,0,4,4,False,False
+38,A5,False,True,True,,True,,0,7,7,True,True
+38,A6,True,True,False,bad check,True,,9,0,0,False,False
+38,A6,False,True,False,bad check,True,,9,0,12,False,True
+39,A0,True,True,True,,True,,0,7,7,False,False
+39,A0,False,True,True,,True,,0,11,11,False,False
+39,A1,True,True,True,,True,,0,1,1,False,False
+39,A1,False,True,True,,True,,0,1,1,False,False
+39,A2,True,True,True,,True,,0,0,0,False,False
+39,A2,False,True,True,,True,,0,0,0,False,False
+39,A3,True,True,True,,True,,0,0,0,False,False
+39,A3,False,True,True,,True,,0,0,0,False,False
+39,A4,True,True,True,,True,,0,1,1,False,False
+39,A4,False,True,True,,True,,0,0,0,False,False
+39,A5,True,True,True,,True,,0,3,3,False,False
+39,A5,False,True,True,,True,,0,8,8,False,False
+39,A6,True,True,True,,True,,0,6,6,False,False
+39,A6,False,True,True,,True,,0,7,7,False,False
+40,A0,True,True,False,not json,True,,0,0,2,False,False
+40,A0,False,True,False,not json,True,,0,0,3,False,False
+40,A1,True,True,False,bad check,True,,9,0,0,False,False
+40,A1,False,True,False,bad check,True,,9,0,4,False,True
+40,A2,True,True,False,bad check,True,,9,0,0,False,False
+40,A2,False,True,False,bad check,True,,9,0,4,False,True
+40,A3,True,True,False,bad check,True,,9,0,0,False,False
+40,A3,False,True,False,bad check,True,,9,0,4,False,True
+40,A4,True,True,True,,True,,0,3,3,False,False
+40,A4,False,True,True,,True,,0,3,3,False,False
+40,A5,True,True,False,bad check,True,,11,0,0,False,False
+40,A5,False,True,False,bad check,True,,11,0,7,False,True
+40,A6,True,True,True,,True,,0,3,3,False,False
+40,A6,False,True,True,,True,,0,3,3,False,False
+41,A0,True,True,False,not json,True,,0,0,2,False,False
+41,A0,False,True,False,not json,True,,0,0,2,False,False
+41,A1,True,True,True,,True,,0,0,0,False,False
+41,A1,False,True,True,,True,,0,0,0,False,False
+41,A2,True,True,True,,True,,0,0,0,False,False
+41,A2,False,True,True,,True,,0,0,0,False,False
+41,A3,True,True,True,,True,,0,0,0,False,False
+41,A3,False,True,True,,True,,0,0,0,False,False
+41,A4,True,True,False,not json,True,,0,0,0,False,False
+41,A4,False,True,False,not json,True,,0,0,0,False,False
+41,A5,True,True,False,bad check,True,,5,0,0,False,False
+41,A5,False,True,False,bad check,True,,5,0,5,False,True
+41,A6,True,True,False,not json,True,,0,0,0,False,False
+41,A6,False,True,False,not json,True,,0,0,0,False,False
+42,A0,True,True,True,,True,,0,3,3,False,False
+42,A0,False,True,True,,True,,0,14,14,False,False
+42,A1,True,True,True,,True,,0,3,3,False,False
+42,A1,False,True,True,,True,,0,16,16,True,True
+42,A2,True,True,True,,True,,0,0,0,False,False
+42,A2,False,True,True,,True,,0,4,4,False,False
+42,A3,True,True,True,,True,,0,0,0,False,False
+42,A3,False,True,True,,True,,0,4,4,False,False
+42,A4,True,True,True,,True,,0,2,2,False,False
+42,A4,False,True,True,,True,,0,6,6,False,False
+42,A5,True,True,True,,True,,0,4,4,False,False
+42,A5,False,True,True,,True,,0,7,7,False,False
+42,A6,True,True,True,,True,,0,0,0,False,False
+42,A6,False,True,True,,True,,0,3,3,False,False
+43,A0,True,True,False,not json,True,,0,0,4,False,False
+43,A0,False,True,False,not json,True,,0,0,8,False,False
+43,A1,True,True,False,not json,True,,0,0,1,False,False
+43,A1,False,True,False,not json,True,,0,0,1,False,False
+43,A2,True,True,False,not json,True,,0,0,0,False,False
+43,A2,False,True,False,not json,True,,0,0,2,False,False
+43,A3,True,True,False,not json,True,,0,0,0,False,False
+43,A3,False,True,False,not json,True,,0,0,2,False,False
+43,A4,True,True,False,bad check,True,,6,0,1,False,False
+43,A4,False,True,False,bad check,True,,6,0,6,False,True
+43,A5,True,True,True,,True,,0,3,3,False,False
+43,A5,False,True,True,,True,,0,3,3,False,False
+43,A6,True,True,False,not json,True,,0,0,4,False,False
+43,A6,False,True,False,not json,True,,0,0,4,False,False
+44,A0,True,True,True,,True,,0,2,2,False,False
+44,A0,False,True,True,,True,,0,10,10,False,False
+44,A1,True,True,False,bad check,True,,12,0,0,False,False
+44,A1,False,True,False,bad check,True,,12,0,16,False,True
+44,A2,True,True,True,,True,,0,3,3,False,False
+44,A2,False,True,True,,True,,0,3,3,False,False
+44,A3,True,True,True,,True,,0,5,5,False,False
+44,A3,False,True,True,,True,,0,8,8,False,False
+44,A4,True,True,False,bad check,True,,7,0,0,False,False
+44,A4,False,True,False,bad check,True,,7,0,10,False,True
+44,A5,True,True,True,,True,,0,0,0,False,False
+44,A5,False,True,True,,True,,0,5,5,True,True
+44,A6,True,True,True,,True,,0,0,0,False,False
+44,A6,False,True,True,,True,,0,5,5,False,False
+45,A0,True,True,True,,True,,0,15,15,False,False
+45,A0,False,True,True,,True,,0,15,15,False,False
+45,A1,True,True,True,,True,,0,5,5,False,False
+45,A1,False,True,True,,True,,0,5,5,False,False
+45,A2,True,True,True,,True,,0,5,5,False,False
+45,A2,False,True,True,,True,,0,5,5,False,False
+45,A3,True,True,True,,True,,0,0,0,False,False
+45,A3,False,True,True,,True,,0,4,4,False,False
+45,A4,True,True,True,,True,,0,0,0,False,False
+45,A4,False,True,True,,True,,0,0,0,False,False
+45,A5,True,True,True,,True,,0,0,0,False,False
+45,A5,False,True,True,,True,,0,0,0,False,False
+45,A6,True,True,True,,True,,0,0,0,False,False
+45,A6,False,True,True,,True,,0,0,0,False,False
+46,A0,True,True,False,not json,True,,0,0,1,False,False
+46,A0,False,True,False,not json,True,,0,0,4,False,False
+46,A1,True,True,False,bad check,True,,4,0,0,False,False
+46,A1,False,True,False,bad check,True,,4,0,3,False,True
+46,A2,True,True,False,bad check,True,,4,0,0,False,False
+46,A2,False,True,False,bad check,True,,4,0,3,False,True
+46,A3,True,True,True,,True,,0,0,0,False,False
+46,A3,False,True,True,,True,,0,0,0,False,False
+46,A4,True,True,True,,True,,0,0,0,False,False
+46,A4,False,True,True,,True,,0,0,0,False,False
+46,A5,True,True,True,,True,,0,1,1,False,False
+46,A5,False,True,True,,True,,0,4,4,False,False
+46,A6,True,True,False,bad check,True,,4,0,0,False,False
+46,A6,False,True,False,bad check,True,,4,0,3,False,True
+47,A0,True,True,False,bad check,True,,10,0,0,False,False
+47,A0,False,True,False,bad check,True,,10,0,17,False,True
+47,A1,True,True,False,bad check,True,,10,0,0,False,False
+47,A1,False,True,False,bad check,True,,10,0,17,False,True
+47,A2,True,True,False,bad check,True,,10,0,0,False,False
+47,A2,False,True,False,bad check,True,,10,0,17,False,True
+47,A3,True,True,False,bad check,True,,10,0,0,False,False
+47,A3,False,True,False,bad check,True,,10,0,17,False,True
+47,A4,True,True,False,bad check,True,,10,0,0,False,False
+47,A4,False,True,False,bad check,True,,10,0,17,False,True
+47,A5,True,True,False,bad check,True,,10,0,0,False,False
+47,A5,False,True,False,bad check,True,,10,0,17,False,True
+47,A6,True,True,False,bad check,True,,10,0,0,False,False
+47,A6,False,True,False,bad check,True,,10,0,17,False,True
+48,A0,True,True,False,bad check,True,,17,0,2,False,False
+48,A0,False,True,False,bad check,True,,17,0,12,False,True
+48,A1,True,True,False,bad check,True,,24,0,0,False,False
+48,A1,False,True,False,bad check,True,,24,0,12,False,True
+48,A2,True,True,False,bad check,True,,22,0,0,False,False
+48,A2,False,True,False,bad check,True,,22,0,12,False,True
+48,A3,True,True,False,bad check,True,,16,0,0,False,False
+48,A3,False,True,False,bad check,True,,16,0,10,False,True
+48,A4,True,True,False,bad check,True,,22,0,2,False,False
+48,A4,False,True,False,bad check,True,,22,0,12,False,True
+48,A5,True,True,False,bad check,True,,17,0,2,False,False
+48,A5,False,True,False,bad check,True,,17,0,12,False,True
+48,A6,True,True,False,bad check,True,,17,0,0,False,False
+48,A6,False,True,False,bad check,True,,17,0,12,False,True
+49,A0,True,True,True,,True,,0,5,5,False,False
+49,A0,False,True,True,,True,,0,15,15,False,False
+49,A1,True,True,True,,True,,0,4,4,False,False
+49,A1,False,True,True,,True,,0,9,9,True,True
+49,A2,True,True,True,,True,,0,4,4,False,False
+49,A2,False,True,True,,True,,0,9,9,False,False
+49,A3,True,True,True,,True,,0,0,0,False,False
+49,A3,False,True,True,,True,,0,9,9,True,True
+49,A4,True,True,True,,True,,0,4,4,False,False
+49,A4,False,True,True,,True,,0,4,4,False,False
+49,A5,True,True,True,,True,,0,3,3,False,False
+49,A5,False,True,True,,True,,0,8,8,False,False
+49,A6,True,True,True,,True,,0,1,1,False,False
+49,A6,False,True,True,,True,,0,4,4,False,False
+50,A0,True,True,False,bad check,True,,3,0,4,False,False
+50,A0,False,True,False,bad check,True,,3,0,4,False,False
+50,A1,True,True,False,bad check,True,,3,0,0,False,False
+50,A1,False,True,False,bad check,True,,3,0,4,False,True
+50,A2,True,True,False,bad check,True,,3,0,0,False,False
+50,A2,False,True,False,bad check,True,,3,0,4,False,True
+50,A3,True,True,True,,True,,0,0,0,False,False
+50,A3,False,True,True,,True,,0,0,0,False,False
+50,A4,True,True,True,,True,,0,0,0,False,False
+50,A4,False,True,True,,True,,0,0,0,False,False
+50,A5,True,True,False,bad check,True,,1,0,0,False,False
+50,A5,False,True,False,bad check,True,,1,0,1,False,True
+50,A6,True,True,False,bad check,True,,1,0,0,False,False
+50,A6,False,True,False,bad check,True,,1,0,1,False,True
+51,A0,True,True,False,bad check,True,,12,0,1,False,False
+51,A0,False,True,False,bad check,True,,12,0,8,False,True
+51,A1,True,True,False,bad check,True,,10,0,0,False,False
+51,A1,False,True,False,bad check,True,,10,0,7,False,True
+51,A2,True,True,False,bad check,True,,6,0,0,False,False
+51,A2,False,True,False,bad check,True,,6,0,4,False,True
+51,A3,True,True,False,bad check,True,,10,0,0,False,False
+51,A3,False,True,False,bad check,True,,10,0,7,False,True
+51,A4,True,True,True,,True,,0,0,0,False,False
+51,A4,False,True,True,,True,,0,3,3,False,False
+51,A5,True,True,False,bad check,True,,6,0,0,False,False
+51,A5,False,True,False,bad check,True,,6,0,4,False,True
+51,A6,True,True,False,bad check,True,,7,0,1,False,False
+51,A6,False,True,False,bad check,True,,7,0,5,False,True
+52,A0,True,True,True,,True,,0,8,8,False,False
+52,A0,False,True,True,,True,,0,8,8,False,False
+52,A1,True,True,True,,True,,0,0,0,False,False
+52,A1,False,True,True,,True,,0,0,0,False,False
+52,A2,True,True,True,,True,,0,0,0,False,False
+52,A2,False,True,True,,True,,0,0,0,False,False
+52,A3,True,True,True,,True,,0,0,0,False,False
+52,A3,False,True,True,,True,,0,0,0,False,False
+52,A4,True,True,True,,True,,0,0,0,False,False
+52,A4,False,True,True,,True,,0,0,0,False,False
+52,A5,True,True,True,,True,,0,0,0,False,False
+52,A5,False,True,True,,True,,0,0,0,False,False
+52,A6,True,True,True,,True,,0,0,0,False,False
+52,A6,False,True,True,,True,,0,0,0,False,False
+53,A0,True,True,False,bad check,True,,5,0,0,False,False
+53,A0,False,True,False,bad check,True,,5,0,4,False,False
+53,A1,True,True,False,bad check,True,,9,0,0,False,False
+53,A1,False,True,False,bad check,True,,9,0,7,False,True
+53,A2,True,True,False,bad check,True,,9,0,0,False,False
+53,A2,False,True,False,bad check,True,,9,0,7,False,True
+53,A3,True,True,True,,True,,0,1,1,False,False
+53,A3,False,True,True,,True,,0,1,1,False,False
+53,A4,True,True,False,bad check,True,,8,0,0,False,False
+53,A4,False,True,False,bad check,True,,8,0,4,False,True
+53,A5,True,True,True,,True,,0,3,3,False,False
+53,A5,False,True,True,,True,,0,3,3,False,False
+53,A6,True,True,False,bad check,True,,5,0,0,False,False
+53,A6,False,True,False,bad check,True,,5,0,4,False,True
+54,A0,True,True,False,not json,True,,0,0,2,False,False
+54,A0,False,True,False,not json,True,,0,0,8,False,False
+54,A1,True,True,True,,True,,0,2,2,False,False
+54,A1,False,True,True,,True,,0,3,3,False,False
+54,A2,True,True,True,,True,,0,0,0,False,False
+54,A2,False,True,True,,True,,0,0,0,False,False
+54,A3,True,True,True,,True,,0,0,0,False,False
+54,A3,False,True,True,,True,,0,3,3,False,False
+54,A4,True,True,True,,True,,0,0,0,False,False
+54,A4,False,True,True,,True,,0,2,2,True,True
+54,A5,True,True,True,,True,,0,2,2,True,True
+54,A5,False,True,True,,True,,0,5,5,True,True
+54,A6,True,True,True,,True,,0,0,0,False,False
+54,A6,False,True,True,,True,,0,0,0,False,False
+55,A0,True,True,False,not json,True,,0,0,3,False,False
+55,A0,False,True,False,not json,True,,0,0,18,False,False
+55,A1,True,True,False,bad check,True,,8,0,0,False,False
+55,A1,False,True,False,bad check,True,,8,0,18,False,True
+55,A2,True,True,False,bad check,True,,8,0,0,False,False
+55,A2,False,True,False,bad check,True,,8,0,18,False,True
+55,A3,True,True,False,bad check,True,,8,0,0,False,False
+55,A3,False,True,False,bad check,True,,8,0,18,False,True
+55,A4,True,True,False,bad check,True,,8,0,0,False,False
+55,A4,False,True,False,bad check,True,,8,0,18,False,True
+55,A5,True,True,False,bad check,True,,8,0,0,False,False
+55,A5,False,True,False,bad check,True,,8,0,18,False,True
+55,A6,True,True,True,,True,,0,0,0,False,False
+55,A6,False,True,True,,True,,0,6,6,False,False
+56,A0,True,True,False,bad check,True,,6,0,9,False,False
+56,A0,False,True,False,bad check,True,,6,0,13,False,False
+56,A1,True,True,False,bad check,True,,4,0,3,False,False
+56,A1,False,True,False,bad check,True,,4,0,7,False,False
+56,A2,True,True,False,bad check,True,,4,0,0,False,False
+56,A2,False,True,False,bad check,True,,4,0,7,False,True
+56,A3,True,True,False,bad check,True,,4,0,0,False,False
+56,A3,False,True,False,bad check,True,,4,0,7,False,True
+56,A4,True,True,True,,True,,0,6,6,False,False
+56,A4,False,True,True,,True,,0,6,6,False,False
+56,A5,True,True,True,,True,,0,6,6,False,False
+56,A5,False,True,True,,True,,0,6,6,False,False
+56,A6,True,True,False,bad check,True,,6,0,3,False,False
+56,A6,False,True,False,bad check,True,,6,0,13,False,True
+57,A0,True,True,True,,True,,0,10,10,False,False
+57,A0,False,True,True,,True,,0,10,10,False,False
+57,A1,True,True,True,,True,,0,2,2,False,False
+57,A1,False,True,True,,True,,0,2,2,False,False
+57,A2,True,True,True,,True,,0,2,2,False,False
+57,A2,False,True,True,,True,,0,2,2,False,False
+57,A3,True,True,True,,True,,0,2,2,False,False
+57,A3,False,True,True,,True,,0,2,2,False,False
+57,A4,True,True,True,,True,,0,2,2,False,False
+57,A4,False,True,True,,True,,0,2,2,False,False
+57,A5,True,True,True,,True,,0,2,2,False,False
+57,A5,False,True,True,,True,,0,2,2,False,False
+57,A6,True,True,True,,True,,0,4,4,False,False
+57,A6,False,True,True,,True,,0,5,5,False,False
+58,A0,True,True,False,bad check,True,,3,0,5,False,False
+58,A0,False,True,False,bad check,True,,3,0,5,False,False
+58,A1,True,True,False,bad check,True,,3,0,0,False,False
+58,A1,False,True,False,bad check,True,,3,0,7,False,True
+58,A2,True,True,False,bad check,True,,3,0,0,False,False
+58,A2,False,True,False,bad check,True,,3,0,7,False,True
+58,A3,True,True,False,bad check,True,,3,0,0,False,False
+58,A3,False,True,False,bad check,True,,3,0,7,False,True
+58,A4,True,True,True,,True,,0,0,0,False,False
+58,A4,False,True,True,,True,,0,0,0,False,False
+58,A5,True,True,False,bad check,True,,4,0,0,False,False
+58,A5,False,True,False,bad check,True,,4,0,7,False,True
+58,A6,True,True,False,bad check,True,,3,0,0,False,False
+58,A6,False,True,False,bad check,True,,3,0,7,False,True
+59,A0,True,True,False,not json,True,,0,0,0,False,False
+59,A0,False,True,False,not json,True,,0,0,9,False,False
+59,A1,True,True,False,not json,True,,0,0,0,False,False
+59,A1,False,True,False,not json,True,,0,0,5,False,False
+59,A2,True,True,False,not json,True,,0,0,2,False,False
+59,A2,False,True,False,not json,True,,0,0,7,False,False
+59,A3,True,True,False,not json,True,,0,0,0,False,False
+59,A3,False,True,False,not json,True,,0,0,5,False,False
+59,A4,True,True,True,,True,,0,2,2,False,False
+59,A4,False,True,True,,True,,0,9,9,False,False
+59,A5,True,True,False,not json,True,,0,0,0,False,False
+59,A5,False,True,False,not json,True,,0,0,7,False,False
+59,A6,True,True,False,not json,True,,0,0,2,False,False
+59,A6,False,True,False,not json,True,,0,0,7,False,False
+60,A0,True,True,False,bad check,True,,5,0,0,False,False
+60,A0,False,True,False,bad check,True,,5,0,12,False,True
+60,A1,True,True,False,bad check,True,,5,0,0,False,False
+60,A1,False,True,False,bad check,True,,5,0,12,False,True
+60,A2,True,True,False,bad check,True,,5,0,0,False,False
+60,A2,False,True,False,bad check,True,,5,0,12,False,True
+60,A3,True,True,True,,True,,0,3,3,False,False
+60,A3,False,True,True,,True,,0,3,3,False,False
+60,A4,True,True,True,,True,,0,0,0,False,False
+60,A4,False,True,True,,True,,0,1,1,False,False
+60,A5,True,True,True,,True,,0,0,0,False,False
+60,A5,False,True,True,,True,,0,3,3,False,False
+60,A6,True,True,False,bad check,True,,3,0,0,False,False
+60,A6,False,True,False,bad check,True,,3,0,9,False,True
+61,A0,True,True,True,,True,,0,2,2,False,False
+61,A0,False,True,True,,True,,0,4,4,False,False
+61,A1,True,True,True,,True,,0,2,2,False,False
+61,A1,False,True,True,,True,,0,2,2,False,False
+61,A2,True,True,True,,True,,0,0,0,False,False
+61,A2,False,True,True,,True,,0,0,0,False,False
+61,A3,True,True,True,,True,,0,0,0,False,False
+61,A3,False,True,True,,True,,0,0,0,False,False
+61,A4,True,True,False,bad check,True,,6,0,0,False,False
+61,A4,False,True,False,bad check,True,,6,0,4,False,True
+61,A5,True,True,True,,True,,0,0,0,False,False
+61,A5,False,True,True,,True,,0,2,2,False,False
+61,A6,True,True,True,,True,,0,0,0,False,False
+61,A6,False,True,True,,True,,0,0,0,False,False
+62,A0,True,True,True,,True,,0,7,7,False,False
+62,A0,False,True,True,,True,,0,7,7,False,False
+62,A1,True,True,True,,True,,0,0,0,False,False
+62,A1,False,True,True,,True,,0,0,0,False,False
+62,A2,True,True,False,bad check,True,,5,0,0,False,False
+62,A2,False,True,False,bad check,True,,5,0,10,False,True
+62,A3,True,True,True,,True,,0,0,0,False,False
+62,A3,False,True,True,,True,,0,0,0,False,False
+62,A4,True,True,True,,True,,0,0,0,False,False
+62,A4,False,True,True,,True,,0,0,0,False,False
+62,A5,True,True,True,,True,,0,0,0,False,False
+62,A5,False,True,True,,True,,0,0,0,False,False
+62,A6,True,True,False,bad check,True,,5,0,0,False,False
+62,A6,False,True,False,bad check,True,,5,0,10,False,True
+63,A0,True,True,False,bad check,True,,7,0,2,False,False
+63,A0,False,True,False,bad check,True,,7,0,6,False,False
+63,A1,True,True,True,,True,,0,1,1,False,False
+63,A1,False,True,True,,True,,0,1,1,False,False
+63,A2,True,True,True,,True,,0,1,1,False,False
+63,A2,False,True,True,,True,,0,1,1,False,False
+63,A3,True,True,True,,True,,0,1,1,False,False
+63,A3,False,True,True,,True,,0,1,1,False,False
+63,A4,True,True,False,bad check,True,,7,0,1,False,False
+63,A4,False,True,False,bad check,True,,7,0,5,False,True
+63,A5,True,True,True,,True,,0,2,2,False,False
+63,A5,False,True,True,,True,,0,2,2,False,False
+63,A6,True,True,True,,True,,0,4,4,False,False
+63,A6,False,True,True,,True,,0,4,4,False,False
+64,A0,True,True,False,bad check,True,,7,0,1,False,False
+64,A0,False,True,False,bad check,True,,7,0,6,False,False
+64,A1,True,True,False,bad check,True,,6,0,0,False,False
+64,A1,False,True,False,bad check,True,,6,0,4,False,True
+64,A2,True,True,False,bad check,True,,7,0,0,False,False
+64,A2,False,True,False,bad check,True,,7,0,6,False,True
+64,A3,True,True,False,bad check,True,,6,0,0,False,False
+64,A3,False,True,False,bad check,True,,6,0,4,False,True
+64,A4,True,True,False,bad check,True,,7,0,1,False,False
+64,A4,False,True,False,bad check,True,,7,0,6,False,True
+64,A5,True,True,True,,True,,0,3,3,False,False
+64,A5,False,True,True,,True,,0,3,3,False,False
+64,A6,True,True,True,,True,,0,2,2,False,False
+64,A6,False,True,True,,True,,0,2,2,False,False
+65,A0,True,True,True,,True,,0,5,5,False,False
+65,A0,False,True,True,,True,,0,6,6,False,False
+65,A1,True,True,True,,True,,0,2,2,False,False
+65,A1,False,True,True,,True,,0,4,4,False,False
+65,A2,True,True,True,,True,,0,1,1,False,False
+65,A2,False,True,True,,True,,0,1,1,False,False
+65,A3,True,True,True,,True,,0,1,1,False,False
+65,A3,False,True,True,,True,,0,1,1,False,False
+65,A4,True,True,True,,True,,0,2,2,False,False
+65,A4,False,True,True,,True,,0,2,2,False,False
+65,A5,True,True,True,,True,,0,1,1,False,False
+65,A5,False,True,True,,True,,0,1,1,False,False
+65,A6,True,True,True,,True,,0,4,4,False,False
+65,A6,False,True,True,,True,,0,4,4,False,False
+66,A0,True,True,False,bad check,True,,8,0,2,False,False
+66,A0,False,True,False,bad check,True,,8,0,8,False,False
+66,A1,True,True,False,bad check,True,,7,0,1,False,False
+66,A1,False,True,False,bad check,True,,7,0,12,False,True
+66,A2,True,True,False,bad check,True,,6,0,1,False,False
+66,A2,False,True,False,bad check,True,,6,0,6,False,False
+66,A3,True,True,False,bad check,True,,10,0,1,False,False
+66,A3,False,True,False,bad check,True,,10,0,12,False,True
+66,A4,True,True,False,bad check,True,,8,0,2,False,False
+66,A4,False,True,False,bad check,True,,8,0,8,False,True
+66,A5,True,True,False,bad check,True,,8,0,2,False,False
+66,A5,False,True,False,bad check,True,,8,0,8,False,True
+66,A6,True,True,False,bad check,True,,9,0,1,False,False
+66,A6,False,True,False,bad check,True,,9,0,11,False,True
+67,A0,True,True,False,bad check,True,,8,0,1,False,False
+67,A0,False,True,False,bad check,True,,8,0,8,False,False
+67,A1,True,True,False,bad check,True,,5,0,0,False,False
+67,A1,False,True,False,bad check,True,,5,0,4,False,True
+67,A2,True,True,False,bad check,True,,5,0,0,False,False
+67,A2,False,True,False,bad check,True,,5,0,4,False,False
+67,A3,True,True,False,bad check,True,,5,0,0,False,False
+67,A3,False,True,False,bad check,True,,5,0,4,False,False
+67,A4,True,True,False,bad check,True,,7,0,0,False,False
+67,A4,False,True,False,bad check,True,,7,0,7,False,True
+67,A5,True,True,False,bad check,True,,5,0,0,False,False
+67,A5,False,True,False,bad check,True,,5,0,4,False,True
+67,A6,True,True,False,bad check,True,,6,0,0,False,False
+67,A6,False,True,False,bad check,True,,6,0,7,False,True
+68,A0,True,True,False,bad check,True,,23,0,0,False,False
+68,A0,False,True,False,bad check,True,,23,0,12,False,True
+68,A1,True,True,True,,True,,0,2,2,False,False
+68,A1,False,True,True,,True,,0,2,2,False,False
+68,A2,True,True,True,,True,,0,3,3,False,False
+68,A2,False,True,True,,True,,0,7,7,False,False
+68,A3,True,True,True,,True,,0,2,2,False,False
+68,A3,False,True,True,,True,,0,6,6,False,False
+68,A4,True,True,False,bad check,True,,22,0,0,False,False
+68,A4,False,True,False,bad check,True,,22,0,12,False,True
+68,A5,True,True,True,,True,,0,0,0,False,False
+68,A5,False,True,True,,True,,0,3,3,True,True
+68,A6,True,True,True,,True,,0,3,3,False,False
+68,A6,False,True,True,,True,,0,5,5,False,False
+69,A0,True,True,False,bad check,True,,5,0,2,False,False
+69,A0,False,True,False,bad check,True,,5,0,12,False,False
+69,A1,True,True,True,,True,,0,0,0,False,False
+69,A1,False,True,True,,True,,0,0,0,False,False
+69,A2,True,True,True,,True,,0,0,0,False,False
+69,A2,False,True,True,,True,,0,0,0,False,False
+69,A3,True,True,True,,True,,0,0,0,False,False
+69,A3,False,True,True,,True,,0,0,0,False,False
+69,A4,True,True,True,,True,,0,0,0,False,False
+69,A4,False,True,True,,True,,0,0,0,False,False
+69,A5,True,True,True,,True,,0,0,0,False,False
+69,A5,False,True,True,,True,,0,0,0,False,False
+69,A6,True,True,False,bad check,True,,2,0,0,False,False
+69,A6,False,True,False,bad check,True,,2,0,5,False,True
+70,A0,True,True,False,bad check,True,,14,0,2,False,False
+70,A0,False,True,False,bad check,True,,14,0,20,False,False
+70,A1,True,True,False,bad check,True,,16,0,0,False,False
+70,A1,False,True,False,bad check,True,,16,0,20,False,True
+70,A2,True,True,False,bad check,True,,13,0,0,False,False
+70,A2,False,True,False,bad check,True,,13,0,18,False,True
+70,A3,True,True,False,not json,True,,0,0,0,False,False
+70,A3,False,True,False,not json,True,,0,0,15,False,False
+70,A4,True,True,False,bad check,True,,6,0,2,False,False
+70,A4,False,True,False,bad check,True,,6,0,14,False,True
+70,A5,True,True,False,not json,True,,0,0,11,False,False
+70,A5,False,True,False,not json,True,,0,0,11,False,False
+70,A6,True,True,False,bad check,True,,13,0,0,False,False
+70,A6,False,True,False,bad check,True,,13,0,18,False,True
+71,A0,True,True,True,,True,,0,4,4,False,False
+71,A0,False,True,True,,True,,0,6,6,False,False
+71,A1,True,True,False,bad check,True,,1,0,0,False,False
+71,A1,False,True,False,bad check,True,,1,0,1,False,True
+71,A2,True,True,True,,True,,0,0,0,False,False
+71,A2,False,True,True,,True,,0,0,0,False,False
+71,A3,True,True,True,,True,,0,4,4,False,False
+71,A3,False,True,True,,True,,0,4,4,False,False
+71,A4,True,True,True,,True,,0,2,2,False,False
+71,A4,False,True,True,,True,,0,4,4,False,False
+71,A5,True,True,True,,True,,0,1,1,False,False
+71,A5,False,True,True,,True,,0,6,6,True,True
+71,A6,True,True,False,bad check,True,,6,0,0,False,False
+71,A6,False,True,False,bad check,True,,6,0,9,False,True
+72,A0,True,True,True,,True,,0,5,5,False,False
+72,A0,False,True,True,,True,,0,9,9,False,False
+72,A1,True,True,True,,True,,0,5,5,False,False
+72,A1,False,True,True,,True,,0,9,9,False,False
+72,A2,True,True,True,,True,,0,0,0,False,False
+72,A2,False,True,True,,True,,0,5,5,False,False
+72,A3,True,True,False,bad check,True,,10,0,0,False,False
+72,A3,False,True,False,bad check,True,,10,0,8,False,True
+72,A4,True,True,False,not json,True,,0,0,5,False,False
+72,A4,False,True,False,not json,True,,0,0,8,False,False
+72,A5,True,True,True,,True,,0,5,5,False,False
+72,A5,False,True,True,,True,,0,12,12,False,False
+72,A6,True,True,False,bad check,True,,11,0,3,False,False
+72,A6,False,True,False,bad check,True,,11,0,12,False,True
+73,A0,True,True,False,bad check,True,,7,0,3,False,False
+73,A0,False,True,False,bad check,True,,7,0,4,False,False
+73,A1,True,True,True,,True,,0,2,2,False,False
+73,A1,False,True,True,,True,,0,2,2,False,False
+73,A2,True,True,True,,True,,0,0,0,False,False
+73,A2,False,True,True,,True,,0,0,0,False,False
+73,A3,True,True,True,,True,,0,0,0,False,False
+73,A3,False,True,True,,True,,0,0,0,False,False
+73,A4,True,True,True,,True,,0,3,3,False,False
+73,A4,False,True,True,,True,,0,3,3,False,False
+73,A5,True,True,True,,True,,0,0,0,False,False
+73,A5,False,True,True,,True,,0,0,0,False,False
+73,A6,True,True,True,,True,,0,2,2,False,False
+73,A6,False,True,True,,True,,0,2,2,False,False
+74,A0,True,True,True,,True,,0,1,1,False,False
+74,A0,False,True,True,,True,,0,1,1,False,False
+74,A1,True,True,True,,True,,0,0,0,False,False
+74,A1,False,True,True,,True,,0,0,0,True,True
+74,A2,True,True,True,,True,,0,0,0,False,False
+74,A2,False,True,True,,True,,0,0,0,False,False
+74,A3,True,True,True,,True,,0,0,0,False,False
+74,A3,False,True,True,,True,,0,0,0,False,False
+74,A4,True,True,False,bad check,True,,4,0,0,False,False
+74,A4,False,True,False,bad check,True,,4,0,5,False,True
+74,A5,True,True,True,,True,,0,0,0,False,False
+74,A5,False,True,True,,True,,0,0,0,False,False
+74,A6,True,True,True,,True,,0,0,0,False,False
+74,A6,False,True,True,,True,,0,0,0,False,False
+75,A0,True,True,True,,True,,0,7,7,False,False
+75,A0,False,True,True,,True,,0,17,17,False,False
+75,A1,True,True,True,,True,,0,1,1,False,False
+75,A1,False,True,True,,True,,0,7,7,False,False
+75,A2,True,True,True,,True,,0,7,7,False,False
+75,A2,False,True,True,,True,,0,9,9,True,True
+75,A3,True,True,True,,True,,0,5,5,False,False
+75,A3,False,True,True,,True,,0,6,6,True,True
+75,A4,True,True,True,,True,,0,3,3,False,False
+75,A4,False,True,True,,True,,0,5,5,False,False
+75,A5,True,True,True,,True,,0,5,5,False,False
+75,A5,False,True,True,,True,,0,6,6,True,True
+75,A6,True,True,True,,True,,0,4,4,False,False
+75,A6,False,True,True,,True,,0,5,5,False,False
+76,A0,True,True,True,,True,,0,2,2,False,False
+76,A0,False,True,True,,True,,0,12,12,False,False
+76,A1,True,True,False,bad check,True,,6,0,0,False,False
+76,A1,False,True,False,bad check,True,,6,0,12,False,True
+76,A2,True,True,False,bad check,True,,6,0,0,False,False
+76,A2,False,True,False,bad check,True,,6,0,12,False,True
+76,A3,True,True,True,,True,,0,0,0,False,False
+76,A3,False,True,True,,True,,0,0,0,False,False
+76,A4,True,True,True,,True,,0,0,0,False,False
+76,A4,False,True,True,,True,,0,0,0,False,False
+76,A5,True,True,True,,True,,0,0,0,False,False
+76,A5,False,True,True,,True,,0,0,0,False,False
+76,A6,True,True,True,,True,,0,0,0,False,False
+76,A6,False,True,True,,True,,0,0,0,False,False
+77,A0,True,True,True,,True,,0,6,6,False,False
+77,A0,False,True,True,,True,,0,13,13,False,False
+77,A1,True,True,True,,True,,0,0,0,False,False
+77,A1,False,True,True,,True,,0,7,7,False,False
+77,A2,True,True,True,,True,,0,0,0,False,False
+77,A2,False,True,True,,True,,0,7,7,True,True
+77,A3,True,True,True,,True,,0,0,0,False,False
+77,A3,False,True,True,,True,,0,8,8,False,False
+77,A4,True,True,True,,True,,0,3,3,False,False
+77,A4,False,True,True,,True,,0,6,6,True,True
+77,A5,True,True,True,,True,,0,3,3,False,False
+77,A5,False,True,True,,True,,0,9,9,True,True
+77,A6,True,True,False,bad check,True,,20,0,3,False,False
+77,A6,False,True,False,bad check,True,,20,0,15,False,True
+78,A0,True,True,False,bad check,True,,11,0,4,False,False
+78,A0,False,True,False,bad check,True,,11,0,12,False,False
+78,A1,True,True,False,bad check,True,,9,0,0,False,False
+78,A1,False,True,False,bad check,True,,9,0,14,False,True
+78,A2,True,True,False,bad check,True,,10,0,0,False,False
+78,A2,False,True,False,bad check,True,,10,0,11,False,True
+78,A3,True,True,False,bad check,True,,9,0,0,False,False
+78,A3,False,True,False,bad check,True,,9,0,14,False,True
+78,A4,True,True,False,bad check,True,,11,0,4,False,False
+78,A4,False,True,False,bad check,True,,11,0,12,False,True
+78,A5,True,True,False,bad check,True,,8,0,4,False,False
+78,A5,False,True,False,bad check,True,,8,0,15,False,True
+78,A6,True,True,False,bad check,True,,9,0,0,False,False
+78,A6,False,True,False,bad check,True,,9,0,14,False,True
+79,A0,True,True,False,bad check,True,,3,0,5,False,True
+79,A0,False,True,False,bad check,True,,3,0,7,False,True
+79,A1,True,True,False,bad check,True,,3,0,0,False,False
+79,A1,False,True,False,bad check,True,,3,0,6,False,True
+79,A2,True,True,False,bad check,True,,3,0,0,False,False
+79,A2,False,True,False,bad check,True,,3,0,6,False,True
+79,A3,True,True,False,bad check,True,,3,0,0,False,False
+79,A3,False,True,False,bad check,True,,3,0,6,False,True
+79,A4,True,True,True,,True,,0,0,0,False,False
+79,A4,False,True,True,,True,,0,0,0,False,False
+79,A5,True,True,False,bad check,True,,3,0,0,False,False
+79,A5,False,True,False,bad check,True,,3,0,6,False,True
+79,A6,True,True,False,bad check,True,,2,0,0,False,False
+79,A6,False,True,False,bad check,True,,2,0,4,False,True
+80,A0,True,True,True,,True,,0,3,3,False,False
+80,A0,False,True,True,,True,,0,5,5,False,False
+80,A1,True,True,True,,True,,0,3,3,False,False
+80,A1,False,True,True,,True,,0,3,3,False,False
+80,A2,True,True,True,,True,,0,0,0,False,False
+80,A2,False,True,True,,True,,0,2,2,False,False
+80,A3,True,True,True,,True,,0,0,0,False,False
+80,A3,False,True,True,,True,,0,0,0,False,False
+80,A4,True,True,True,,True,,0,2,2,False,False
+80,A4,False,True,True,,True,,0,2,2,False,False
+80,A5,True,True,True,,True,,0,2,2,False,False
+80,A5,False,True,True,,True,,0,2,2,False,False
+80,A6,True,True,True,,True,,0,0,0,False,False
+80,A6,False,True,True,,True,,0,0,0,False,False
+81,A0,True,True,True,,True,,0,5,5,False,False
+81,A0,False,True,True,,True,,0,5,5,False,False
+81,A1,True,True,True,,True,,0,0,0,False,False
+81,A1,False,True,True,,True,,0,3,3,True,True
+81,A2,True,True,True,,True,,0,3,3,False,False
+81,A2,False,True,True,,True,,0,3,3,False,False
+81,A3,True,True,True,,True,,0,0,0,False,False
+81,A3,False,True,True,,True,,0,3,3,True,True
+81,A4,True,True,True,,True,,0,0,0,False,False
+81,A4,False,True,True,,True,,0,3,3,True,True
+81,A5,True,True,True,,True,,0,6,6,False,False
+81,A5,False,True,True,,True,,0,6,6,False,False
+81,A6,True,True,True,,True,,0,3,3,False,False
+81,A6,False,True,True,,True,,0,3,3,False,False
+82,A0,True,True,False,not json,True,,0,0,8,False,False
+82,A0,False,True,False,not json,True,,0,0,8,False,False
+82,A1,True,True,False,not json,True,,0,0,3,False,False
+82,A1,False,True,False,not json,True,,0,0,3,False,False
+82,A2,True,True,True,,True,,0,0,0,False,False
+82,A2,False,True,True,,True,,0,0,0,False,False
+82,A3,True,True,False,not json,True,,0,0,0,False,False
+82,A3,False,True,False,not json,True,,0,0,0,False,False
+82,A4,True,True,False,not json,True,,0,0,2,False,False
+82,A4,False,True,False,not json,True,,0,0,2,False,False
+82,A5,True,True,True,,True,,0,4,4,False,False
+82,A5,False,True,True,,True,,0,6,6,False,False
+82,A6,True,True,False,not json,True,,0,0,3,False,False
+82,A6,False,True,False,not json,True,,0,0,5,False,False
+83,A0,True,True,False,not json,False,not json,0,0,0,False,False
+83,A0,False,True,False,not json,False,not json,0,0,0,False,False
+83,A1,True,True,True,,True,,0,0,0,False,False
+83,A1,False,True,True,,True,,0,7,7,False,False
+83,A2,True,True,True,,True,,0,0,0,False,False
+83,A2,False,True,True,,True,,0,6,6,False,False
+83,A3,True,True,True,,True,,0,2,2,False,False
+83,A3,False,True,True,,True,,0,5,5,False,False
+83,A4,True,True,False,bad check,True,,10,0,0,False,False
+83,A4,False,True,False,bad check,True,,10,0,12,False,True
+83,A5,True,True,True,,True,,0,0,0,False,False
+83,A5,False,True,True,,True,,0,6,6,True,True
+83,A6,True,True,False,bad check,True,,10,0,0,False,False
+83,A6,False,True,False,bad check,True,,10,0,12,False,True
+84,A0,True,True,True,,True,,0,14,14,False,False
+84,A0,False,True,True,,True,,0,14,14,False,False
+84,A1,True,True,True,,True,,0,14,14,False,False
+84,A1,False,True,True,,True,,0,14,14,False,False
+84,A2,True,True,True,,True,,0,5,5,False,False
+84,A2,False,True,True,,True,,0,7,7,False,False
+84,A3,True,True,True,,True,,0,7,7,False,False
+84,A3,False,True,True,,True,,0,9,9,False,False
+84,A4,True,True,True,,True,,0,5,5,False,False
+84,A4,False,True,True,,True,,0,8,8,False,False
+84,A5,True,True,True,,True,,0,7,7,False,False
+84,A5,False,True,True,,True,,0,9,9,False,False
+84,A6,True,True,True,,True,,0,7,7,False,False
+84,A6,False,True,True,,True,,0,7,7,False,False
+85,A0,True,True,False,not json,True,,0,0,7,False,False
+85,A0,False,True,False,not json,True,,0,0,7,False,False
+85,A1,True,True,False,bad check,True,,3,0,2,False,False
+85,A1,False,True,False,bad check,True,,3,0,8,False,True
+85,A2,True,True,False,not json,True,,0,0,0,False,False
+85,A2,False,True,False,not json,True,,0,0,0,False,False
+85,A3,True,True,False,not json,True,,0,0,0,False,False
+85,A3,False,True,False,not json,True,,0,0,0,False,False
+85,A4,True,True,True,,True,,0,0,0,False,False
+85,A4,False,True,True,,True,,0,0,0,False,False
+85,A5,True,True,False,not json,True,,0,0,3,False,False
+85,A5,False,True,False,not json,True,,0,0,3,False,False
+85,A6,True,True,False,bad check,True,,4,0,0,False,False
+85,A6,False,True,False,bad check,True,,4,0,7,False,True
+86,A0,True,True,True,,True,,0,6,6,False,False
+86,A0,False,True,True,,True,,0,14,14,False,False
+86,A1,True,True,True,,True,,0,0,0,False,False
+86,A1,False,True,True,,True,,0,14,14,False,False
+86,A2,True,True,True,,True,,0,0,0,False,False
+86,A2,False,True,True,,True,,0,14,14,False,False
+86,A3,True,True,False,bad check,True,,6,0,0,False,False
+86,A3,False,True,False,bad check,True,,6,0,14,False,True
+86,A4,True,True,False,bad check,True,,6,0,0,False,False
+86,A4,False,True,False,bad check,True,,6,0,14,False,False
+86,A5,True,True,False,bad check,True,,6,0,0,False,False
+86,A5,False,True,False,bad check,True,,6,0,14,False,True
+86,A6,True,True,True,,True,,0,0,0,False,False
+86,A6,False,True,True,,True,,0,14,14,False,False
+87,A0,True,True,True,,True,,0,2,2,False,False
+87,A0,False,True,True,,True,,0,7,7,False,False
+87,A1,True,True,True,,True,,0,2,2,False,False
+87,A1,False,True,True,,True,,0,2,2,False,False
+87,A2,True,True,False,bad check,True,,4,0,0,False,False
+87,A2,False,True,False,bad check,True,,4,0,3,False,False
+87,A3,True,True,True,,True,,0,0,0,False,False
+87,A3,False,True,True,,True,,0,5,5,False,False
+87,A4,True,True,False,not json,True,,0,0,2,False,False
+87,A4,False,True,False,not json,True,,0,0,2,False,False
+87,A5,True,True,True,,True,,0,0,0,False,False
+87,A5,False,True,True,,True,,0,0,0,False,False
+87,A6,True,True,True,,True,,0,2,2,False,False
+87,A6,False,True,True,,True,,0,2,2,False,False
+88,A0,True,True,False,bad check,True,,15,0,1,False,False
+88,A0,False,True,False,bad check,True,,15,0,13,False,True
+88,A1,True,True,False,bad check,True,,15,0,1,False,False
+88,A1,False,True,False,bad check,True,,15,0,13,False,True
+88,A2,True,True,False,bad check,True,,14,0,0,False,False
+88,A2,False,True,False,bad check,True,,14,0,12,False,True
+88,A3,True,True,False,bad check,True,,14,0,0,False,False
+88,A3,False,True,False,bad check,True,,14,0,12,False,True
+88,A4,True,True,False,bad check,True,,15,0,1,False,False
+88,A4,False,True,False,bad check,True,,15,0,13,False,True
+88,A5,True,True,True,,True,,0,1,1,False,False
+88,A5,False,True,True,,True,,0,3,3,False,False
+88,A6,True,True,False,bad check,True,,15,0,1,False,False
+88,A6,False,True,False,bad check,True,,15,0,13,False,True
+89,A0,True,True,False,bad check,True,,10,0,3,False,False
+89,A0,False,True,False,bad check,True,,10,0,7,False,True
+89,A1,True,True,False,not json,True,,0,0,3,False,False
+89,A1,False,True,False,not json,True,,0,0,7,False,False
+89,A2,True,True,True,,True,,0,0,0,False,False
+89,A2,False,True,True,,True,,0,3,3,False,False
+89,A3,True,True,True,,True,,0,0,0,False,False
+89,A3,False,True,True,,True,,0,3,3,False,False
+89,A4,True,True,True,,True,,0,4,4,False,False
+89,A4,False,True,True,,True,,0,4,4,False,False
+89,A5,True,True,True,,True,,0,4,4,False,False
+89,A5,False,True,True,,True,,0,8,8,False,False
+89,A6,True,True,True,,True,,0,4,4,False,False
+89,A6,False,True,True,,True,,0,6,6,False,False
+90,A0,True,True,True,,True,,0,0,0,False,False
+90,A0,False,True,True,,True,,0,9,9,False,False
+90,A1,True,True,True,,True,,0,0,0,False,False
+90,A1,False,True,True,,True,,0,0,0,False,False
+90,A2,True,True,True,,True,,0,0,0,False,False
+90,A2,False,True,True,,True,,0,0,0,False,False
+90,A3,True,True,True,,True,,0,0,0,False,False
+90,A3,False,True,True,,True,,0,0,0,False,False
+90,A4,True,True,True,,True,,0,0,0,False,False
+90,A4,False,True,True,,True,,0,8,8,False,False
+90,A5,True,True,True,,True,,0,0,0,False,False
+90,A5,False,True,True,,True,,0,0,0,False,False
+90,A6,True,True,True,,True,,0,0,0,False,False
+90,A6,False,True,True,,True,,0,0,0,False,False
+91,A0,True,True,False,bad check,True,,5,0,6,False,False
+91,A0,False,True,False,bad check,True,,5,0,12,False,False
+91,A1,True,True,False,bad check,True,,4,0,0,False,False
+91,A1,False,True,False,bad check,True,,4,0,10,False,True
+91,A2,True,True,False,bad check,True,,4,0,3,False,False
+91,A2,False,True,False,bad check,True,,4,0,10,False,True
+91,A3,True,True,False,bad check,True,,4,0,1,False,False
+91,A3,False,True,False,bad check,True,,4,0,10,False,True
+91,A4,True,True,True,,True,,0,4,4,False,False
+91,A4,False,True,True,,True,,0,7,7,False,False
+91,A5,True,True,True,,True,,0,0,0,False,False
+91,A5,False,True,True,,True,,0,0,0,False,False
+91,A6,True,True,False,bad check,True,,4,0,3,False,False
+91,A6,False,True,False,bad check,True,,4,0,10,False,True
+92,A0,True,True,True,,True,,0,8,8,False,False
+92,A0,False,True,True,,True,,0,8,8,False,False
+92,A1,True,True,True,,True,,0,3,3,False,False
+92,A1,False,True,True,,True,,0,3,3,False,False
+92,A2,True,True,True,,True,,0,1,1,False,False
+92,A2,False,True,True,,True,,0,1,1,False,False
+92,A3,True,True,True,,True,,0,3,3,False,False
+92,A3,False,True,True,,True,,0,4,4,False,False
+92,A4,True,True,True,,True,,0,4,4,False,False
+92,A4,False,True,True,,True,,0,5,5,False,False
+92,A5,True,True,True,,True,,0,3,3,False,False
+92,A5,False,True,True,,True,,0,3,3,False,False
+92,A6,True,True,True,,True,,0,1,1,False,False
+92,A6,False,True,True,,True,,0,1,1,False,False
+93,A0,True,True,False,bad check,True,,3,0,0,False,False
+93,A0,False,True,False,bad check,True,,3,0,5,False,False
+93,A1,True,True,True,,True,,0,0,0,False,False
+93,A1,False,True,True,,True,,0,2,2,True,True
+93,A2,True,True,True,,True,,0,0,0,False,False
+93,A2,False,True,True,,True,,0,2,2,True,True
+93,A3,True,True,True,,True,,0,0,0,False,False
+93,A3,False,True,True,,True,,0,0,0,False,False
+93,A4,True,True,True,,True,,0,0,0,False,False
+93,A4,False,True,True,,True,,0,0,0,False,False
+93,A5,True,True,True,,True,,0,0,0,False,False
+93,A5,False,True,True,,True,,0,0,0,False,False
+93,A6,True,True,False,bad check,True,,5,0,0,False,False
+93,A6,False,True,False,bad check,True,,5,0,5,False,True
+94,A0,True,True,True,,True,,0,6,6,False,False
+94,A0,False,True,True,,True,,0,7,7,False,False
+94,A1,True,True,False,bad check,True,,8,0,2,False,False
+94,A1,False,True,False,bad check,True,,8,0,7,False,True
+94,A2,True,True,True,,True,,0,0,0,False,False
+94,A2,False,True,True,,True,,0,0,0,False,False
+94,A3,True,True,True,,True,,0,0,0,False,False
+94,A3,False,True,True,,True,,0,0,0,False,False
+94,A4,True,True,False,bad check,True,,8,0,0,False,False
+94,A4,False,True,False,bad check,True,,8,0,7,False,True
+94,A5,True,True,True,,True,,0,0,0,False,False
+94,A5,False,True,True,,True,,0,0,0,False,False
+94,A6,True,True,True,,True,,0,1,1,False,False
+94,A6,False,True,True,,True,,0,1,1,False,False
+95,A0,True,True,False,not json,True,,0,0,1,False,False
+95,A0,False,True,False,not json,True,,0,0,2,False,False
+95,A1,True,True,False,not json,True,,0,0,1,False,False
+95,A1,False,True,False,not json,True,,0,0,1,False,False
+95,A2,True,True,False,not json,True,,0,0,0,False,False
+95,A2,False,True,False,not json,True,,0,0,1,False,False
+95,A3,True,True,False,not json,True,,0,0,1,False,False
+95,A3,False,True,False,not json,True,,0,0,2,False,False
+95,A4,True,True,False,not json,True,,0,0,1,False,False
+95,A4,False,True,False,not json,True,,0,0,1,False,False
+95,A5,True,True,False,not json,True,,0,0,0,False,False
+95,A5,False,True,False,not json,True,,0,0,0,False,False
+95,A6,True,True,False,not json,True,,0,0,1,False,False
+95,A6,False,True,False,not json,True,,0,0,1,False,False
+96,A0,True,True,True,,True,,0,4,4,False,False
+96,A0,False,True,True,,True,,0,13,13,False,False
+96,A1,True,True,False,bad candidate,True,,2,0,0,False,False
+96,A1,False,True,False,bad candidate,True,,2,0,0,False,False
+96,A2,True,True,False,bad candidate,True,,5,0,0,False,False
+96,A2,False,True,False,bad candidate,True,,5,0,0,False,False
+96,A3,True,True,True,,True,,0,1,1,False,False
+96,A3,False,True,True,,True,,0,10,10,True,True
+96,A4,True,True,True,,True,,0,3,3,False,False
+96,A4,False,True,True,,True,,0,4,4,False,False
+96,A5,True,True,True,,True,,0,0,0,False,False
+96,A5,False,True,True,,True,,0,0,0,False,False
+96,A6,True,True,True,,True,,0,3,3,False,False
+96,A6,False,True,True,,True,,0,4,4,False,False
+97,A0,True,True,False,not json,True,,0,0,5,False,False
+97,A0,False,True,False,not json,True,,0,0,13,False,False
+97,A1,True,True,True,,True,,0,1,1,False,False
+97,A1,False,True,True,,True,,0,7,7,True,True
+97,A2,True,True,False,not json,True,,0,0,8,False,False
+97,A2,False,True,False,not json,True,,0,0,8,False,False
+97,A3,True,True,False,not json,True,,0,0,8,False,False
+97,A3,False,True,False,not json,True,,0,0,8,False,False
+97,A4,True,True,True,,True,,0,1,1,False,False
+97,A4,False,True,True,,True,,0,9,9,True,True
+97,A5,True,True,True,,True,,0,5,5,False,False
+97,A5,False,True,True,,True,,0,8,8,False,False
+97,A6,True,True,False,not json,True,,0,0,1,False,False
+97,A6,False,True,False,not json,True,,0,0,9,False,True
+98,A0,True,True,False,not json,True,,0,0,4,False,False
+98,A0,False,True,False,not json,True,,0,0,7,False,False
+98,A1,True,True,False,bad check,True,,12,0,2,False,False
+98,A1,False,True,False,bad check,True,,12,0,12,False,True
+98,A2,True,True,False,bad check,True,,11,0,0,False,False
+98,A2,False,True,False,bad check,True,,11,0,10,False,True
+98,A3,True,True,False,bad check,True,,11,0,0,False,False
+98,A3,False,True,False,bad check,True,,11,0,10,False,True
+98,A4,True,True,False,bad check,True,,20,0,2,False,False
+98,A4,False,True,False,bad check,True,,20,0,14,False,True
+98,A5,True,True,False,not json,True,,0,0,2,False,False
+98,A5,False,True,False,not json,True,,0,0,5,False,False
+98,A6,True,True,False,bad check,True,,12,0,2,False,False
+98,A6,False,True,False,bad check,True,,12,0,12,False,True
+99,A0,True,True,True,,True,,0,4,4,False,False
+99,A0,False,True,True,,True,,0,11,11,False,False
+99,A1,True,True,True,,True,,0,2,2,False,False
+99,A1,False,True,True,,True,,0,2,2,False,False
+99,A2,True,True,True,,True,,0,0,0,False,False
+99,A2,False,True,True,,True,,0,6,6,False,False
+99,A3,True,True,True,,True,,0,0,0,False,False
+99,A3,False,True,True,,True,,0,6,6,False,False
+99,A4,True,True,True,,True,,0,2,2,False,False
+99,A4,False,True,True,,True,,0,5,5,False,False
+99,A5,True,True,True,,True,,0,2,2,False,False
+99,A5,False,True,True,,True,,0,2,2,False,False
+99,A6,True,True,True,,True,,0,2,2,False,False
+99,A6,False,True,True,,True,,0,2,2,False,False
+100,A0,True,True,False,bad check,True,,10,0,0,False,False
+100,A0,False,True,False,bad check,True,,10,0,12,False,True
+100,A1,True,True,False,bad check,True,,11,0,0,False,False
+100,A1,False,True,False,bad check,True,,11,0,12,False,True
+100,A2,True,True,False,bad check,True,,10,0,0,False,False
+100,A2,False,True,False,bad check,True,,10,0,12,False,True
+100,A3,True,True,False,bad check,True,,10,0,0,False,False
+100,A3,False,True,False,bad check,True,,10,0,12,False,True
+100,A4,True,True,False,bad check,True,,10,0,0,False,False
+100,A4,False,True,False,bad check,True,,10,0,12,False,True
+100,A5,True,True,True,,True,,0,1,1,False,False
+100,A5,False,True,True,,True,,0,3,3,False,False
+100,A6,True,True,False,bad check,True,,10,0,0,False,False
+100,A6,False,True,False,bad check,True,,10,0,12,False,True
+101,A0,True,True,False,not json,True,,0,0,1,False,False
+101,A0,False,True,False,not json,True,,0,0,7,False,False
+101,A1,True,True,False,bad check,True,,6,0,0,False,False
+101,A1,False,True,False,bad check,True,,6,0,7,False,True
+101,A2,True,True,True,,True,,0,0,0,False,False
+101,A2,False,True,True,,True,,0,0,0,False,False
+101,A3,True,True,False,bad check,True,,8,0,0,False,False
+101,A3,False,True,False,bad check,True,,8,0,7,False,True
+101,A4,True,True,True,,True,,0,1,1,False,False
+101,A4,False,True,True,,True,,0,1,1,False,False
+101,A5,True,True,True,,True,,0,1,1,False,False
+101,A5,False,True,True,,True,,0,1,1,False,False
+101,A6,True,True,False,bad check,True,,6,0,0,False,False
+101,A6,False,True,False,bad check,True,,6,0,7,False,True
+102,A0,True,True,False,bad check,True,,14,0,3,False,False
+102,A0,False,True,False,bad check,True,,14,0,13,False,True
+102,A1,True,True,False,bad check,True,,8,0,0,False,False
+102,A1,False,True,False,bad check,True,,8,0,6,False,True
+102,A2,True,True,False,bad check,True,,8,0,0,False,False
+102,A2,False,True,False,bad check,True,,8,0,6,False,True
+102,A3,True,True,False,bad check,True,,8,0,0,False,False
+102,A3,False,True,False,bad check,True,,8,0,6,False,True
+102,A4,True,True,False,bad check,True,,9,0,3,False,False
+102,A4,False,True,False,bad check,True,,9,0,9,False,True
+102,A5,True,True,False,bad check,True,,14,0,3,False,False
+102,A5,False,True,False,bad check,True,,14,0,13,False,True
+102,A6,True,True,False,bad check,True,,8,0,0,False,False
+102,A6,False,True,False,bad check,True,,8,0,6,False,True
+103,A0,True,True,False,bad check,True,,11,0,0,False,False
+103,A0,False,True,False,bad check,True,,11,0,12,False,False
+103,A1,True,True,False,bad check,True,,11,0,0,False,False
+103,A1,False,True,False,bad check,True,,11,0,12,False,True
+103,A2,True,True,False,bad check,True,,11,0,0,False,False
+103,A2,False,True,False,bad check,True,,11,0,12,False,True
+103,A3,True,True,False,not json,True,,0,0,3,False,False
+103,A3,False,True,False,not json,True,,0,0,3,False,False
+103,A4,True,True,False,not json,True,,0,0,0,False,False
+103,A4,False,True,False,not json,True,,0,0,0,False,False
+103,A5,True,True,True,,True,,0,0,0,False,False
+103,A5,False,True,True,,True,,0,3,3,False,False
+103,A6,True,True,False,bad check,True,,11,0,0,False,False
+103,A6,False,True,False,bad check,True,,11,0,12,False,True
+104,A0,True,True,True,,True,,0,1,1,False,False
+104,A0,False,True,True,,True,,0,3,3,False,False
+104,A1,True,True,True,,True,,0,1,1,False,False
+104,A1,False,True,True,,True,,0,1,1,False,False
+104,A2,True,True,True,,True,,0,0,0,False,False
+104,A2,False,True,True,,True,,0,2,2,False,False
+104,A3,True,True,True,,True,,0,1,1,False,False
+104,A3,False,True,True,,True,,0,3,3,False,False
+104,A4,True,True,False,bad check,True,,9,0,0,False,False
+104,A4,False,True,False,bad check,True,,9,0,12,False,True
+104,A5,True,True,True,,True,,0,0,0,False,False
+104,A5,False,True,True,,True,,0,0,0,False,False
+104,A6,True,True,True,,True,,0,1,1,False,False
+104,A6,False,True,True,,True,,0,1,1,False,False
+105,A0,True,True,True,,True,,0,5,5,False,False
+105,A0,False,True,True,,True,,0,5,5,False,False
+105,A1,True,True,True,,True,,0,0,0,False,False
+105,A1,False,True,True,,True,,0,2,2,True,True
+105,A2,True,True,True,,True,,0,3,3,False,False
+105,A2,False,True,True,,True,,0,3,3,False,False
+105,A3,True,True,True,,True,,0,0,0,False,False
+105,A3,False,True,True,,True,,0,2,2,True,True
+105,A4,True,True,False,not json,True,,0,0,0,False,False
+105,A4,False,True,False,not json,True,,0,0,0,False,False
+105,A5,True,True,True,,True,,0,3,3,False,False
+105,A5,False,True,True,,True,,0,3,3,False,False
+105,A6,True,True,True,,True,,0,0,0,False,False
+105,A6,False,True,True,,True,,0,0,0,False,False
+106,A0,True,True,True,,True,,0,6,6,False,False
+106,A0,False,True,True,,True,,0,11,11,False,False
+106,A1,True,True,True,,True,,0,3,3,False,False
+106,A1,False,True,True,,True,,0,6,6,False,False
+106,A2,True,True,True,,True,,0,0,0,False,False
+106,A2,False,True,True,,True,,0,0,0,True,True
+106,A3,True,True,True,,True,,0,0,0,False,False
+106,A3,False,True,True,,True,,0,7,7,False,False
+106,A4,True,True,True,,True,,0,3,3,False,False
+106,A4,False,True,True,,True,,0,8,8,False,False
+106,A5,True,True,True,,True,,0,3,3,False,False
+106,A5,False,True,True,,True,,0,6,6,True,True
+106,A6,True,True,True,,True,,0,6,6,False,False
+106,A6,False,True,True,,True,,0,11,11,False,False
+107,A0,True,True,False,bad check,True,,6,0,1,False,False
+107,A0,False,True,False,bad check,True,,6,0,6,False,True
+107,A1,True,True,False,bad check,True,,12,0,0,False,False
+107,A1,False,True,False,bad check,True,,12,0,9,False,True
+107,A2,True,True,False,bad check,True,,12,0,0,False,False
+107,A2,False,True,False,bad check,True,,12,0,9,False,True
+107,A3,True,True,False,bad check,True,,12,0,0,False,False
+107,A3,False,True,False,bad check,True,,12,0,9,False,True
+107,A4,True,True,False,bad check,True,,13,0,2,False,False
+107,A4,False,True,False,bad check,True,,13,0,11,False,True
+107,A5,True,True,False,bad check,True,,13,0,2,False,False
+107,A5,False,True,False,bad check,True,,13,0,11,False,True
+107,A6,True,True,False,bad check,True,,5,0,1,False,False
+107,A6,False,True,False,bad check,True,,5,0,4,False,True
+108,A0,True,True,True,,True,,0,0,0,False,False
+108,A0,False,True,True,,True,,0,3,3,False,False
+108,A1,True,True,False,bad check,True,,16,0,3,False,False
+108,A1,False,True,False,bad check,True,,16,0,10,False,True
+108,A2,True,True,False,bad check,True,,11,0,0,False,False
+108,A2,False,True,False,bad check,True,,11,0,9,False,True
+108,A3,True,True,True,,True,,0,0,0,False,False
+108,A3,False,True,True,,True,,0,1,1,False,False
+108,A4,True,True,False,bad check,True,,10,0,0,False,False
+108,A4,False,True,False,bad check,True,,10,0,13,False,True
+108,A5,True,True,True,,True,,0,0,0,False,False
+108,A5,False,True,True,,True,,0,1,1,False,False
+108,A6,True,True,True,,True,,0,0,0,False,False
+108,A6,False,True,True,,True,,0,1,1,False,False
+109,A0,True,True,False,bad check,True,,7,0,7,False,False
+109,A0,False,True,False,bad check,True,,7,0,9,False,False
+109,A1,True,True,False,bad check,True,,7,0,6,False,False
+109,A1,False,True,False,bad check,True,,7,0,8,False,True
+109,A2,True,True,False,not json,True,,0,0,0,False,False
+109,A2,False,True,False,not json,True,,0,0,2,False,False
+109,A3,True,True,False,not json,True,,0,0,0,False,False
+109,A3,False,True,False,not json,True,,0,0,2,False,False
+109,A4,True,True,True,,True,,0,1,1,False,False
+109,A4,False,True,True,,True,,0,2,2,False,False
+109,A5,True,True,False,bad check,True,,7,0,4,False,False
+109,A5,False,True,False,bad check,True,,7,0,6,False,True
+109,A6,True,True,False,bad check,True,,7,0,4,False,False
+109,A6,False,True,False,bad check,True,,7,0,6,False,True
+110,A0,True,True,False,bad check,True,,13,0,1,False,False
+110,A0,False,True,False,bad check,True,,13,0,12,False,False
+110,A1,True,True,False,bad check,True,,13,0,1,False,False
+110,A1,False,True,False,bad check,True,,13,0,12,False,True
+110,A2,True,True,False,bad check,True,,13,0,0,False,False
+110,A2,False,True,False,bad check,True,,13,0,12,False,True
+110,A3,True,True,False,bad check,True,,13,0,0,False,False
+110,A3,False,True,False,bad check,True,,13,0,12,False,True
+110,A4,True,True,False,bad check,True,,13,0,1,False,False
+110,A4,False,True,False,bad check,True,,13,0,12,False,True
+110,A5,True,True,False,bad check,True,,13,0,1,False,False
+110,A5,False,True,False,bad check,True,,13,0,12,False,True
+110,A6,True,True,False,bad check,True,,13,0,0,False,False
+110,A6,False,True,False,bad check,True,,13,0,12,False,True
+111,A0,True,True,True,,True,,0,7,7,False,False
+111,A0,False,True,True,,True,,0,7,7,False,False
+111,A1,True,True,True,,True,,0,4,4,False,False
+111,A1,False,True,True,,True,,0,4,4,False,False
+111,A2,True,True,True,,True,,0,0,0,False,False
+111,A2,False,True,True,,True,,0,3,3,False,False
+111,A3,True,True,True,,True,,0,0,0,False,False
+111,A3,False,True,True,,True,,0,3,3,False,False
+111,A4,True,True,True,,True,,0,4,4,False,False
+111,A4,False,True,True,,True,,0,6,6,False,False
+111,A5,True,True,True,,True,,0,4,4,False,False
+111,A5,False,True,True,,True,,0,6,6,False,False
+111,A6,True,True,True,,True,,0,2,2,False,False
+111,A6,False,True,True,,True,,0,2,2,False,False
+112,A0,True,True,False,bad check,True,,6,0,0,False,False
+112,A0,False,True,False,bad check,True,,6,0,5,False,True
+112,A1,True,True,False,bad check,True,,5,0,0,False,False
+112,A1,False,True,False,bad check,True,,5,0,2,False,True
+112,A2,True,True,False,bad check,True,,5,0,0,False,False
+112,A2,False,True,False,bad check,True,,5,0,2,False,True
+112,A3,True,True,False,bad check,True,,5,0,0,False,False
+112,A3,False,True,False,bad check,True,,5,0,2,False,True
+112,A4,True,True,False,bad check,True,,5,0,0,False,False
+112,A4,False,True,False,bad check,True,,5,0,2,False,True
+112,A5,True,True,False,bad check,True,,3,0,0,False,False
+112,A5,False,True,False,bad check,True,,3,0,2,False,True
+112,A6,True,True,False,bad check,True,,5,0,0,False,False
+112,A6,False,True,False,bad check,True,,5,0,2,False,True
+113,A0,True,True,False,not json,True,,0,0,1,False,False
+113,A0,False,True,False,not json,True,,0,0,4,False,False
+113,A1,True,True,False,not json,True,,0,0,0,False,False
+113,A1,False,True,False,not json,True,,0,0,0,False,False
+113,A2,True,True,False,not json,True,,0,0,0,False,False
+113,A2,False,True,False,not json,True,,0,0,0,False,False
+113,A3,True,True,False,not json,True,,0,0,0,False,False
+113,A3,False,True,False,not json,True,,0,0,0,False,False
+113,A4,True,True,False,not json,True,,0,0,1,False,False
+113,A4,False,True,False,not json,True,,0,0,1,False,False
+113,A5,True,True,False,not json,True,,0,0,0,False,False
+113,A5,False,True,False,not json,True,,0,0,0,False,False
+113,A6,True,True,False,not json,True,,0,0,4,False,False
+113,A6,False,True,False,not json,True,,0,0,4,False,False
+114,A0,True,True,True,,True,,0,4,4,False,False
+114,A0,False,True,True,,True,,0,9,9,False,False
+114,A1,True,True,True,,True,,0,6,6,False,False
+114,A1,False,True,True,,True,,0,6,6,False,False
+114,A2,True,True,True,,True,,0,0,0,False,False
+114,A2,False,True,True,,True,,0,3,3,True,True
+114,A3,True,True,True,,True,,0,0,0,False,False
+114,A3,False,True,True,,True,,0,0,0,False,False
+114,A4,True,True,True,,True,,0,0,0,False,False
+114,A4,False,True,True,,True,,0,0,0,False,False
+114,A5,True,True,True,,True,,0,4,4,False,False
+114,A5,False,True,True,,True,,0,4,4,False,False
+114,A6,True,True,True,,True,,0,4,4,False,False
+114,A6,False,True,True,,True,,0,6,6,False,False
+115,A0,True,True,False,not json,True,,0,0,5,False,False
+115,A0,False,True,False,not json,True,,0,0,5,False,False
+115,A1,True,True,True,,True,,0,0,0,False,False
+115,A1,False,True,True,,True,,0,0,0,False,False
+115,A2,True,True,True,,True,,0,1,1,False,False
+115,A2,False,True,True,,True,,0,1,1,False,False
+115,A3,True,True,True,,True,,0,0,0,False,False
+115,A3,False,True,True,,True,,0,0,0,False,False
+115,A4,True,True,False,bad check,True,,3,0,1,False,False
+115,A4,False,True,False,bad check,True,,3,0,5,False,True
+115,A5,True,True,True,,True,,0,3,3,False,False
+115,A5,False,True,True,,True,,0,3,3,False,False
+115,A6,True,True,True,,True,,0,4,4,False,False
+115,A6,False,True,True,,True,,0,4,4,False,False
+116,A0,True,True,True,,True,,0,3,3,False,False
+116,A0,False,True,True,,True,,0,10,10,False,False
+116,A1,True,True,True,,True,,0,7,7,False,False
+116,A1,False,True,True,,True,,0,9,9,False,False
+116,A2,True,True,False,not json,True,,0,0,3,False,False
+116,A2,False,True,False,not json,True,,0,0,7,False,True
+116,A3,True,True,False,not json,True,,0,0,3,False,False
+116,A3,False,True,False,not json,True,,0,0,6,False,True
+116,A4,True,True,False,not json,True,,0,0,2,False,False
+116,A4,False,True,False,not json,True,,0,0,9,False,True
+116,A5,True,True,False,bad check,True,,9,0,0,False,False
+116,A5,False,True,False,bad check,True,,9,0,10,False,True
+116,A6,True,True,True,,True,,0,5,5,False,False
+116,A6,False,True,True,,True,,0,9,9,False,False
+117,A0,True,True,False,bad check,True,,3,0,0,False,False
+117,A0,False,True,False,bad check,True,,3,0,6,False,True
+117,A1,True,True,True,,True,,0,1,1,False,False
+117,A1,False,True,True,,True,,0,1,1,False,False
+117,A2,True,True,False,bad check,True,,4,0,0,False,False
+117,A2,False,True,False,bad check,True,,4,0,7,False,True
+117,A3,True,True,False,bad check,True,,4,0,0,False,False
+117,A3,False,True,False,bad check,True,,4,0,7,False,True
+117,A4,True,True,True,,True,,0,0,0,False,False
+117,A4,False,True,True,,True,,0,4,4,False,False
+117,A5,True,True,False,bad check,True,,4,0,0,False,False
+117,A5,False,True,False,bad check,True,,4,0,7,False,True
+117,A6,True,True,True,,True,,0,0,0,False,False
+117,A6,False,True,True,,True,,0,2,2,False,False
+118,A0,True,True,True,,True,,0,5,5,False,False
+118,A0,False,True,True,,True,,0,8,8,False,False
+118,A1,True,True,True,,True,,0,2,2,False,False
+118,A1,False,True,True,,True,,0,4,4,False,False
+118,A2,True,True,True,,True,,0,0,0,False,False
+118,A2,False,True,True,,True,,0,0,0,False,False
+118,A3,True,True,True,,True,,0,0,0,False,False
+118,A3,False,True,True,,True,,0,0,0,False,False
+118,A4,True,True,True,,True,,0,0,0,False,False
+118,A4,False,True,True,,True,,0,4,4,False,False
+118,A5,True,True,True,,True,,0,3,3,False,False
+118,A5,False,True,True,,True,,0,10,10,False,False
+118,A6,True,True,True,,True,,0,3,3,False,False
+118,A6,False,True,True,,True,,0,8,8,False,False
+119,A0,True,True,True,,True,,0,4,4,False,False
+119,A0,False,True,True,,True,,0,4,4,False,False
+119,A1,True,True,True,,True,,0,0,0,False,False
+119,A1,False,True,True,,True,,0,0,0,False,False
+119,A2,True,True,True,,True,,0,0,0,False,False
+119,A2,False,True,True,,True,,0,0,0,False,False
+119,A3,True,True,True,,True,,0,0,0,False,False
+119,A3,False,True,True,,True,,0,0,0,False,False
+119,A4,True,True,True,,True,,0,0,0,False,False
+119,A4,False,True,True,,True,,0,0,0,False,False
+119,A5,True,True,True,,True,,0,0,0,False,False
+119,A5,False,True,True,,True,,0,0,0,False,False
+119,A6,True,True,True,,True,,0,0,0,False,False
+119,A6,False,True,True,,True,,0,0,0,False,False
+120,A0,True,True,True,,True,,0,5,5,False,False
+120,A0,False,True,True,,True,,0,14,14,False,False
+120,A1,True,True,True,,True,,0,2,2,False,False
+120,A1,False,True,True,,True,,0,3,3,False,False
+120,A2,True,True,True,,True,,0,2,2,False,False
+120,A2,False,True,True,,True,,0,2,2,False,False
+120,A3,True,True,True,,True,,0,2,2,False,False
+120,A3,False,True,True,,True,,0,2,2,False,False
+120,A4,True,True,False,bad check,True,,8,0,0,False,False
+120,A4,False,True,False,bad check,True,,8,0,16,False,True
+120,A5,True,True,True,,True,,0,6,6,False,False
+120,A5,False,True,True,,True,,0,6,6,False,False
+120,A6,True,True,True,,True,,0,2,2,False,False
+120,A6,False,True,True,,True,,0,2,2,False,False
+121,A0,True,True,False,bad check,True,,18,0,4,False,False
+121,A0,False,True,False,bad check,True,,18,0,19,False,False
+121,A1,True,True,False,bad check,True,,18,0,4,False,False
+121,A1,False,True,False,bad check,True,,18,0,19,False,True
+121,A2,True,True,False,bad check,True,,17,0,0,False,False
+121,A2,False,True,False,bad check,True,,17,0,17,False,True
+121,A3,True,True,False,bad check,True,,17,0,0,False,False
+121,A3,False,True,False,bad check,True,,17,0,17,False,True
+121,A4,True,True,False,bad check,True,,18,0,4,False,False
+121,A4,False,True,False,bad check,True,,18,0,19,False,True
+121,A5,True,True,False,bad check,True,,18,0,4,False,False
+121,A5,False,True,False,bad check,True,,18,0,19,False,True
+121,A6,True,True,False,bad check,True,,18,0,4,False,False
+121,A6,False,True,False,bad check,True,,18,0,19,False,True
+122,A0,True,True,False,bad check,True,,5,0,0,False,False
+122,A0,False,True,False,bad check,True,,5,0,4,False,False
+122,A1,True,True,True,,True,,0,2,2,False,False
+122,A1,False,True,True,,True,,0,2,2,False,False
+122,A2,True,True,True,,True,,0,2,2,False,False
+122,A2,False,True,True,,True,,0,2,2,False,False
+122,A3,True,True,True,,True,,0,2,2,False,False
+122,A3,False,True,True,,True,,0,2,2,False,False
+122,A4,True,True,True,,True,,0,0,0,False,False
+122,A4,False,True,True,,True,,0,0,0,False,False
+122,A5,True,True,True,,True,,0,2,2,False,False
+122,A5,False,True,True,,True,,0,2,2,False,False
+122,A6,True,True,True,,True,,0,2,2,False,False
+122,A6,False,True,True,,True,,0,2,2,False,False
+123,A0,True,True,False,bad check,True,,7,0,3,False,False
+123,A0,False,True,False,bad check,True,,7,0,8,False,False
+123,A1,True,True,False,bad check,True,,6,0,0,False,False
+123,A1,False,True,False,bad check,True,,6,0,5,False,True
+123,A2,True,True,False,bad check,True,,6,0,0,False,False
+123,A2,False,True,False,bad check,True,,6,0,5,False,True
+123,A3,True,True,False,bad check,True,,6,0,0,False,False
+123,A3,False,True,False,bad check,True,,6,0,5,False,True
+123,A4,True,True,False,bad check,True,,6,0,0,False,False
+123,A4,False,True,False,bad check,True,,6,0,5,False,True
+123,A5,True,True,False,bad check,True,,6,0,0,False,False
+123,A5,False,True,False,bad check,True,,6,0,5,False,True
+123,A6,True,True,False,bad check,True,,6,0,0,False,False
+123,A6,False,True,False,bad check,True,,6,0,5,False,True
+124,A0,True,True,True,,True,,0,2,2,False,False
+124,A0,False,True,True,,True,,0,9,9,False,False
+124,A1,True,True,False,not json,False,not json,0,0,0,False,False
+124,A1,False,True,False,not json,False,not json,0,0,0,False,False
+124,A2,True,True,True,,True,,0,0,0,False,False
+124,A2,False,True,True,,True,,0,2,2,False,False
+124,A3,True,True,True,,True,,0,0,0,False,False
+124,A3,False,True,True,,True,,0,2,2,False,False
+124,A4,True,True,True,,True,,0,0,0,False,False
+124,A4,False,True,True,,True,,0,4,4,False,False
+124,A5,True,True,True,,True,,0,0,0,False,False
+124,A5,False,True,True,,True,,0,4,4,False,False
+124,A6,True,True,True,,True,,0,0,0,False,False
+124,A6,False,True,True,,True,,0,2,2,False,False
+125,A0,True,True,True,,True,,0,7,7,False,False
+125,A0,False,True,True,,True,,0,10,10,False,False
+125,A1,True,True,True,,True,,0,6,6,False,False
+125,A1,False,True,True,,True,,0,9,9,False,False
+125,A2,True,True,True,,True,,0,4,4,False,False
+125,A2,False,True,True,,True,,0,6,6,False,False
+125,A3,True,True,True,,True,,0,4,4,False,False
+125,A3,False,True,True,,True,,0,4,4,False,False
+125,A4,True,True,True,,True,,0,9,9,False,False
+125,A4,False,True,True,,True,,0,9,9,False,False
+125,A5,True,True,True,,True,,0,6,6,False,False
+125,A5,False,True,True,,True,,0,6,6,False,False
+125,A6,True,True,True,,True,,0,7,7,False,False
+125,A6,False,True,True,,True,,0,7,7,False,False
+126,A0,True,True,True,,True,,0,11,11,False,False
+126,A0,False,True,True,,True,,0,11,11,False,False
+126,A1,True,True,True,,True,,0,5,5,False,False
+126,A1,False,True,True,,True,,0,5,5,False,False
+126,A2,True,True,True,,True,,0,0,0,False,False
+126,A2,False,True,True,,True,,0,6,6,False,False
+126,A3,True,True,True,,True,,0,3,3,False,False
+126,A3,False,True,True,,True,,0,6,6,False,False
+126,A4,True,True,True,,True,,0,5,5,False,False
+126,A4,False,True,True,,True,,0,5,5,False,False
+126,A5,True,True,True,,True,,0,3,3,False,False
+126,A5,False,True,True,,True,,0,8,8,False,False
+126,A6,True,True,True,,True,,0,5,5,False,False
+126,A6,False,True,True,,True,,0,5,5,False,False
+127,A0,True,True,True,,True,,0,5,5,False,False
+127,A0,False,True,True,,True,,0,5,5,False,False
+127,A1,True,True,False,not json,True,,0,0,0,False,False
+127,A1,False,True,False,not json,True,,0,0,3,False,True
+127,A2,True,True,True,,True,,0,2,2,False,False
+127,A2,False,True,True,,True,,0,2,2,False,False
+127,A3,True,True,True,,True,,0,2,2,False,False
+127,A3,False,True,True,,True,,0,2,2,False,False
+127,A4,True,True,True,,True,,0,0,0,False,False
+127,A4,False,True,True,,True,,0,0,0,False,False
+127,A5,True,True,True,,True,,0,3,3,False,False
+127,A5,False,True,True,,True,,0,3,3,False,False
+127,A6,True,True,True,,True,,0,0,0,False,False
+127,A6,False,True,True,,True,,0,2,2,True,True
+128,A0,True,True,True,,True,,0,10,10,False,False
+128,A0,False,True,True,,True,,0,11,11,False,False
+128,A1,True,True,True,,True,,0,2,2,False,False
+128,A1,False,True,True,,True,,0,2,2,False,False
+128,A2,True,True,True,,True,,0,0,0,False,False
+128,A2,False,True,True,,True,,0,5,5,False,False
+128,A3,True,True,False,bad check,True,,1,0,0,False,False
+128,A3,False,True,False,bad check,True,,1,0,5,False,False
+128,A4,True,True,True,,True,,0,9,9,False,False
+128,A4,False,True,True,,True,,0,9,9,False,False
+128,A5,True,True,True,,True,,0,6,6,False,False
+128,A5,False,True,True,,True,,0,6,6,False,False
+128,A6,True,True,True,,True,,0,7,7,False,False
+128,A6,False,True,True,,True,,0,10,10,False,False
+129,A0,True,True,False,bad check,True,,13,0,0,False,False
+129,A0,False,True,False,bad check,True,,13,0,14,False,False
+129,A1,True,True,False,bad check,True,,13,0,0,False,False
+129,A1,False,True,False,bad check,True,,13,0,14,False,True
+129,A2,True,True,False,bad check,True,,13,0,0,False,False
+129,A2,False,True,False,bad check,True,,13,0,14,False,True
+129,A3,True,True,False,bad check,True,,13,0,0,False,False
+129,A3,False,True,False,bad check,True,,13,0,14,False,True
+129,A4,True,True,False,bad check,True,,13,0,0,False,False
+129,A4,False,True,False,bad check,True,,13,0,14,False,True
+129,A5,True,True,False,bad check,True,,13,0,0,False,False
+129,A5,False,True,False,bad check,True,,13,0,14,False,True
+129,A6,True,True,False,bad check,True,,13,0,0,False,False
+129,A6,False,True,False,bad check,True,,13,0,14,False,True
+130,A0,True,True,True,,True,,0,1,1,False,False
+130,A0,False,True,True,,True,,0,3,3,False,False
+130,A1,True,True,True,,True,,0,3,3,True,True
+130,A1,False,True,True,,True,,0,5,5,True,True
+130,A2,True,True,True,,True,,0,2,2,True,True
+130,A2,False,True,True,,True,,0,2,2,True,True
+130,A3,True,True,True,,True,,0,2,2,True,True
+130,A3,False,True,True,,True,,0,2,2,True,True
+130,A4,True,True,True,,True,,0,0,0,False,False
+130,A4,False,True,True,,True,,0,2,2,False,False
+130,A5,True,True,True,,True,,0,0,0,False,False
+130,A5,False,True,True,,True,,0,2,2,False,False
+130,A6,True,True,True,,True,,0,1,1,False,False
+130,A6,False,True,True,,True,,0,3,3,False,False
+131,A0,True,True,False,bad check,True,,9,0,1,False,False
+131,A0,False,True,False,bad check,True,,9,0,3,False,False
+131,A1,True,True,False,not json,False,not json,0,0,0,False,False
+131,A1,False,True,False,not json,False,not json,0,0,0,False,False
+131,A2,True,True,False,bad check,True,,8,0,0,False,False
+131,A2,False,True,False,bad check,True,,8,0,2,False,True
+131,A3,True,True,False,bad check,True,,8,0,0,False,False
+131,A3,False,True,False,bad check,True,,8,0,2,False,True
+131,A4,True,True,False,bad check,True,,8,0,0,False,False
+131,A4,False,True,False,bad check,True,,8,0,2,False,True
+131,A5,True,True,False,bad check,True,,8,0,0,False,False
+131,A5,False,True,False,bad check,True,,8,0,2,False,True
+131,A6,True,True,False,bad check,True,,8,0,0,False,False
+131,A6,False,True,False,bad check,True,,8,0,2,False,True
+132,A0,True,True,False,not json,True,,0,0,3,False,False
+132,A0,False,True,False,not json,True,,0,0,5,False,False
+132,A1,True,True,False,not json,True,,0,0,3,False,False
+132,A1,False,True,False,not json,True,,0,0,6,False,False
+132,A2,True,True,False,not json,True,,0,0,0,False,False
+132,A2,False,True,False,not json,True,,0,0,0,False,False
+132,A3,True,True,False,not json,True,,0,0,3,False,False
+132,A3,False,True,False,not json,True,,0,0,6,False,False
+132,A4,True,True,False,not json,True,,0,0,0,False,False
+132,A4,False,True,False,not json,True,,0,0,6,False,False
+132,A5,True,True,False,bad check,True,,5,0,0,False,False
+132,A5,False,True,False,bad check,True,,5,0,8,False,True
+132,A6,True,True,False,not json,True,,0,0,0,False,False
+132,A6,False,True,False,not json,True,,0,0,0,False,False
+133,A0,True,True,False,not json,True,,0,0,5,False,False
+133,A0,False,True,False,not json,True,,0,0,5,False,False
+133,A1,True,True,False,bad check,True,,5,0,0,False,False
+133,A1,False,True,False,bad check,True,,5,0,2,False,True
+133,A2,True,True,False,bad check,True,,6,0,0,False,False
+133,A2,False,True,False,bad check,True,,6,0,4,False,True
+133,A3,True,True,False,bad check,True,,6,0,0,False,False
+133,A3,False,True,False,bad check,True,,6,0,4,False,True
+133,A4,True,True,False,bad check,True,,7,0,0,False,False
+133,A4,False,True,False,bad check,True,,7,0,7,False,True
+133,A5,True,True,False,bad check,True,,5,0,0,False,False
+133,A5,False,True,False,bad check,True,,5,0,2,False,True
+133,A6,True,True,False,not json,True,,0,0,0,False,False
+133,A6,False,True,False,not json,True,,0,0,0,False,False
+134,A0,True,True,True,,True,,0,4,4,False,False
+134,A0,False,True,True,,True,,0,4,4,False,False
+134,A1,True,True,True,,True,,0,1,1,False,False
+134,A1,False,True,True,,True,,0,1,1,False,False
+134,A2,True,True,True,,True,,0,0,0,False,False
+134,A2,False,True,True,,True,,0,0,0,False,False
+134,A3,True,True,True,,True,,0,0,0,False,False
+134,A3,False,True,True,,True,,0,0,0,False,False
+134,A4,True,True,False,bad check,True,,6,0,0,False,False
+134,A4,False,True,False,bad check,True,,6,0,5,False,True
+134,A5,True,True,True,,True,,0,3,3,False,False
+134,A5,False,True,True,,True,,0,3,3,False,False
+134,A6,True,True,True,,True,,0,4,4,False,False
+134,A6,False,True,True,,True,,0,4,4,False,False
+135,A0,True,True,False,not json,True,,0,0,5,False,False
+135,A0,False,True,False,not json,True,,0,0,8,False,False
+135,A1,True,True,False,not json,True,,0,0,0,False,False
+135,A1,False,True,False,not json,True,,0,0,1,False,True
+135,A2,True,True,False,not json,True,,0,0,0,False,False
+135,A2,False,True,False,not json,True,,0,0,1,False,True
+135,A3,True,True,False,bad check,True,,3,0,0,False,False
+135,A3,False,True,False,bad check,True,,3,0,8,False,True
+135,A4,True,True,False,bad check,True,,4,0,0,False,False
+135,A4,False,True,False,bad check,True,,4,0,9,False,True
+135,A5,True,True,False,not json,True,,0,0,0,False,False
+135,A5,False,True,False,not json,True,,0,0,1,False,True
+135,A6,True,True,False,not json,True,,0,0,0,False,False
+135,A6,False,True,False,not json,True,,0,0,5,False,True
+136,A0,True,True,False,bad check,True,,22,0,2,False,False
+136,A0,False,True,False,bad check,True,,22,0,13,False,True
+136,A1,True,True,False,bad check,True,,22,0,2,False,False
+136,A1,False,True,False,bad check,True,,22,0,13,False,True
+136,A2,True,True,False,not json,True,,0,0,0,False,False
+136,A2,False,True,False,not json,True,,0,0,1,False,False
+136,A3,True,True,True,,True,,0,0,0,False,False
+136,A3,False,True,True,,True,,0,1,1,False,False
+136,A4,True,True,False,bad check,True,,22,0,2,False,False
+136,A4,False,True,False,bad check,True,,22,0,13,False,True
+136,A5,True,True,True,,True,,0,0,0,False,False
+136,A5,False,True,True,,True,,0,1,1,False,False
+136,A6,True,True,False,bad check,True,,22,0,2,False,False
+136,A6,False,True,False,bad check,True,,22,0,13,False,True
+137,A0,True,True,False,bad check,True,,3,0,6,False,False
+137,A0,False,True,False,bad check,True,,3,0,7,False,True
+137,A1,True,True,True,,True,,0,0,0,False,False
+137,A1,False,True,True,,True,,0,0,0,False,False
+137,A2,True,True,True,,True,,0,0,0,False,False
+137,A2,False,True,True,,True,,0,0,0,False,False
+137,A3,True,True,False,bad check,True,,2,0,0,False,False
+137,A3,False,True,False,bad check,True,,2,0,4,False,True
+137,A4,True,True,True,,True,,0,0,0,False,False
+137,A4,False,True,True,,True,,0,0,0,False,False
+137,A5,True,True,True,,True,,0,0,0,False,False
+137,A5,False,True,True,,True,,0,0,0,False,False
+137,A6,True,True,True,,True,,0,0,0,False,False
+137,A6,False,True,True,,True,,0,0,0,False,False
+138,A0,True,True,True,,True,,0,3,3,False,False
+138,A0,False,True,True,,True,,0,4,4,False,False
+138,A1,True,True,True,,True,,0,3,3,False,False
+138,A1,False,True,True,,True,,0,4,4,False,False
+138,A2,True,True,True,,True,,0,3,3,False,False
+138,A2,False,True,True,,True,,0,0,0,False,False
+138,A3,True,True,True,,True,,0,3,3,False,False
+138,A3,False,True,True,,True,,0,0,0,False,False
+138,A4,True,True,True,,True,,0,0,0,False,False
+138,A4,False,True,True,,True,,0,0,0,False,False
+138,A5,True,True,True,,True,,0,3,3,False,False
+138,A5,False,True,True,,True,,0,4,4,False,False
+138,A6,True,True,True,,True,,0,0,0,False,False
+138,A6,False,True,True,,True,,0,0,0,False,False
+139,A0,True,True,False,bad check,True,,3,0,1,False,False
+139,A0,False,True,False,bad check,True,,3,0,5,False,False
+139,A1,True,True,False,bad check,True,,3,0,0,False,False
+139,A1,False,True,False,bad check,True,,3,0,5,False,True
+139,A2,True,True,False,bad check,True,,3,0,0,False,False
+139,A2,False,True,False,bad check,True,,3,0,5,False,True
+139,A3,True,True,False,bad check,True,,3,0,0,False,False
+139,A3,False,True,False,bad check,True,,3,0,5,False,True
+139,A4,True,True,False,bad check,True,,2,0,0,False,False
+139,A4,False,True,False,bad check,True,,2,0,4,False,True
+139,A5,True,True,True,,True,,0,0,0,False,False
+139,A5,False,True,True,,True,,0,0,0,False,False
+139,A6,True,True,False,bad check,True,,3,0,0,False,False
+139,A6,False,True,False,bad check,True,,3,0,5,False,True
+140,A0,True,True,False,bad check,True,,5,0,5,False,False
+140,A0,False,True,False,bad check,True,,5,0,10,False,False
+140,A1,True,True,False,bad check,True,,3,0,0,False,False
+140,A1,False,True,False,bad check,True,,3,0,6,False,True
+140,A2,True,True,False,bad check,True,,3,0,0,False,False
+140,A2,False,True,False,bad check,True,,3,0,6,False,True
+140,A3,True,True,False,bad check,True,,3,0,0,False,False
+140,A3,False,True,False,bad check,True,,3,0,6,False,True
+140,A4,True,True,False,bad check,True,,5,0,0,False,False
+140,A4,False,True,False,bad check,True,,5,0,10,False,True
+140,A5,True,True,False,bad check,True,,3,0,0,False,False
+140,A5,False,True,False,bad check,True,,3,0,6,False,True
+140,A6,True,True,False,bad check,True,,3,0,0,False,False
+140,A6,False,True,False,bad check,True,,3,0,6,False,True
+141,A0,True,True,True,,True,,0,1,1,False,False
+141,A0,False,True,True,,True,,0,4,4,False,False
+141,A1,True,True,True,,True,,0,1,1,False,False
+141,A1,False,True,True,,True,,0,1,1,False,False
+141,A2,True,True,True,,True,,0,1,1,False,False
+141,A2,False,True,True,,True,,0,1,1,False,False
+141,A3,True,True,True,,True,,0,3,3,False,False
+141,A3,False,True,True,,True,,0,3,3,False,False
+141,A4,True,True,False,bad check,True,,3,0,0,False,False
+141,A4,False,True,False,bad check,True,,3,0,4,False,True
+141,A5,True,True,True,,True,,0,0,0,False,False
+141,A5,False,True,True,,True,,0,0,0,False,False
+141,A6,True,True,True,,True,,0,0,0,False,False
+141,A6,False,True,True,,True,,0,3,3,False,False
+142,A0,True,True,True,,True,,0,3,3,False,False
+142,A0,False,True,True,,True,,0,3,3,False,False
+142,A1,True,True,False,bad check,True,,2,0,0,False,False
+142,A1,False,True,False,bad check,True,,2,0,3,False,True
+142,A2,True,True,False,bad check,True,,2,0,0,False,False
+142,A2,False,True,False,bad check,True,,2,0,3,False,True
+142,A3,True,True,False,bad check,True,,2,0,0,False,False
+142,A3,False,True,False,bad check,True,,2,0,3,False,True
+142,A4,True,True,True,,True,,0,0,0,False,False
+142,A4,False,True,True,,True,,0,0,0,False,False
+142,A5,True,True,False,bad check,True,,2,0,0,False,False
+142,A5,False,True,False,bad check,True,,2,0,3,False,True
+142,A6,True,True,False,bad check,True,,2,0,0,False,False
+142,A6,False,True,False,bad check,True,,2,0,3,False,True
+143,A0,True,True,True,,True,,0,3,3,False,False
+143,A0,False,True,True,,True,,0,6,6,False,False
+143,A1,True,True,True,,True,,0,0,0,False,False
+143,A1,False,True,True,,True,,0,0,0,False,False
+143,A2,True,True,True,,True,,0,3,3,False,False
+143,A2,False,True,True,,True,,0,8,8,False,False
+143,A3,True,True,True,,True,,0,3,3,False,False
+143,A3,False,True,True,,True,,0,8,8,False,False
+143,A4,True,True,True,,True,,0,5,5,False,False
+143,A4,False,True,True,,True,,0,5,5,False,False
+143,A5,True,True,True,,True,,0,0,0,False,False
+143,A5,False,True,True,,True,,0,0,0,False,False
+143,A6,True,True,True,,True,,0,2,2,False,False
+143,A6,False,True,True,,True,,0,4,4,False,False
+144,A0,True,True,False,not json,True,,0,0,4,False,False
+144,A0,False,True,False,not json,True,,0,0,7,False,False
+144,A1,True,True,False,not json,True,,0,0,4,False,False
+144,A1,False,True,False,not json,True,,0,0,4,False,False
+144,A2,True,True,False,not json,True,,0,0,0,False,False
+144,A2,False,True,False,not json,True,,0,0,2,False,False
+144,A3,True,True,False,not json,True,,0,0,0,False,False
+144,A3,False,True,False,not json,True,,0,0,2,False,False
+144,A4,True,True,False,not json,True,,0,0,0,False,False
+144,A4,False,True,False,not json,True,,0,0,3,False,False
+144,A5,True,True,True,,True,,0,0,0,False,False
+144,A5,False,True,True,,True,,0,1,1,False,False
+144,A6,True,True,False,not json,True,,0,0,6,False,False
+144,A6,False,True,False,not json,True,,0,0,8,False,False
+145,A0,True,True,True,,True,,0,9,9,False,False
+145,A0,False,True,True,,True,,0,9,9,False,False
+145,A1,True,True,True,,True,,0,0,0,False,False
+145,A1,False,True,True,,True,,0,0,0,False,False
+145,A2,True,True,False,bad check,True,,1,0,0,False,False
+145,A2,False,True,False,bad check,True,,1,0,3,False,True
+145,A3,True,True,False,bad check,True,,1,0,0,False,False
+145,A3,False,True,False,bad check,True,,1,0,3,False,True
+145,A4,True,True,True,,True,,0,0,0,False,False
+145,A4,False,True,True,,True,,0,0,0,False,False
+145,A5,True,True,True,,True,,0,0,0,False,False
+145,A5,False,True,True,,True,,0,0,0,False,False
+145,A6,True,True,True,,True,,0,0,0,False,False
+145,A6,False,True,True,,True,,0,0,0,False,False
+146,A0,True,True,True,,True,,0,3,3,False,False
+146,A0,False,True,True,,True,,0,6,6,False,False
+146,A1,True,True,True,,True,,0,0,0,False,False
+146,A1,False,True,True,,True,,0,0,0,False,False
+146,A2,True,True,True,,True,,0,0,0,False,False
+146,A2,False,True,True,,True,,0,0,0,False,False
+146,A3,True,True,True,,True,,0,0,0,False,False
+146,A3,False,True,True,,True,,0,0,0,False,False
+146,A4,True,True,True,,True,,0,3,3,False,False
+146,A4,False,True,True,,True,,0,3,3,False,False
+146,A5,True,True,True,,True,,0,0,0,False,False
+146,A5,False,True,True,,True,,0,0,0,False,False
+146,A6,True,True,True,,True,,0,3,3,False,False
+146,A6,False,True,True,,True,,0,3,3,False,False
+147,A0,True,True,False,bad check,True,,4,0,3,False,False
+147,A0,False,True,False,bad check,True,,4,0,9,False,False
+147,A1,True,True,False,bad check,True,,4,0,0,False,False
+147,A1,False,True,False,bad check,True,,4,0,9,False,True
+147,A2,True,True,False,bad check,True,,4,0,0,False,False
+147,A2,False,True,False,bad check,True,,4,0,9,False,True
+147,A3,True,True,False,bad check,True,,4,0,0,False,False
+147,A3,False,True,False,bad check,True,,4,0,9,False,True
+147,A4,True,True,False,bad check,True,,4,0,0,False,False
+147,A4,False,True,False,bad check,True,,4,0,9,False,True
+147,A5,True,True,False,not json,True,,0,0,0,False,False
+147,A5,False,True,False,not json,True,,0,0,1,False,True
+147,A6,True,True,False,bad check,True,,4,0,0,False,False
+147,A6,False,True,False,bad check,True,,4,0,8,False,True
+148,A0,True,True,False,bad check,True,,3,0,2,False,False
+148,A0,False,True,False,bad check,True,,3,0,8,False,False
+148,A1,True,True,False,not json,True,,0,0,6,False,False
+148,A1,False,True,False,not json,True,,0,0,6,False,False
+148,A2,True,True,False,bad check,True,,2,0,0,False,False
+148,A2,False,True,False,bad check,True,,2,0,6,False,False
+148,A3,True,True,False,bad check,True,,2,0,0,False,False
+148,A3,False,True,False,bad check,True,,2,0,6,False,False
+148,A4,True,True,True,,True,,0,0,0,False,False
+148,A4,False,True,True,,True,,0,0,0,False,False
+148,A5,True,True,False,bad check,True,,2,0,0,False,False
+148,A5,False,True,False,bad check,True,,2,0,6,False,False
+148,A6,True,True,False,bad check,True,,2,0,0,False,False
+148,A6,False,True,False,bad check,True,,2,0,6,False,False
+149,A0,True,True,True,,True,,0,11,11,False,False
+149,A0,False,True,True,,True,,0,14,14,False,False
+149,A1,True,True,True,,True,,0,4,4,False,False
+149,A1,False,True,True,,True,,0,9,9,False,False
+149,A2,True,True,True,,True,,0,6,6,False,False
+149,A2,False,True,True,,True,,0,8,8,False,False
+149,A3,True,True,True,,True,,0,7,7,False,False
+149,A3,False,True,True,,True,,0,9,9,True,True
+149,A4,True,True,True,,True,,0,1,1,False,False
+149,A4,False,True,True,,True,,0,9,9,False,False
+149,A5,True,True,True,,True,,0,4,4,False,False
+149,A5,False,True,True,,True,,0,7,7,True,True
+149,A6,True,True,True,,True,,0,4,4,False,False
+149,A6,False,True,True,,True,,0,5,5,False,False

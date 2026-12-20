@@ -86,8 +86,22 @@ def test_b4_parser():
                                   "checks": [{"pid": pid, "procedure": "pair"}]}]})
     d, why = llm_layer.parse_b4(good, m, s)
     assert d[j]["checks"] == [(pid, "pair")]
-    assert llm_layer.parse_b4(good.replace('"pair"', '"stare"'), m, s)[0] is None
-    assert llm_layer.parse_b4('{"tasks": [{"task": 99, "decision": "fly"}]}', m, s)[0] is None
+    # strict reader (notebook 03): one unusable entry voids the answer
+    assert llm_layer.parse_b4_strict(good.replace('"pair"', '"stare"'), m, s)[0] is None
+    assert llm_layer.parse_b4_strict('{"tasks": [{"task": 99, "decision": "fly"}]}', m, s)[0] is None
+    # reader of amendment 5: unusable entries are dropped and counted, the rest is kept
+    d, why, dropped = llm_layer.parse_b4_report(good.replace('"pair"', '"stare"'), m, s)
+    assert d[j] == {"decision": "fly", "candidate": 0, "checks": []} and dropped == 1
+    d, why, dropped = llm_layer.parse_b4_report('{"tasks": [{"task": 99, "decision": "fly"}]}', m, s)
+    assert d == {} and dropped == 1 and why == ""
+    bare = good.replace(f'"pid": "{pid}"', f'"pid": {pid}')
+    assert llm_layer.parse_b4_strict(bare, m, s)[0] is None
+    assert llm_layer.parse_b4(bare, m, s)[0][j]["checks"] == [(pid, "pair")]
+    unknown_place = good.replace(f'"pid": "{pid}"', '"pid": "pad_clear:99"')
+    d, _, dropped = llm_layer.parse_b4_report(unknown_place, m, s)
+    assert d[j]["checks"] == [] and dropped == 1
+    assert llm_layer.parse_b4("no answer", m, s) == (None, "not json")
+    assert llm_layer.parse_b4(None, m, s) == (None, "not json")
 
 
 def test_cache_roundtrip_and_keys_depend_on_every_input(tmp_path):

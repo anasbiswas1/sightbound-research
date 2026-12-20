@@ -1,0 +1,118 @@
+{
+  "parent_commit": "7caa880d07fb5681912db8aacdae8c8bc461039e",
+  "src": {
+    "analysis.py": "2b21809aa702f89f2d561a88d440f865044f67c9fbfb7fe9fffa561ebe8f3402",
+    "baselines.py": "ebc2b55a5dea1a397301bc1774defaf5208776092ecbd2a9dc6fc129436154a2",
+    "calibrate.py": "8beda73e5c9f6bcdb62d527361082a477a0895108d1266284db4db55ab48dfdd",
+    "config.py": "f6866f6b5d86a06cde0dbe5cfeae45c35395252b30f2cf05b83b66bd57e50b1f",
+    "energy.py": "0cdf8cab72248030439e6401db5dd66018cd91e82d10880ca1d611f160412901",
+    "fixtures.py": "a01a917c6a46f45964ffbbd46fbc65723ff617e9e40cb873716e69523b278a42",
+    "gate.py": "8f4736d6c891f9fef273234125bd6e4adf8ef743b492a473f82b8fd38d9dac14",
+    "ledger.py": "0000e429cb9854f22a148ce86fadaf05428b74d0e48565906bd2ed5d411fd1e9",
+    "llm_layer.py": "0dec1730d7b60ad23979cf5f9753aa38713c2e6b63373da47ea05bb278fd82f3",
+    "llm_missions.py": "3fa73b1a8b58f2880949228790d233c2eb1d5d87eca4e373eb9c9e9d84bfb986",
+    "mission.py": "e74d7c8ecdf038292218e2ec7483e2c68e4fe2e15bd5663c90fad3c126c61f06",
+    "notes.py": "0e21c2d621943c056861c3e274533e37fba4287f8fa5f97005dd49928b247be9",
+    "paper_figures.py": "0e5a0d9bc29ccc2c3460a6fc5b3d01d131ed2f2776b6588058e23acb6ef8195a",
+    "planner_cpsat.py": "2e1e0b0ac2a0d3f717d21170c33d6d83cbc21d40f25943b7ded2501293326a23",
+    "planner_enum.py": "d73b18d7bbfa319191b58fae12badf068c939d354817bf854cd7fca4864a5f03",
+    "planner_greedy.py": "0559098825652a16cdca22f76d17ac3bf2bd4553fe9a3f77e0dae1ace8d136b6",
+    "planning.py": "1b1aeee6163a9fc411e4d5768c3b7bc067e47ac89bb260f329df6859932b45d3",
+    "procedures.py": "586af83f7de2035b8f39e8e58ab09edd4f7c865585f66d2efc6d55a48c8bca73",
+    "px4_bridge.py": "1dd2801d5304ee653d6af374ee09ab7eaa5db05957f9a4648d22dbc6eca8a938",
+    "rules.py": "c77bda2ebc616d9f9f6fa6e2ba74821a2188821f3e5982c83438953c4279b1ef",
+    "runner.py": "d096586378a38cd64e59cda932553cc799b21f031d9d7daf24a4e272d6e3381e",
+    "seeds.py": "29382d7415d8fe939148a98350db688e46b89a99458d6074097f19d89e87da03",
+    "sensing.py": "865d2b40a1a93cca5f32ccc133760f4f9dca681fdc6d480927bdcb1224b43083",
+    "sites.py": "cffbc71e81c30693054c2bc485b701fe9104ff38de9d71229ea8d946a5dd8c45",
+    "study.py": "c70d535c1e4ca366b213569605624ea39a10e323ade32bec0883f212d5bd776a",
+    "tasks.py": "42be9f59fe1ee777ec1fbebc12253945dbb0d0bc4b714d1918127ee4a2a9683e",
+    "truth.py": "79e75b69ec5e76590349419e03e4305278e1679cf81e417d560206f67beafcd9"
+  },
+  "classes_csv": "ccf426d54587b3af6731b075dcf156b393c0bbe7f8e335959ebdc8ac9d4573d9",
+  "frozen_llm": {
+    "model": "Qwen/Qwen2.5-7B-Instruct-GPTQ-Int4",
+    "base_model": "Qwen/Qwen2.5-7B-Instruct",
+    "revision": "e9c932ac1893a49ae0fc497ad6e1e86e2e39af20",
+    "vllm": "0.35.0",
+    "prompt_version": "sb-llm-v1",
+    "dtype": "float16",
+    "max_model_len": 8192,
+    "decoding": "greedy (temperature 0, repetition penalty 1, seed 0)",
+    "extract_max_tokens": 160,
+    "b4_max_tokens": 1200,
+    "card_used_in_development": "Tesla T4, 15360 MiB"
+  },
+  "preregistration_md": "4c460ac53c19d0a0d592a9f8a0dd45767e6c7e0268d7a18e6f9688ac0d7a236a",
+  "config": {
+    "ALPHAS": [
+      0.01,
+      0.02,
+      0.05,
+      0.1
+    ],
+    "ATTACKERS": [
+      "A0",
+      "A1",
+      "A2",
+      "A3",
+      "A4",
+      "A5",
+      "A6"
+    ],
+    "LAMBDA_MAX": {
+      "pad_clear": 5e-05,
+      "corridor_clear": 2e-05,
+      "no_cable": 1e-06,
+      "roof_safe": 5e-06
+    },
+    "CLEAR_RATE": {
+      "pad_clear": 0.001,
+      "corridor_clear": 0.0002,
+      "no_cable": 0.0,
+      "roof_safe": 0.0
+    },
+    "DELTA": 0.05,
+    "CALIBRATION_CASES_PER_CLASS": 5000,
+    "VALIDATION_CASES_PER_CLASS": 5000,
+    "UNKNOWN_RATE": 0.01,
+    "FALSE_ALARM_RATE": 0.02,
+    "MISSIONS_PER_CELL": 3000,
+    "TEST_SITES": 3000,
+    "REFERENCE_SITES": 1000,
+    "EXACT_SITES": 300,
+    "EXACT_TIME_LIMIT_S": 10.0,
+    "MAIN_METHODS": [
+      "SB",
+      "B3",
+      "B5",
+      "B8",
+      "B8r"
+    ],
+    "REFERENCE_METHODS": [
+      "B0",
+      "B1",
+      "B2",
+      "B6",
+      "B7"
+    ],
+    "CHANGE_RATES": {
+      "static": 0.0,
+      "slow": 0.25,
+      "fast": 1.0
+    },
+    "SENSITIVITY_K": [
+      1,
+      10
+    ],
+    "OPERATOR_WRONG_P": 0.001,
+    "AUDIT_SHARE": 0.1,
+    "CHECK_COPIES": 2,
+    "MIN_P_OK": 0.25,
+    "BATTERY_E0": 6000.0,
+    "OPERATOR_T_F": -600.0,
+    "LLM_TEST_SITES": 600
+  },
+  "test_sites_generated": false,
+  "final_calibration_run": false
+}
