@@ -94,3 +94,10 @@ Build notes that do not change the plan. Changes to plan v2 are recorded in `ame
   `docs/preregistration_4.md` test the same full monitor with 2 checks in 100 audited; notebook 16 runs the development
   check on development sites, commits the freeze (nb16a) and then flies the stress-4 sites (nb16b). The throwaway
   offline copy was recreated for its offline check and is deleted again when it ends.
+- Notebook 16 (20 December 2026): high-memory CPU runtime. Stage 2 found two blocks of notebook 06 and two stress-3
+  runs of notebook 15 identical with the new code; the development check equalled the numbers amendment 8 quotes
+  (48 runs); freeze 4 committed (nb16a) before the stress-4 sites were flown (nb16b). The throwaway offline copy was
+  deleted when the offline checks ended.
+- Manuscript figures (20 December 2026). `src/paper_figures.py` gains four figures for the manuscript: the framework
+  with the fleet layer, the fleet monitor, the failure-rate grid with the usage-weighted calibration and the held-out
+  check of both calibrations. Notebook 17 draws them from committed reports only; no analysis code changed.

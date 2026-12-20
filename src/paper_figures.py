@@ -442,3 +442,165 @@ def fig_stress2_timeline(epochs: pd.DataFrame, path: Path, conditions=("camo-0.3
     fig.legend(handles=handles, fontsize=7.5, loc="lower center", ncol=4, frameon=False, bbox_to_anchor=(0.5, 1.0))
     fig.tight_layout()
     return save(fig, path)
+
+# ------------------------------------------------------------------ manuscript Fig. 1: framework with the fleet layer
+def fig_framework_fleet(path: Path):
+    """Fig. 1 of the manuscript: the mission harness of Fig. 1 (notebook 10) with the fleet layer added below it
+    (usage-weighted calibration, audits, incident reports, fleet monitor and its response)."""
+    W, H, DX = 11.35, 8.55, 0.35
+    fig, ax = plt.subplots(figsize=(W, H))
+    ax.set_xlim(0, W)
+    ax.set_ylim(-0.12, H)
+    ax.axis("off")
+    BLUE, TEAL, ORANGE, GREY, PURPLE = "#1f5f99", "#1b8a7a", "#d9822b", "#5a5a5a", "#6a4c93"
+    LIGHT = {"blue": "#e3eef8", "teal": "#e0f2ef", "grey": "#efefef", "purple": "#ece6f4"}
+
+    def band(y, h, label, color):
+        ax.add_patch(FancyBboxPatch((0.15, y), W - 0.3, h, boxstyle="round,pad=0.02,rounding_size=0.08", fc=color,
+                                    ec="none", zorder=0))
+        ax.text(0.33, y + h / 2, label, fontsize=9.5, fontweight="bold", color=GREY, va="center", ha="center",
+                rotation=90)
+
+    def box(x, y, w, h, title, lines, ec):
+        x = x + DX
+        ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.02,rounding_size=0.06", fc="white", ec=ec,
+                                    lw=1.6, zorder=2))
+        ax.text(x + w / 2, y + h - 0.13, title, ha="center", va="top", fontsize=9.6, fontweight="bold", color=ec,
+                zorder=3)
+        for i, ln in enumerate(lines):
+            ax.text(x + w / 2, y + h - 0.45 - i * 0.24, ln, ha="center", va="top", fontsize=8.6, color="#222222",
+                    zorder=3)
+
+    def arrow(x1, y1, x2, y2, color=GREY, ls="-", rad=0.0):
+        ax.add_patch(FancyArrowPatch((x1 + DX, y1), (x2 + DX, y2), arrowstyle="-|>", mutation_scale=13, color=color,
+                                     lw=1.5, ls=ls, connectionstyle=f"arc3,rad={rad}", zorder=1.5))
+
+    o = 2.15                                                   # everything of the old figure moves up by this
+    band(4.5 + o, 1.8, "Sources of site facts", LIGHT["grey"])
+    band(2.3 + o, 2.0, "Harness", LIGHT["blue"])
+    band(0.1 + o, 2.0, "Flight", LIGHT["teal"])
+    band(0.1, 1.95, "Fleet", LIGHT["purple"])
+    box(0.45, 4.6 + o, 2.2, 1.05, "Operator survey", ["signed support, charged", "for change since signing"], TEAL)
+    box(2.85, 4.6 + o, 2.4, 1.05, "Earlier observations", ["from past flights: hints", "that need a fresh check"], TEAL)
+    box(5.45, 4.6 + o, 2.4, 1.05, "Notes and messages", ["untrusted", "(stale or planted)"], ORANGE)
+    box(8.1, 4.6 + o, 2.55, 1.05, "Language model", ["reads notes as hints,", "proposes tasks"], GREY)
+    box(0.45, 2.45 + o, 2.25, 1.35, "Evidence ledger", ["records: place, time,", "result, validity window", "(signed)"], BLUE)
+    box(2.9, 2.45 + o, 2.25, 1.35, "Required predicates", ["from each leg's swept", "volume and timing"], BLUE)
+    box(5.35, 2.45 + o, 2.5, 1.35, "Evidence planner", ["which checks, when, how", "long valid; risk budget",
+                                                         "and energy reserve"], BLUE)
+    box(8.05, 2.45 + o, 2.6, 1.35, "Gate", ["latest record confirmed,", "valid through use,", "charge already paid"],
+        BLUE)
+    box(0.45, 0.25 + o, 3.0, 1.55, "Charged checks", ["look before use; charge =", "class bound + change",
+                                                     "over the horizon"], TEAL)
+    box(3.75, 0.25 + o, 3.3, 1.55, "Route with timed checks", ["one check can serve", "several legs until it expires;",
+                                                               "replan when one fails"], TEAL)
+    box(7.35, 0.25 + o, 3.3, 1.55, "Flight controller", ["every leg, check approaches", "included, passes the gate;",
+                                                        "nothing else reaches it"], TEAL)
+    box(0.45, 0.25, 2.35, 1.55, "Calibration", ["more test looks and error", "allowance for the looks", "planners use"],
+        PURPLE)
+    box(3.05, 0.25, 2.3, 1.55, "Fleet monitor", ["every 100 missions:", "three tests; an alarm", "raises the charges"],
+        PURPLE)
+    box(5.6, 0.25, 2.3, 1.55, "Audits", ["some checks inspected:", "missed at the look, or", "changed before use?"],
+        PURPLE)
+    box(8.15, 0.25, 2.5, 1.55, "Incident reports", ["missions where a leg", "ran on a false fact", "(place type known)"],
+        PURPLE)
+    arrow(1.55, 4.6 + o, 1.55, 3.8 + o, TEAL)
+    arrow(4.05, 4.6 + o, 6.6, 3.8 + o, TEAL, ls="--")
+    arrow(6.65, 4.6 + o, 6.6, 3.8 + o, ORANGE, ls="--")
+    arrow(9.35, 4.6 + o, 6.9, 3.8 + o, GREY, ls="--")
+    arrow(2.7, 3.12 + o, 2.9, 3.12 + o)
+    arrow(5.15, 3.12 + o, 5.35, 3.12 + o)
+    arrow(7.85, 3.12 + o, 8.05, 3.12 + o)
+    arrow(9.35, 2.45 + o, 9.0, 1.8 + o, BLUE)
+    arrow(6.6, 2.45 + o, 5.4, 1.8 + o, BLUE)
+    arrow(1.95, 1.8 + o, 1.55, 2.45 + o, TEAL)
+    arrow(3.45, 1.0 + o, 3.75, 1.0 + o)
+    arrow(7.05, 1.0 + o, 7.35, 1.0 + o)
+    arrow(1.3, 1.8, 1.3, 0.25 + o, PURPLE)                     # class bounds into the charges
+    ax.text(1.38 + DX, 1.98, "class bounds", fontsize=7.8, color=PURPLE, va="bottom", ha="left", style="italic")
+    arrow(3.25, 1.8, 3.25, 0.25 + o, PURPLE)                   # the response raises the charges of later missions
+    ax.text(3.33 + DX, 1.98, "raised for later missions", fontsize=7.8, color=PURPLE, va="bottom", ha="left",
+            style="italic")
+    arrow(6.75, 0.25 + o, 6.75, 1.8, PURPLE, ls="--")           # flown checks are audited
+    arrow(9.4, 0.25 + o, 9.4, 1.8, PURPLE, ls="--")             # flown legs produce incident reports
+    arrow(5.6, 1.02, 5.35, 1.02, PURPLE)
+    arrow(8.6, 0.25, 4.8, 0.25, PURPLE, rad=-0.06)
+    ax.text(W / 2, 6.33 + o, "Notes and model output are hints only: no leg flies on them unless a charged check or "
+            "signed support covers it", ha="center", va="top", fontsize=9, color=GREY, style="italic")
+    return save(fig, path)
+
+
+# ------------------------------------------------------------------ manuscript Fig. 3: the fleet monitor
+def fig_monitor(path: Path):
+    """Fig. 3 of the manuscript: what the fleet monitor tests every 100 missions and how each alarm changes the
+    charges of later missions (amendments 6 and 7)."""
+    W, H = 11.35, 5.3
+    fig, ax = plt.subplots(figsize=(W, H))
+    ax.set_xlim(0, W)
+    ax.set_ylim(0, H)
+    ax.axis("off")
+    BLUE, TEAL, ORANGE, GREY, PURPLE, RED = "#1f5f99", "#1b8a7a", "#d9822b", "#5a5a5a", "#6a4c93", "#b22222"
+
+    def box(x, y, w, h, title, lines, ec, fc="white"):
+        ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.02,rounding_size=0.06", fc=fc, ec=ec,
+                                    lw=1.6, zorder=2))
+        ax.text(x + w / 2, y + h - 0.12, title, ha="center", va="top", fontsize=9.4, fontweight="bold", color=ec,
+                zorder=3)
+        for i, ln in enumerate(lines):
+            ax.text(x + w / 2, y + h - 0.42 - i * 0.23, ln, ha="center", va="top", fontsize=8.4, color="#222222",
+                    zorder=3)
+
+    def arrow(x1, y1, x2, y2, color=GREY, ls="-"):
+        ax.add_patch(FancyArrowPatch((x1, y1), (x2, y2), arrowstyle="-|>", mutation_scale=13, color=color, lw=1.5,
+                                     ls=ls, zorder=1.5))
+
+    for x, t in ((0.3, "What the fleet sees"), (3.35, "Test (every 100 missions)"), (7.55, "Response (from the next block)")):
+        ax.text(x, 5.15, t, fontsize=10, fontweight="bold", color=GREY, va="top")
+    box(0.3, 3.35, 2.7, 1.45, "Audited checks", ["the place was unsafe at the", "look, but the check said clear"],
+        TEAL)
+    box(0.3, 1.75, 2.7, 1.45, "Audited checks", ["clear at the look, unsafe", "before the horizon ended"], TEAL)
+    box(0.3, 0.15, 2.7, 1.45, "Incident reports", ["a leg ran on a false fact;", "the place type is known"], ORANGE)
+    box(3.35, 3.35, 3.7, 1.45, "Sensing test", ["misses against the sum of the class bounds", "of the audited looks",
+                                                "(one pooled test)"], BLUE)
+    box(3.35, 1.75, 3.7, 1.45, "Change test, per place type", ["places that turned unsafe against the",
+                                                              "change charge the planner paid"], BLUE)
+    box(3.35, 0.15, 3.7, 1.45, "Incident test", ["incidents since the last audit response", "against at most alpha per mission",
+                                                 "(only if no audit response acted)"], BLUE)
+    box(7.6, 3.35, 3.45, 1.45, "Raise every class bound", ["to the upper limit of the pooled", "audited miss rate"],
+        PURPLE)
+    box(7.6, 1.75, 3.45, 1.45, "Raise the change charge", ["of every place type, to the upper", "limit of the audited change rate"],
+        PURPLE)
+    box(7.6, 0.15, 3.45, 1.45, "Raise the change charge", ["of each place type with", "incidents, enough to cover them"],
+        PURPLE)
+    for y in (4.07, 2.47, 0.87):
+        arrow(3.0, y, 3.35, y)
+        arrow(7.05, y, 7.6, y, RED)
+        ax.text(7.325, y + 0.1, "alarm", fontsize=7.4, color=RED, ha="center", va="bottom")
+    return save(fig, path)
+
+
+
+# ------------------------------------------------------------------ manuscript Fig. 5: both calibrations, held out
+def fig_calibration_pair(val_u: pd.DataFrame, val_w: pd.DataFrame, path: Path):
+    """Held-out miss rate against the class bound for the equal allocation (notebook 04) and the usage-weighted
+    allocation (notebook 12), side by side."""
+    fig, axes = plt.subplots(1, 2, figsize=(8.4, 3.7), sharey=True)
+    for ax, val, title in ((axes[0], val_u, "Equal allocation"), (axes[1], val_w, "Usage-weighted allocation")):
+        look = val["class"].str.split("|").str[-1]
+        for key, lab, col in (("hover", "Hover look", "#1f5f99"), ("pass", "Pass-by look", "#1b8a7a"),
+                              ("pair", "Paired look", "#d9822b")):
+            d = val[look == key]
+            ax.scatter(d.eps_bound * 100, np.maximum(d.miss_rate, 1e-5) * 100, s=12, color=col, label=lab, alpha=0.85)
+        lim = [0.01, 100]
+        ax.plot(lim, lim, color="#222222", lw=0.8, ls="--", label="Rate equal to bound")
+        ax.set_xscale("log")
+        ax.set_yscale("log")
+        ax.set_xlim(0.03, 100)
+        ax.set_ylim(0.001, 100)
+        ax.set_xlabel("Class bound (%)")
+        ax.set_title(title, fontsize=9)
+    axes[0].set_ylabel("Held-out miss rate (%)")
+    h, l = axes[0].get_legend_handles_labels()
+    fig.legend(h, l, fontsize=8, loc="lower center", ncol=4, frameon=False, bbox_to_anchor=(0.5, 1.0))
+    fig.tight_layout()
+    return save(fig, path)
