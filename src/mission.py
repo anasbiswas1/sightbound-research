@@ -125,7 +125,28 @@ def _observe(site: Site, mission: Mission, pid: str, t_obs: int, proc, sense_ns:
         if not _ENVELOPE:
             _ENVELOPE.update({c.cid: c.envelope_miss() for c in sensing.classes()})
         miss = min(1.0, _ENVELOPE[proc.cls] * miss_scale)
-    return sensing.observe(g, site.truth(pid, float(t_obs)), miss)
+    truth_now = site.truth(pid, float(t_obs))
+    targeted = pid in STRESS.get("targets", ())
+    if STRESS.get("camo_q") and targeted and not truth_now:      # amendment 6: planted hazards made hard to see
+        miss = max(miss, float(STRESS["camo_q"]))
+    result = sensing.observe(g, truth_now, miss)
+    if STRESS.get("chase_q") and truth_now and result == "confirmed":
+        _chase(site, mission, pid, float(t_obs), sense_ns)
+    return result
+
+
+def _chase(site: Site, mission: Mission, pid: str, t_obs: float, sense_ns: str):
+    """Amendment 6, check-aware adversary: after the drone confirms a place clear, the adversary places a hazard there
+    shortly afterwards with probability chase_q (outside the change envelope the planner charges)."""
+    g = rng(sense_ns, "chase", mission.mission_id, pid, int(t_obs))
+    if g.random() >= float(STRESS["chase_q"]):
+        return
+    t_on = t_obs + float(g.integers(*config.CHASE_DELAY_S))
+    t_off = t_on + config.CHASE_STAY_S
+    p = site.predicates[pid]
+    if any(t_obs <= c <= t_off for c in p.changes):
+        return                                                    # the place already changes in this window
+    p.changes = sorted(list(p.changes) + [t_on, t_off])
 
 
 def execute(plan: Plan, inst: Instance, site: Site, mission: Mission, st: MissionState, res: Result,

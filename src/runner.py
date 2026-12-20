@@ -81,6 +81,8 @@ def _one(args) -> Tuple[dict, List[dict]]:
     if b.stress:
         _mission.STRESS.update({k: tuple(v) if isinstance(v, list) else v for k, v in json.loads(b.stress).items()})
     s2, m2, targets = world(i, b)
+    if _mission.STRESS.get("camo_q"):
+        _mission.STRESS["targets"] = tuple(targets)                # amendment 6: camouflage acts on planted places
     kw = {"sense_ns": b.namespace}
     if b.method in ("SB", "B3", "SB-exact"):
         kw.update({"lam_scale": b.rate, "miss_scale": b.miss_scale, "eps_op": b.eps_op})

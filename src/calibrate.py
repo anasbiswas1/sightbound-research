@@ -50,3 +50,26 @@ def longest_horizon(eps_k: float, ptype: str, budget_left: float, lam: float = N
     if room < 0:
         return 0.0
     return room / (config.LAMBDA_MAX[ptype] if lam is None else lam)
+
+
+# ------------------------------------------------------------------ usage-weighted calibration (amendment 6)
+def weighted_allocation(all_classes) -> Dict[str, Tuple[int, float]]:
+    """Cases and share of delta per class: the paired classes get CAL_W_CASE_SHARE_PAIR of the cases and
+    CAL_W_DELTA_SHARE_PAIR of delta, split equally; the single-look classes share the rest equally. The shares of delta
+    sum to 1, so all bounds still hold together with probability at least 1 - delta (weighted Bonferroni)."""
+    pair = [c for c in all_classes if c.kind == "pair"]
+    single = [c for c in all_classes if c.kind != "pair"]
+    total = config.CAL_W_TOTAL_CASES
+    out = {}
+    for c in pair:
+        out[c.cid] = (int(total * config.CAL_W_CASE_SHARE_PAIR / len(pair)), config.CAL_W_DELTA_SHARE_PAIR / len(pair))
+    for c in single:
+        out[c.cid] = (int(total * (1 - config.CAL_W_CASE_SHARE_PAIR) / len(single)),
+                      (1 - config.CAL_W_DELTA_SHARE_PAIR) / len(single))
+    return out
+
+
+def weighted_class_bounds(counts: Dict[str, Tuple[int, int]], alloc: Dict[str, Tuple[int, float]],
+                          delta: float = config.DELTA) -> Dict[str, float]:
+    assert abs(sum(w for _, w in alloc.values()) - 1.0) < 1e-9, "delta shares must sum to 1"
+    return {cid: cp_upper(*counts.get(cid, (0, 0)), delta * w) for cid, (_, w) in alloc.items()}

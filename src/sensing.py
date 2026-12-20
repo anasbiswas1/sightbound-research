@@ -116,3 +116,16 @@ def calibration_counts(g: np.random.Generator, n: int, cls_list: List[ProcClass]
             misses += r == "confirmed"
         out[c.cid] = (misses, decided)
     return out
+
+
+def calibration_counts_alloc(g: np.random.Generator, alloc: Dict[str, Tuple[int, float]],
+                             cls_list: List[ProcClass]) -> Dict[str, Tuple[int, int]]:
+    """As calibration_counts, with a class-specific number of cases (usage-weighted calibration, amendment 6)."""
+    out = {}
+    for c in cls_list:
+        n = alloc[c.cid][0]
+        p = c.envelope_miss()
+        unknown = g.random(n) < config.UNKNOWN_RATE
+        missed = g.random(n) < p
+        out[c.cid] = (int((missed & ~unknown).sum()), int((~unknown).sum()))
+    return out

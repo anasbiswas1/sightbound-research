@@ -120,3 +120,24 @@ NS_AUDIT = "sightbound-audit"
 NS_TEST = "sightbound-test"              # test sites are generated only after the preregistration is committed
 NS_STRESS = "sightbound-stress"
 NS_FIXTURE = "sightbound-fixture"
+
+# ---------------------------------------------------------------- extension study (amendment 6, docs/preregistration_2.md)
+# Usage-weighted calibration: the same total number of calibration cases as the first study (100 classes x 5,000), with
+# most cases and most of the error allowance on the paired classes that every planner uses (development pilot,
+# notebook 11). Fresh namespaces: nothing in the extension reuses a site, a calibration case or an audit draw.
+CAL_W_TOTAL_CASES = 500_000
+CAL_W_CASE_SHARE_PAIR = 0.80             # share of the cases on the 4 paired classes (split equally)
+CAL_W_DELTA_SHARE_PAIR = 0.95            # share of delta on the paired classes (weighted Bonferroni, split equally)
+NS_CALIBRATION_W = "sightbound-calibration-w"
+NS_VALIDATION_W = "sightbound-sensor-validation-w"
+NS_DEV2 = "sightbound-dev-2"             # development sites for the stress design (never used for a claim)
+NS_TEST2 = "sightbound-test-2"           # generated only after docs/preregistration_2.md is committed
+NS_STRESS2 = "sightbound-stress-2"
+TEST2_SITES = 3000
+TEST2_METHODS = ("SB", "B3", "B8", "B8r")
+# Stronger stress worlds and the monitor (notebooks 11 and 13)
+STRESS2_MISSIONS = 2000
+MONITOR_EPOCH = 100                      # missions between two monitor looks
+MONITOR_LEVEL = 0.01                     # family-wise false-alarm level over every class, type and look of one run
+CHASE_DELAY_S = (20, 120)                # check-aware adversary: hazard placed this long after a confirmed check
+CHASE_STAY_S = 900                       # and left in place this long
