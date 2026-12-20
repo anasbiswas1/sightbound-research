@@ -52,3 +52,12 @@ Build notes that do not change the plan. Changes to plan v2 are recorded in `ame
   the A100 was not available; 06 and 07 on high-memory CPU runtimes) sharing the repository on Drive. Notebook 07
   committed first, and its commit (nb07) also carries `reports/05_notes_test.csv`, which notebook 05 had already
   written in its Stage 2; the file is notebook 05's output, unchanged by any later stage.
+- Notebook 05 (20 December 2026): 43,915 note extractions and 7,800 B4 answers on an L4 GPU with the frozen model
+  layer; B4's answers read as in amendment 5 (99.4% valid).
+- Notebook 06 (20 December 2026): 629,000 greedy-grid missions with no software error, then the exact subset
+  (900 missions with CP-SAT).
+- Notebook 08 (20 December 2026): PX4 v1.16.0 SITL built on Colab in 128 s and kept on Drive; 45 SIH missions, each
+  started once (no simulator restart was needed).
+- Notebook 10 (20 December 2026): figures, tables and the numbers JSON, read only from committed reports. Figure
+  layout in `src/paper_figures.py` was changed after the freeze (legend placement in Figs. 3, 4 and 9, three look
+  types in Fig. 7, validity windows drawn in separate rows in Fig. 9); no analysis code changed.

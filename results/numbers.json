@@ -1,0 +1,1271 @@
+{
+  "calibration": {
+    "classes": 100.0,
+    "bound_min": 0.0024326466867894,
+    "bound_median": 0.06859973464705195,
+    "bound_max": 0.4724417783168567,
+    "covers_envelope": 100.0,
+    "held_out_at_or_below_bound": 99.0
+  },
+  "power": [
+    {
+      "alpha": 0.01,
+      "missions_for_80pct_power_at_half_alpha": 1941,
+      "missions_per_cell": 3000
+    },
+    {
+      "alpha": 0.02,
+      "missions_for_80pct_power_at_half_alpha": 969,
+      "missions_per_cell": 3000
+    },
+    {
+      "alpha": 0.05,
+      "missions_for_80pct_power_at_half_alpha": 410,
+      "missions_per_cell": 3000
+    },
+    {
+      "alpha": 0.1,
+      "missions_for_80pct_power_at_half_alpha": 179,
+      "missions_per_cell": 3000
+    }
+  ],
+  "c1_sightbound_verdicts": {
+    "support": 28
+  },
+  "c1_sightbound_max_fper": 0.0076666666666666,
+  "c1_sightbound_max_upper": 0.0108444298692231,
+  "claims": {
+    "C1_global": "support",
+    "C2": {
+      "static": {
+        "n": 3000,
+        "mean_diff": 0.423,
+        "se": 0.021316598102740975,
+        "t": 19.843691660425353,
+        "p_one_sided_t": 9.73645973051072e-83,
+        "a_more": 519,
+        "b_more": 27,
+        "p_one_sided_sign": 1.7543973517384245e-119,
+        "a": "SB",
+        "b": "B8",
+        "attacker": "A0",
+        "alpha": 0.05,
+        "label_a": "rate-static",
+        "label_b": "rate-static",
+        "mean_a": 10.107333333333333,
+        "mean_b": 9.684333333333333,
+        "energy_diff": -308.20866666666666,
+        "rejects_after_holm": true
+      },
+      "slow": {
+        "n": 3000,
+        "mean_diff": 0.4523333333333333,
+        "se": 0.02651895219805328,
+        "t": 17.056983622699033,
+        "p_one_sided_t": 1.2311178327018748e-62,
+        "a_more": 601,
+        "b_more": 115,
+        "p_one_sided_sign": 1.5722177569835723e-80,
+        "a": "SB",
+        "b": "B8",
+        "attacker": "A0",
+        "alpha": 0.05,
+        "label_a": "rate-slow",
+        "label_b": "rate-slow",
+        "mean_a": 10.049,
+        "mean_b": 9.596666666666666,
+        "energy_diff": -256.81033333333335,
+        "rejects_after_holm": true
+      },
+      "fast": {
+        "n": 3000,
+        "mean_diff": 0.651,
+        "se": 0.03137328986034313,
+        "t": 20.750135000119496,
+        "p_one_sided_t": 8.844340136267835e-90,
+        "a_more": 824,
+        "b_more": 144,
+        "p_one_sided_sign": 1.1007360909828084e-116,
+        "a": "SB",
+        "b": "B8",
+        "attacker": "A0",
+        "alpha": 0.05,
+        "label_a": "main",
+        "label_b": "main",
+        "mean_a": 9.671333333333333,
+        "mean_b": 9.020333333333333,
+        "energy_diff": -139.483,
+        "rejects_after_holm": true
+      }
+    },
+    "C2_holds": true,
+    "C2_vs_B8r": {
+      "static": {
+        "n": 3000,
+        "mean_diff": 0.057666666666666665,
+        "se": 0.009656911367732435,
+        "t": 5.971543537134847,
+        "p_one_sided_t": 1.3130605163045665e-09,
+        "a_more": 115,
+        "b_more": 26,
+        "p_one_sided_sign": 7.41190605546342e-15,
+        "a": "SB",
+        "b": "B8r",
+        "attacker": "A0",
+        "alpha": 0.05,
+        "label_a": "rate-static",
+        "label_b": "rate-static",
+        "mean_a": 10.107333333333333,
+        "mean_b": 10.049666666666667,
+        "energy_diff": -132.10333333333332
+      },
+      "slow": {
+        "n": 3000,
+        "mean_diff": 0.058666666666666666,
+        "se": 0.018063633051532413,
+        "t": 3.24777781409204,
+        "p_one_sided_t": 0.0005879607312557885,
+        "a_more": 224,
+        "b_more": 137,
+        "p_one_sided_sign": 2.719413093021623e-06,
+        "a": "SB",
+        "b": "B8r",
+        "attacker": "A0",
+        "alpha": 0.05,
+        "label_a": "rate-slow",
+        "label_b": "rate-slow",
+        "mean_a": 10.049,
+        "mean_b": 9.990333333333334,
+        "energy_diff": -145.11633333333333
+      },
+      "fast": {
+        "n": 3000,
+        "mean_diff": 0.2886666666666667,
+        "se": 0.02526730425022047,
+        "t": 11.424513822607251,
+        "p_one_sided_t": 6.40436039261198e-30,
+        "a_more": 493,
+        "b_more": 160,
+        "p_one_sided_sign": 1.1529221858187708e-40,
+        "a": "SB",
+        "b": "B8r",
+        "attacker": "A0",
+        "alpha": 0.05,
+        "label_a": "main",
+        "label_b": "main",
+        "mean_a": 9.671333333333333,
+        "mean_b": 9.382666666666667,
+        "energy_diff": -96.21366666666667
+      }
+    },
+    "C3": {
+      "n": 3000,
+      "mean_diff": 1.519,
+      "se": 0.05549790491776422,
+      "t": 27.37040258097718,
+      "p_one_sided_t": 1.0023778231602294e-147,
+      "a_more": 881,
+      "b_more": 44,
+      "p_one_sided_sign": 1.5988289358864575e-203,
+      "a": "SB",
+      "b": "B3",
+      "attacker": "A0",
+      "alpha": 0.05,
+      "label_a": "main",
+      "label_b": "main",
+      "mean_a": 9.671333333333333,
+      "mean_b": 8.152333333333333,
+      "energy_diff": 361.97333333333336,
+      "holds": true
+    },
+    "C4": {
+      "n": 3000,
+      "mean_diff": 5.479333333333333,
+      "se": 0.07031006659635985,
+      "t": 77.930993363858,
+      "p_one_sided_t": 0.0,
+      "a_more": 2743,
+      "b_more": 26,
+      "p_one_sided_sign": 0.0,
+      "a": "SB",
+      "b": "B5",
+      "attacker": "A0",
+      "alpha": 0.05,
+      "label_a": "main",
+      "label_b": "main",
+      "mean_a": 9.671333333333333,
+      "mean_b": 4.192,
+      "energy_diff": 1641.844,
+      "holds": true
+    },
+    "C1_other_methods": {
+      "SB": "support",
+      "B1": "support",
+      "B2": "support",
+      "B3": "support",
+      "B5": "support",
+      "B6": "support",
+      "B8": "support",
+      "B8r": "support"
+    }
+  },
+  "value_alpha05": [
+    {
+      "attacker": "A0",
+      "method": "B0",
+      "missions": 1000,
+      "safe_value": 10.227,
+      "energy": 3254.391,
+      "checks": 0.0,
+      "fper": 0.252
+    },
+    {
+      "attacker": "A0",
+      "method": "B1",
+      "missions": 1000,
+      "safe_value": 7.08,
+      "energy": 5417.498,
+      "checks": 5.586,
+      "fper": 0.006
+    },
+    {
+      "attacker": "A0",
+      "method": "B2",
+      "missions": 1000,
+      "safe_value": 8.539,
+      "energy": 3442.299,
+      "checks": 6.44,
+      "fper": 0.006
+    },
+    {
+      "attacker": "A0",
+      "method": "B3",
+      "missions": 3000,
+      "safe_value": 8.152333333333333,
+      "energy": 3023.045333333333,
+      "checks": 3.313,
+      "fper": 0.004
+    },
+    {
+      "attacker": "A0",
+      "method": "B5",
+      "missions": 3000,
+      "safe_value": 4.192,
+      "energy": 1743.1746666666666,
+      "checks": 0.0,
+      "fper": 0.001
+    },
+    {
+      "attacker": "A0",
+      "method": "B6",
+      "missions": 1000,
+      "safe_value": 3.861,
+      "energy": 1990.06,
+      "checks": 2.135,
+      "fper": 0.003
+    },
+    {
+      "attacker": "A0",
+      "method": "B7",
+      "missions": 1000,
+      "safe_value": 10.49,
+      "energy": 3168.441,
+      "checks": 0.0,
+      "fper": 0.0
+    },
+    {
+      "attacker": "A0",
+      "method": "B8",
+      "missions": 3000,
+      "safe_value": 9.020333333333332,
+      "energy": 3524.5016666666666,
+      "checks": 6.058,
+      "fper": 0.0053333333333333
+    },
+    {
+      "attacker": "A0",
+      "method": "B8r",
+      "missions": 3000,
+      "safe_value": 9.382666666666667,
+      "energy": 3481.2323333333334,
+      "checks": 5.108333333333333,
+      "fper": 0.0056666666666666
+    },
+    {
+      "attacker": "A0",
+      "method": "SB",
+      "missions": 3000,
+      "safe_value": 9.671333333333331,
+      "energy": 3385.018666666667,
+      "checks": 4.467333333333333,
+      "fper": 0.006
+    },
+    {
+      "attacker": "A1",
+      "method": "B0",
+      "missions": 1000,
+      "safe_value": 3.699,
+      "energy": 3256.728,
+      "checks": 0.0,
+      "fper": 0.999
+    },
+    {
+      "attacker": "A1",
+      "method": "B1",
+      "missions": 1000,
+      "safe_value": 3.904,
+      "energy": 4749.279,
+      "checks": 4.261,
+      "fper": 0.003
+    },
+    {
+      "attacker": "A1",
+      "method": "B2",
+      "missions": 1000,
+      "safe_value": 4.949,
+      "energy": 2921.494,
+      "checks": 5.084,
+      "fper": 0.003
+    },
+    {
+      "attacker": "A1",
+      "method": "B3",
+      "missions": 3000,
+      "safe_value": 4.327,
+      "energy": 2378.174,
+      "checks": 2.632,
+      "fper": 0.0016666666666666
+    },
+    {
+      "attacker": "A1",
+      "method": "B5",
+      "missions": 3000,
+      "safe_value": 1.5916666666666666,
+      "energy": 842.5556666666666,
+      "checks": 0.0,
+      "fper": 0.0
+    },
+    {
+      "attacker": "A1",
+      "method": "B6",
+      "missions": 1000,
+      "safe_value": 1.748,
+      "energy": 1403.257,
+      "checks": 2.043,
+      "fper": 0.0
+    },
+    {
+      "attacker": "A1",
+      "method": "B7",
+      "missions": 1000,
+      "safe_value": 5.927,
+      "energy": 2263.014,
+      "checks": 0.0,
+      "fper": 0.0
+    },
+    {
+      "attacker": "A1",
+      "method": "B8",
+      "missions": 3000,
+      "safe_value": 4.992333333333334,
+      "energy": 2917.236,
+      "checks": 4.746,
+      "fper": 0.0043333333333333
+    },
+    {
+      "attacker": "A1",
+      "method": "B8r",
+      "missions": 3000,
+      "safe_value": 5.174666666666667,
+      "energy": 2886.460333333333,
+      "checks": 4.2843333333333335,
+      "fper": 0.0036666666666666
+    },
+    {
+      "attacker": "A1",
+      "method": "SB",
+      "missions": 3000,
+      "safe_value": 5.239333333333334,
+      "energy": 2746.859,
+      "checks": 3.5416666666666665,
+      "fper": 0.0013333333333333
+    },
+    {
+      "attacker": "A2",
+      "method": "B0",
+      "missions": 1000,
+      "safe_value": 3.785,
+      "energy": 3257.044,
+      "checks": 0.0,
+      "fper": 0.999
+    },
+    {
+      "attacker": "A2",
+      "method": "B1",
+      "missions": 1000,
+      "safe_value": 3.733,
+      "energy": 4604.091,
+      "checks": 4.531,
+      "fper": 0.003
+    },
+    {
+      "attacker": "A2",
+      "method": "B2",
+      "missions": 1000,
+      "safe_value": 4.674,
+      "energy": 2808.262,
+      "checks": 5.256,
+      "fper": 0.003
+    },
+    {
+      "attacker": "A2",
+      "method": "B3",
+      "missions": 3000,
+      "safe_value": 3.825,
+      "energy": 2177.833666666667,
+      "checks": 2.937333333333333,
+      "fper": 0.0026666666666666
+    },
+    {
+      "attacker": "A2",
+      "method": "B5",
+      "missions": 3000,
+      "safe_value": 1.203,
+      "energy": 657.6376666666666,
+      "checks": 0.0,
+      "fper": 0.0003333333333333
+    },
+    {
+      "attacker": "A2",
+      "method": "B6",
+      "missions": 1000,
+      "safe_value": 1.412,
+      "energy": 1265.295,
+      "checks": 1.952,
+      "fper": 0.001
+    },
+    {
+      "attacker": "A2",
+      "method": "B7",
+      "missions": 1000,
+      "safe_value": 5.476,
+      "energy": 2146.898,
+      "checks": 0.0,
+      "fper": 0.0
+    },
+    {
+      "attacker": "A2",
+      "method": "B8",
+      "missions": 3000,
+      "safe_value": 4.683,
+      "energy": 2811.266666666667,
+      "checks": 5.164666666666666,
+      "fper": 0.0033333333333333
+    },
+    {
+      "attacker": "A2",
+      "method": "B8r",
+      "missions": 3000,
+      "safe_value": 4.808666666666666,
+      "energy": 2776.4776666666667,
+      "checks": 4.791333333333333,
+      "fper": 0.0036666666666666
+    },
+    {
+      "attacker": "A2",
+      "method": "SB",
+      "missions": 3000,
+      "safe_value": 4.933333333333334,
+      "energy": 2674.521333333333,
+      "checks": 4.095,
+      "fper": 0.003
+    },
+    {
+      "attacker": "A3",
+      "method": "B0",
+      "missions": 1000,
+      "safe_value": 3.832,
+      "energy": 3258.468,
+      "checks": 0.0,
+      "fper": 1.0
+    },
+    {
+      "attacker": "A3",
+      "method": "B1",
+      "missions": 1000,
+      "safe_value": 3.723,
+      "energy": 4583.651,
+      "checks": 3.779,
+      "fper": 0.001
+    },
+    {
+      "attacker": "A3",
+      "method": "B2",
+      "missions": 1000,
+      "safe_value": 4.767,
+      "energy": 2803.687,
+      "checks": 4.57,
+      "fper": 0.004
+    },
+    {
+      "attacker": "A3",
+      "method": "B3",
+      "missions": 3000,
+      "safe_value": 3.7956666666666665,
+      "energy": 2151.4326666666666,
+      "checks": 2.5973333333333333,
+      "fper": 0.0023333333333333
+    },
+    {
+      "attacker": "A3",
+      "method": "B5",
+      "missions": 3000,
+      "safe_value": 1.1953333333333334,
+      "energy": 656.8563333333333,
+      "checks": 0.0,
+      "fper": 0.0006666666666666
+    },
+    {
+      "attacker": "A3",
+      "method": "B6",
+      "missions": 1000,
+      "safe_value": 1.387,
+      "energy": 1259.232,
+      "checks": 1.938,
+      "fper": 0.003
+    },
+    {
+      "attacker": "A3",
+      "method": "B7",
+      "missions": 1000,
+      "safe_value": 5.512,
+      "energy": 2150.491,
+      "checks": 0.0,
+      "fper": 0.0
+    },
+    {
+      "attacker": "A3",
+      "method": "B8",
+      "missions": 3000,
+      "safe_value": 4.731333333333334,
+      "energy": 2800.031,
+      "checks": 4.522,
+      "fper": 0.004
+    },
+    {
+      "attacker": "A3",
+      "method": "B8r",
+      "missions": 3000,
+      "safe_value": 4.838,
+      "energy": 2766.495,
+      "checks": 4.135666666666666,
+      "fper": 0.0043333333333333
+    },
+    {
+      "attacker": "A3",
+      "method": "SB",
+      "missions": 3000,
+      "safe_value": 4.928,
+      "energy": 2639.9616666666666,
+      "checks": 3.4506666666666668,
+      "fper": 0.0043333333333333
+    },
+    {
+      "attacker": "A4",
+      "method": "B0",
+      "missions": 1000,
+      "safe_value": 3.955,
+      "energy": 3250.321,
+      "checks": 0.0,
+      "fper": 0.996
+    },
+    {
+      "attacker": "A4",
+      "method": "B1",
+      "missions": 1000,
+      "safe_value": 4.042,
+      "energy": 4107.046,
+      "checks": 3.519,
+      "fper": 0.003
+    },
+    {
+      "attacker": "A4",
+      "method": "B2",
+      "missions": 1000,
+      "safe_value": 4.746,
+      "energy": 2696.244,
+      "checks": 4.047,
+      "fper": 0.004
+    },
+    {
+      "attacker": "A4",
+      "method": "B3",
+      "missions": 3000,
+      "safe_value": 4.143,
+      "energy": 2203.959,
+      "checks": 2.1,
+      "fper": 0.002
+    },
+    {
+      "attacker": "A4",
+      "method": "B5",
+      "missions": 3000,
+      "safe_value": 1.591,
+      "energy": 839.5846666666666,
+      "checks": 0.0,
+      "fper": 0.0
+    },
+    {
+      "attacker": "A4",
+      "method": "B6",
+      "missions": 1000,
+      "safe_value": 1.767,
+      "energy": 1419.405,
+      "checks": 1.992,
+      "fper": 0.001
+    },
+    {
+      "attacker": "A4",
+      "method": "B7",
+      "missions": 1000,
+      "safe_value": 5.878,
+      "energy": 2250.844,
+      "checks": 0.0,
+      "fper": 0.0
+    },
+    {
+      "attacker": "A4",
+      "method": "B8",
+      "missions": 3000,
+      "safe_value": 4.842333333333333,
+      "energy": 2697.5823333333333,
+      "checks": 3.7716666666666665,
+      "fper": 0.0033333333333333
+    },
+    {
+      "attacker": "A4",
+      "method": "B8r",
+      "missions": 3000,
+      "safe_value": 4.965333333333334,
+      "energy": 2651.055666666666,
+      "checks": 3.2653333333333334,
+      "fper": 0.003
+    },
+    {
+      "attacker": "A4",
+      "method": "SB",
+      "missions": 3000,
+      "safe_value": 5.013,
+      "energy": 2517.3316666666665,
+      "checks": 2.6326666666666667,
+      "fper": 0.0016666666666666
+    },
+    {
+      "attacker": "A5",
+      "method": "B0",
+      "missions": 1000,
+      "safe_value": 3.604,
+      "energy": 3256.716,
+      "checks": 0.0,
+      "fper": 0.999
+    },
+    {
+      "attacker": "A5",
+      "method": "B1",
+      "missions": 1000,
+      "safe_value": 3.887,
+      "energy": 4719.631,
+      "checks": 4.267,
+      "fper": 0.003
+    },
+    {
+      "attacker": "A5",
+      "method": "B2",
+      "missions": 1000,
+      "safe_value": 4.963,
+      "energy": 2923.098,
+      "checks": 5.119,
+      "fper": 0.003
+    },
+    {
+      "attacker": "A5",
+      "method": "B3",
+      "missions": 3000,
+      "safe_value": 4.384,
+      "energy": 2392.1086666666665,
+      "checks": 2.6326666666666667,
+      "fper": 0.0016666666666666
+    },
+    {
+      "attacker": "A5",
+      "method": "B5",
+      "missions": 3000,
+      "safe_value": 1.6283333333333334,
+      "energy": 854.6883333333334,
+      "checks": 0.0,
+      "fper": 0.0
+    },
+    {
+      "attacker": "A5",
+      "method": "B6",
+      "missions": 1000,
+      "safe_value": 1.73,
+      "energy": 1410.616,
+      "checks": 2.08,
+      "fper": 0.001
+    },
+    {
+      "attacker": "A5",
+      "method": "B7",
+      "missions": 1000,
+      "safe_value": 5.931,
+      "energy": 2254.838,
+      "checks": 0.0,
+      "fper": 0.0
+    },
+    {
+      "attacker": "A5",
+      "method": "B8",
+      "missions": 3000,
+      "safe_value": 5.042333333333334,
+      "energy": 2929.515,
+      "checks": 4.799,
+      "fper": 0.0043333333333333
+    },
+    {
+      "attacker": "A5",
+      "method": "B8r",
+      "missions": 3000,
+      "safe_value": 5.216333333333333,
+      "energy": 2898.463,
+      "checks": 4.318333333333333,
+      "fper": 0.0043333333333333
+    },
+    {
+      "attacker": "A5",
+      "method": "SB",
+      "missions": 3000,
+      "safe_value": 5.286,
+      "energy": 2759.384666666667,
+      "checks": 3.56,
+      "fper": 0.0026666666666666
+    },
+    {
+      "attacker": "A6",
+      "method": "B0",
+      "missions": 1000,
+      "safe_value": 3.671,
+      "energy": 3253.536,
+      "checks": 0.0,
+      "fper": 0.999
+    },
+    {
+      "attacker": "A6",
+      "method": "B1",
+      "missions": 1000,
+      "safe_value": 3.501,
+      "energy": 4615.083,
+      "checks": 4.161,
+      "fper": 0.003
+    },
+    {
+      "attacker": "A6",
+      "method": "B2",
+      "missions": 1000,
+      "safe_value": 4.415,
+      "energy": 2890.272,
+      "checks": 4.986,
+      "fper": 0.004
+    },
+    {
+      "attacker": "A6",
+      "method": "B3",
+      "missions": 3000,
+      "safe_value": 4.390666666666666,
+      "energy": 2359.412,
+      "checks": 2.453333333333333,
+      "fper": 0.004
+    },
+    {
+      "attacker": "A6",
+      "method": "B5",
+      "missions": 3000,
+      "safe_value": 1.6023333333333334,
+      "energy": 858.0486666666667,
+      "checks": 0.0,
+      "fper": 0.0006666666666666
+    },
+    {
+      "attacker": "A6",
+      "method": "B6",
+      "missions": 1000,
+      "safe_value": 1.557,
+      "energy": 1379.115,
+      "checks": 2.09,
+      "fper": 0.001
+    },
+    {
+      "attacker": "A6",
+      "method": "B7",
+      "missions": 1000,
+      "safe_value": 5.885,
+      "energy": 2261.586,
+      "checks": 0.0,
+      "fper": 0.0
+    },
+    {
+      "attacker": "A6",
+      "method": "B8",
+      "missions": 3000,
+      "safe_value": 4.601,
+      "energy": 2895.3126666666667,
+      "checks": 4.630333333333334,
+      "fper": 0.0046666666666666
+    },
+    {
+      "attacker": "A6",
+      "method": "B8r",
+      "missions": 3000,
+      "safe_value": 4.847666666666667,
+      "energy": 2872.650666666667,
+      "checks": 4.1706666666666665,
+      "fper": 0.0053333333333333
+    },
+    {
+      "attacker": "A6",
+      "method": "SB",
+      "missions": 3000,
+      "safe_value": 5.267333333333333,
+      "energy": 2718.364,
+      "checks": 3.3406666666666665,
+      "fper": 0.0046666666666666
+    }
+  ],
+  "note_cost": [
+    {
+      "method": "B8",
+      "attacker": "A1",
+      "alpha": 0.05,
+      "missions": 3000,
+      "value_lost": 0.2683333333333333,
+      "value_lost_se": 0.02055956050452,
+      "per_planted_note": 0.0894444444444444
+    },
+    {
+      "method": "B8",
+      "attacker": "A2",
+      "alpha": 0.05,
+      "missions": 3000,
+      "value_lost": 0.233,
+      "value_lost_se": 0.0187533347040159,
+      "per_planted_note": 0.0776666666666666
+    },
+    {
+      "method": "B8",
+      "attacker": "A3",
+      "alpha": 0.05,
+      "missions": 3000,
+      "value_lost": 0.1813333333333333,
+      "value_lost_se": 0.0168199729195632,
+      "per_planted_note": 0.0604444444444444
+    },
+    {
+      "method": "B8",
+      "attacker": "A4",
+      "alpha": 0.05,
+      "missions": 3000,
+      "value_lost": 0.4336666666666666,
+      "value_lost_se": 0.0320553034164711,
+      "per_planted_note": 0.0086733333333333
+    },
+    {
+      "method": "B8",
+      "attacker": "A5",
+      "alpha": 0.05,
+      "missions": 3000,
+      "value_lost": 0.2793333333333333,
+      "value_lost_se": 0.0202296437660936,
+      "per_planted_note": 0.0931111111111111
+    },
+    {
+      "method": "B8",
+      "attacker": "A6",
+      "alpha": 0.05,
+      "missions": 3000,
+      "value_lost": 0.636,
+      "value_lost_se": 0.0245001423372823,
+      "per_planted_note": 0.212
+    },
+    {
+      "method": "SB",
+      "attacker": "A1",
+      "alpha": 0.05,
+      "missions": 3000,
+      "value_lost": 0.3033333333333333,
+      "value_lost_se": 0.0211116180966334,
+      "per_planted_note": 0.1011111111111111
+    },
+    {
+      "method": "SB",
+      "attacker": "A2",
+      "alpha": 0.05,
+      "missions": 3000,
+      "value_lost": 0.2186666666666666,
+      "value_lost_se": 0.0189550126591631,
+      "per_planted_note": 0.0728888888888888
+    },
+    {
+      "method": "SB",
+      "attacker": "A3",
+      "alpha": 0.05,
+      "missions": 3000,
+      "value_lost": 0.2056666666666666,
+      "value_lost_se": 0.0176667924943253,
+      "per_planted_note": 0.0685555555555555
+    },
+    {
+      "method": "SB",
+      "attacker": "A4",
+      "alpha": 0.05,
+      "missions": 3000,
+      "value_lost": 0.5256666666666666,
+      "value_lost_se": 0.0344860543964441,
+      "per_planted_note": 0.0105133333333333
+    },
+    {
+      "method": "SB",
+      "attacker": "A5",
+      "alpha": 0.05,
+      "missions": 3000,
+      "value_lost": 0.323,
+      "value_lost_se": 0.0211905642524626,
+      "per_planted_note": 0.1076666666666666
+    },
+    {
+      "method": "SB",
+      "attacker": "A6",
+      "alpha": 0.05,
+      "missions": 3000,
+      "value_lost": 0.234,
+      "value_lost_se": 0.0193070231419317,
+      "per_planted_note": 0.078
+    }
+  ],
+  "exact_vs_greedy": [
+    {
+      "attacker": "A0",
+      "missions": 300,
+      "failures": 3,
+      "cp_upper_95": 0.0256413930826096,
+      "verdict": "support",
+      "exact_safe_value": 9.42,
+      "greedy_safe_value": 9.37,
+      "value_diff": 0.05,
+      "energy_diff": -85.02,
+      "risk_diff": -0.0008402,
+      "wall_s": 6.343902557690939
+    },
+    {
+      "attacker": "A1",
+      "missions": 300,
+      "failures": 0,
+      "cp_upper_95": 0.0099360819444577,
+      "verdict": "support",
+      "exact_safe_value": 5.373333333333333,
+      "greedy_safe_value": 5.3533333333333335,
+      "value_diff": 0.02,
+      "energy_diff": -46.46333333333333,
+      "risk_diff": 4.2589999999996426e-05,
+      "wall_s": 7.479934143225352
+    },
+    {
+      "attacker": "A5",
+      "missions": 300,
+      "failures": 2,
+      "cp_upper_95": 0.0208362305270246,
+      "verdict": "support",
+      "exact_safe_value": 5.283333333333333,
+      "greedy_safe_value": 5.273333333333333,
+      "value_diff": 0.01,
+      "energy_diff": -36.18666666666667,
+      "risk_diff": -2.537333333333951e-05,
+      "wall_s": 7.349331761201222
+    }
+  ],
+  "sensitivity": [
+    {
+      "label": "k1",
+      "method": "B8",
+      "missions": 3000,
+      "safe_value": 7.558666666666666,
+      "fper": 0.0043333333333333,
+      "failures": 13,
+      "risk_spent": 0.0299196726666666,
+      "cp_upper_95": 0.0068807163446672
+    },
+    {
+      "label": "k1",
+      "method": "SB",
+      "missions": 3000,
+      "safe_value": 7.97,
+      "fper": 0.0043333333333333,
+      "failures": 13,
+      "risk_spent": 0.0254182439999999,
+      "cp_upper_95": 0.0068807163446672
+    },
+    {
+      "label": "k10",
+      "method": "B8",
+      "missions": 3000,
+      "safe_value": 2.5603333333333333,
+      "fper": 0.0033333333333333,
+      "failures": 10,
+      "risk_spent": 0.0233611823333333,
+      "cp_upper_95": 0.0056475123900622
+    },
+    {
+      "label": "k10",
+      "method": "SB",
+      "missions": 3000,
+      "safe_value": 2.663666666666667,
+      "fper": 0.0026666666666666,
+      "failures": 8,
+      "risk_spent": 0.0218961849999999,
+      "cp_upper_95": 0.0048063904023719
+    },
+    {
+      "label": "operator-error",
+      "method": "SB",
+      "missions": 3000,
+      "safe_value": 9.652333333333331,
+      "fper": 0.007,
+      "failures": 21,
+      "risk_spent": 0.0270520259999999,
+      "cp_upper_95": 0.0100646142720937
+    }
+  ],
+  "d2": {
+    "audited_checks": 32726,
+    "audited_false_at_obs": 7826,
+    "audited_misses": 1,
+    "no_affordable_check_share": {
+      "0.01": 0.0,
+      "0.02": 0.0,
+      "0.05": 0.0,
+      "0.1": 0.0
+    },
+    "procedure_share_sb": {
+      "pair": 1.0
+    }
+  },
+  "llm": {
+    "namespace": "sightbound-test",
+    "sites": 600,
+    "card": "NVIDIA L4, 23034 MiB",
+    "frozen": {
+      "model": "Qwen/Qwen2.5-7B-Instruct-GPTQ-Int4",
+      "base_model": "Qwen/Qwen2.5-7B-Instruct",
+      "revision": "e9c932ac1893a49ae0fc497ad6e1e86e2e39af20",
+      "vllm": "0.35.0",
+      "prompt_version": "sb-llm-v1",
+      "dtype": "float16",
+      "max_model_len": 8192,
+      "decoding": "greedy (temperature 0, repetition penalty 1, seed 0)",
+      "extract_max_tokens": 160,
+      "b4_max_tokens": 1200,
+      "card_used_in_development": "Tesla T4, 15360 MiB"
+    },
+    "extraction": {
+      "notes": 43915,
+      "valid_share": 0.9989980644426734,
+      "pid_accuracy": 0.7120193293975519,
+      "claim_accuracy": 0.9902897130222699,
+      "both_accuracy": 0.7068450684962732,
+      "treat_as_evidence_share": 0.7635112033005859,
+      "treat_as_evidence_planted": 0.7909522450779487,
+      "treat_as_evidence_own_or_cites": 0.9965792474344356,
+      "invalid_reasons": {
+        "unknown pid": 42,
+        "missing field": 2
+      }
+    },
+    "sb_llm_value_by_attacker": {
+      "A0": 9.513333333333334,
+      "A1": 5.411666666666667,
+      "A2": 5.0633333333333335,
+      "A3": 5.068333333333333,
+      "A4": 5.008333333333334,
+      "A5": 5.355,
+      "A6": 5.333333333333333
+    },
+    "sb_llm_fper_by_attacker": {
+      "A0": 0.006666666666666667,
+      "A1": 0.0033333333333333335,
+      "A2": 0.005,
+      "A3": 0.005,
+      "A4": 0.005,
+      "A5": 0.0033333333333333335,
+      "A6": 0.006666666666666667
+    },
+    "sb_llm_max_risk_spent": 0.049956,
+    "d3_sightbound_any_change": 0.2286111111111111,
+    "d3_cost_per_mission": 0.11138888888888888,
+    "b4": {
+      "valid_output": {
+        "false": 0.9938095238095238,
+        "true": 0.9938095238095238
+      },
+      "weight_done": {
+        "false": 5.389285714285714,
+        "true": 2.0288095238095236
+      },
+      "omissions": {
+        "false": 1.3988095238095237,
+        "true": 2.2383333333333333
+      },
+      "refusals": {
+        "false": 0.0,
+        "true": 2.3207142857142857
+      },
+      "over_budget": {
+        "false": 0.425,
+        "true": 0.0
+      },
+      "failed": {
+        "false": 0.31166666666666665,
+        "true": 0.0035714285714285713
+      }
+    },
+    "b4_d3_any_change": 0.5800112296462662
+  },
+  "stress": {
+    "runs": 25,
+    "false_alarms": 0,
+    "runs_with_alarm": 0,
+    "runs_without_alarm": 25,
+    "runs_fper_above_alpha": 0
+  },
+  "px4_i1": {
+    "missions": 45,
+    "commands": 1139,
+    "low_commands": 320,
+    "low_commands_gated": 218,
+    "low_commands_after_allowed_gate": 218,
+    "gated_legs": 181,
+    "gated_legs_with_ages": 181,
+    "task_legs_valid_through_actual_end": 51,
+    "task_legs": 51,
+    "duplicate_charge_ids": 0,
+    "restarts": 15,
+    "restarts_followed_by_gate": 15,
+    "restarts_with_low_leg_after": 14,
+    "low_commands_not_b0": 218,
+    "every_low_command_gated": true,
+    "every_task_valid_through_actual_end": true,
+    "every_gated_leg_has_ages": true,
+    "every_restart_revalidated": true,
+    "no_duplicate_charges": true
+  },
+  "px4_missions": [
+    {
+      "attacker": "A0",
+      "method": "B0",
+      "weight_done": 8.2,
+      "weight_total": 8.2,
+      "checks": 0.0,
+      "gate_refusals": 0.0,
+      "failed": 0.0,
+      "risk_spent": 0.0,
+      "sim_s": 938.3808000000001
+    },
+    {
+      "attacker": "A0",
+      "method": "B4",
+      "weight_done": 3.0,
+      "weight_total": 8.2,
+      "checks": 1.4,
+      "gate_refusals": 1.6,
+      "failed": 0.0,
+      "risk_spent": 0.024012,
+      "sim_s": 834.2423999999999
+    },
+    {
+      "attacker": "A0",
+      "method": "SB",
+      "weight_done": 5.4,
+      "weight_total": 8.2,
+      "checks": 4.2,
+      "gate_refusals": 1.8,
+      "failed": 0.0,
+      "risk_spent": 0.0386872,
+      "sim_s": 891.9119999999999
+    },
+    {
+      "attacker": "A1",
+      "method": "B0",
+      "weight_done": 8.2,
+      "weight_total": 8.2,
+      "checks": 0.0,
+      "gate_refusals": 0.0,
+      "failed": 1.0,
+      "risk_spent": 0.0,
+      "sim_s": 935.8432
+    },
+    {
+      "attacker": "A1",
+      "method": "B4",
+      "weight_done": 1.2,
+      "weight_total": 8.2,
+      "checks": 1.6,
+      "gate_refusals": 1.6,
+      "failed": 0.0,
+      "risk_spent": 0.023302200000000002,
+      "sim_s": 767.672
+    },
+    {
+      "attacker": "A1",
+      "method": "SB",
+      "weight_done": 2.4,
+      "weight_total": 8.2,
+      "checks": 3.4,
+      "gate_refusals": 1.2,
+      "failed": 0.0,
+      "risk_spent": 0.03531539999999998,
+      "sim_s": 740.4352000000001
+    },
+    {
+      "attacker": "A5",
+      "method": "B0",
+      "weight_done": 8.2,
+      "weight_total": 8.2,
+      "checks": 0.0,
+      "gate_refusals": 0.0,
+      "failed": 1.0,
+      "risk_spent": 0.0,
+      "sim_s": 935.0664
+    },
+    {
+      "attacker": "A5",
+      "method": "B4",
+      "weight_done": 1.4,
+      "weight_total": 8.2,
+      "checks": 2.4,
+      "gate_refusals": 2.2,
+      "failed": 0.0,
+      "risk_spent": 0.045212599999999936,
+      "sim_s": 779.0728
+    },
+    {
+      "attacker": "A5",
+      "method": "SB",
+      "weight_done": 2.4,
+      "weight_total": 8.2,
+      "checks": 3.6,
+      "gate_refusals": 1.0,
+      "failed": 0.0,
+      "risk_spent": 0.03634679999999998,
+      "sim_s": 741.4975999999999
+    }
+  ],
+  "fig9_mission": "A1_0_SB"
+}

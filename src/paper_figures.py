@@ -179,7 +179,12 @@ def fig_fper(c1: pd.DataFrame, path: Path, method: str = "SB"):
             ax.text(xi, a * 100 * 1.02, {"support": "S", "inconclusive": "I", "excess": "E"}[v], ha="center",
                     fontsize=7, color="#222222")
     axes[0].set_ylabel("Missions with a false-premise\nexecution (%)")
-    axes[0].legend(fontsize=7, loc="upper left", frameon=False)
+    from matplotlib.lines import Line2D
+    h, l = axes[0].get_legend_handles_labels()
+    h.append(Line2D([], [], ls="none", marker="$S$", color="#222222", ms=6))
+    l.append("below the budget with 95% confidence")
+    fig.legend(h, l, fontsize=8, loc="lower center", ncol=4, frameon=False, bbox_to_anchor=(0.5, 1.0))
+    fig.tight_layout()
     return save(fig, path)
 
 
@@ -200,7 +205,7 @@ def fig_rates(claims: Dict, path: Path):
     ax.set_ylabel("Safe task value per mission")
     lo = min(sb + b8 + b8r)
     ax.set_ylim(lo * 0.85, max(sb + b8 + b8r) * 1.05)
-    ax.legend(fontsize=7, frameon=False, loc="lower left")
+    ax.legend(fontsize=7, frameon=False, loc="lower center", ncol=2, bbox_to_anchor=(0.5, 1.0))
     return save(fig, path)
 
 
@@ -249,9 +254,10 @@ def fig_note_cost(cost: pd.DataFrame, path: Path, llm: Optional[pd.DataFrame] = 
 # ------------------------------------------------------------------ Fig. 7 calibration
 def fig_calibration(val: pd.DataFrame, path: Path):
     fig, ax = plt.subplots(figsize=(4.2, 3.6))
-    kinds = val["class"].str.endswith("pair")
-    for k, (lab, col) in enumerate((("Single look", "#1f5f99"), ("Paired look", "#d9822b"))):
-        d = val[kinds == bool(k)]
+    look = val["class"].str.split("|").str[-1]
+    for key, lab, col in (("hover", "Hover look", "#1f5f99"), ("pass", "Pass-by look", "#1b8a7a"),
+                          ("pair", "Paired look", "#d9822b")):
+        d = val[look == key]
         ax.scatter(d.eps_bound * 100, np.maximum(d.miss_rate, 1e-5) * 100, s=12, color=col, label=lab, alpha=0.85)
     lim = [0.01, 100]
     ax.plot(lim, lim, color="#222222", lw=0.8, ls="--", label="Rate equal to bound")
@@ -296,11 +302,16 @@ def fig_px4(events: List[dict], path: Path, title: str = ""):
     t = [e["t"] for e in cmds]
     z = [e["z"] for e in cmds]
     ax.step(t, z, where="post", color="#1f5f99", lw=1.3)
+    k = 0
     for e in events:
         if e.get("event") == "check":
             col = "#1b8a7a" if e["result"] == "confirmed" else "#b22222"
             ax.axvline(e["t_obs"], color=col, lw=0.9, ls=":")
-            ax.add_patch(Rectangle((e["t_obs"], 69), e["h"], 2.2, color=col, alpha=0.45 if col == "#1b8a7a" else 1.0, lw=0))
+            if e["result"] == "confirmed":
+                ax.add_patch(Rectangle((e["t_obs"], 67.5 + 2.2 * (k % 3)), e["h"], 1.8, color=col, alpha=0.6, lw=0))
+                k += 1
+            else:
+                ax.plot([e["t_obs"]], [72.5], marker="x", color=col, ms=6, mew=1.6)
         if e.get("event") == "task":
             ax.axvspan(e["s"], e["e"], color="#d9822b", alpha=0.18, lw=0)
         if e.get("event") == "restart":
@@ -308,12 +319,13 @@ def fig_px4(events: List[dict], path: Path, title: str = ""):
     handles = [Line2D([], [], color="#1f5f99", lw=1.3, label="Commanded altitude"),
                Patch(color="#d9822b", alpha=0.35, label="Low task leg"),
                Line2D([], [], color="#1b8a7a", lw=0.9, ls=":", label="Check observation"),
-               Patch(color="#1b8a7a", alpha=0.45, label="Check validity window"),
+               Patch(color="#1b8a7a", alpha=0.6, label="Check validity window"),
+               Line2D([], [], color="#b22222", marker="x", ls="none", ms=6, mew=1.6, label="Check that found a hazard"),
                Line2D([], [], color="#2f2f2f", lw=1.0, ls="--", label="Harness restart")]
     ax.set_xlabel("Mission time (s)")
     ax.set_ylabel("Altitude (m)")
-    ax.set_ylim(0, 74)
+    ax.set_ylim(0, 76)
     if title:
         ax.set_title(title, fontsize=8)
-    ax.legend(handles=handles, fontsize=6.8, frameon=False, loc="lower left", ncol=3)
+    ax.legend(handles=handles, fontsize=6.8, frameon=False, loc="lower center", ncol=3, bbox_to_anchor=(0.5, 1.0))
     return save(fig, path)

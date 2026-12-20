@@ -1,0 +1,2 @@
+classes,bound_min,bound_median,bound_max,covers_envelope,held_out_at_or_below_bound
+100,0.0024326466867894,0.06859973464705195,0.4724417783168567,100,99
