@@ -1,0 +1,21 @@
+{
+  "missions": 45,
+  "commands": 1139,
+  "low_commands": 320,
+  "low_commands_gated": 218,
+  "low_commands_after_allowed_gate": 218,
+  "gated_legs": 181,
+  "gated_legs_with_ages": 181,
+  "task_legs_valid_through_actual_end": 51,
+  "task_legs": 51,
+  "duplicate_charge_ids": 0,
+  "restarts": 15,
+  "restarts_followed_by_gate": 15,
+  "restarts_with_low_leg_after": 14,
+  "low_commands_not_b0": 218,
+  "every_low_command_gated": true,
+  "every_task_valid_through_actual_end": true,
+  "every_gated_leg_has_ages": true,
+  "every_restart_revalidated": true,
+  "no_duplicate_charges": true
+}
