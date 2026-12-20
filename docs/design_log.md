@@ -101,3 +101,13 @@ Build notes that do not change the plan. Changes to plan v2 are recorded in `ame
 - Manuscript figures (20 December 2026). `src/paper_figures.py` gains four figures for the manuscript: the framework
   with the fleet layer, the fleet monitor, the failure-rate grid with the usage-weighted calibration and the held-out
   check of both calibrations. Notebook 17 draws them from committed reports only; no analysis code changed.
+- Manuscript figures in the house style (20 December 2026). `src/ms_figures.py` redraws all 13 manuscript figures in
+  the style of the series: numbered colour panels with icons and a key for Figs. 1 to 3, and one plot style for Figs. 4
+  to 13 (SightBound always blue, the region within the budget shaded, dumbbells from the monitor-only run to the run
+  after the first response, a square-root scale for failure rates). Every result figure reads the same committed
+  reports as before (`13_c6.csv`, `04_sensor_validation.csv`, `12_sensor_validation_w.csv`, `06_claims.json`,
+  `06_values.csv`, `13_values2.csv`, `06_note_cost.csv`, `15_stress3*.csv`, `16_stress4.csv`, `08_px4_events.csv.gz`);
+  no number changed and no experiment was rerun. Figures are RGB PNGs at 600 dpi or more at their printed width, with
+  lettering of 8 pt or more in Arial or Liberation Sans; Figs. 6 and 7 are now placed at 5.6 in and 6.3 in so their
+  keys sit beside the plot. Notebook 18 draws them into `figures/ms2_fig01` to `ms2_fig13` and adds
+  `tests/test_ms_figures.py`; `src/paper_figures.py` is unchanged.
