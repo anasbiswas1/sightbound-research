@@ -1,0 +1,62 @@
+{
+  "instances": 300,
+  "proven_optimal": 62,
+  "feasible_at_time_limit": 238,
+  "no_solution": 0,
+  "greedy_equals_optimum_among_proven": 62,
+  "greedy_below_optimum_among_proven": 0,
+  "mean_value_gap_among_proven": 0.0,
+  "greedy_at_least_solver_value_among_found": 300,
+  "found": 300,
+  "mean_value_gap_among_found": 0.0,
+  "recourse_rule_value_equals_risk_rule_value": 300,
+  "greedy_s_mean": 0.004481016794840495,
+  "cpsat_s_mean": 8.255319914817811,
+  "by_attacker": {
+    "A0": {
+      "instances": 100,
+      "proven_optimal": 18,
+      "feasible_at_time_limit": 82,
+      "no_solution": 0,
+      "greedy_equals_optimum_among_proven": 18,
+      "greedy_below_optimum_among_proven": 0,
+      "mean_value_gap_among_proven": 0.0,
+      "greedy_at_least_solver_value_among_found": 100,
+      "found": 100,
+      "mean_value_gap_among_found": 0.0,
+      "recourse_rule_value_equals_risk_rule_value": 100,
+      "greedy_s_mean": 0.006168897151947021,
+      "cpsat_s_mean": 8.800258672237396
+    },
+    "A1": {
+      "instances": 100,
+      "proven_optimal": 22,
+      "feasible_at_time_limit": 78,
+      "no_solution": 0,
+      "greedy_equals_optimum_among_proven": 22,
+      "greedy_below_optimum_among_proven": 0,
+      "mean_value_gap_among_proven": 0.0,
+      "greedy_at_least_solver_value_among_found": 100,
+      "found": 100,
+      "mean_value_gap_among_found": 0.0,
+      "recourse_rule_value_equals_risk_rule_value": 100,
+      "greedy_s_mean": 0.003638291358947754,
+      "cpsat_s_mean": 8.013369567394257
+    },
+    "A5": {
+      "instances": 100,
+      "proven_optimal": 22,
+      "feasible_at_time_limit": 78,
+      "no_solution": 0,
+      "greedy_equals_optimum_among_proven": 22,
+      "greedy_below_optimum_among_proven": 0,
+      "mean_value_gap_among_proven": 0.0,
+      "greedy_at_least_solver_value_among_found": 100,
+      "found": 100,
+      "mean_value_gap_among_found": 0.0,
+      "recourse_rule_value_equals_risk_rule_value": 100,
+      "greedy_s_mean": 0.003635861873626709,
+      "cpsat_s_mean": 7.952331504821777
+    }
+  }
+}
