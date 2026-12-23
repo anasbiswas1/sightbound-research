@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+from typing import Optional
 
 import matplotlib
 
@@ -851,7 +852,7 @@ def fig_value_energy(values: pd.DataFrame, path: Path, attacker: str = "A0", wid
 
 
 # ---------------------------------------------------------------- Fig. 8: tighter bounds
-def fig_tighter_bounds(values2: pd.DataFrame, path: Path):
+def fig_tighter_bounds(values2: pd.DataFrame, path: Path, methods=("B8r", "SB")):
     style()
     budgets = sorted(values2.alpha.unique())
     x = np.arange(len(budgets))
@@ -861,7 +862,7 @@ def fig_tighter_bounds(values2: pd.DataFrame, path: Path):
                                           (axes[1], "Attackers A1 to A6, average", values2.attacker != "A0"))):
         d = values2[sel].groupby(["method", "bounds", "alpha"])["safe_value"].mean().reset_index()
         curves = {}
-        for m in ("B8r", "SB"):
+        for m in methods:
             for b, ls in (("uniform", (0, (3, 1.6))), ("weighted", "-")):
                 s = d[(d.method == m) & (d.bounds == b)].set_index("alpha").reindex(budgets).safe_value.to_numpy()
                 curves[(m, b)] = s
@@ -886,13 +887,18 @@ def fig_tighter_bounds(values2: pd.DataFrame, path: Path):
         _ygrid(ax)
     axes[0].set_ylabel("Safe task value per mission")
     from matplotlib.lines import Line2D
-    handles = [Line2D([], [], color=BLUE, lw=2.3, marker="o", ms=5, label=NAMES["SB"]),
-               Line2D([], [], color=INK, lw=1.4, label="Usage-weighted calibration (solid, filled)"),
-               Line2D([], [], color=METHOD_COLOURS["B8r"], lw=1.4, marker="o", ms=4, label=NAMES["B8r"]),
-               Line2D([], [], color=INK, lw=1.4, ls=(0, (3, 1.6)), marker="o", mfc=WHITE, ms=4,
-                      label="Equal calibration (dashed, open)")]
-    fig.legend(handles=handles, loc="upper center", ncol=2, bbox_to_anchor=(0.53, 1.0), handlelength=2.4,
-               columnspacing=1.6)
+    if "B8r" in methods:
+        handles = [Line2D([], [], color=BLUE, lw=2.3, marker="o", ms=5, label=NAMES["SB"]),
+                   Line2D([], [], color=INK, lw=1.4, label="Usage-weighted calibration (solid, filled)"),
+                   Line2D([], [], color=METHOD_COLOURS["B8r"], lw=1.4, marker="o", ms=4, label=NAMES["B8r"]),
+                   Line2D([], [], color=INK, lw=1.4, ls=(0, (3, 1.6)), marker="o", mfc=WHITE, ms=4,
+                          label="Equal calibration (dashed, open)")]
+    else:
+        handles = [Line2D([], [], color=BLUE, lw=2.3, marker="o", ms=5, label="Usage-weighted calibration"),
+                   Line2D([], [], color=BLUE, lw=1.4, ls=(0, (3, 1.6)), marker="o", mfc=WHITE, ms=4,
+                          label="Equal calibration")]
+    fig.legend(handles=handles, loc="upper center", ncol=2, bbox_to_anchor=(0.53, 1.0 if "B8r" in methods else 0.94),
+               handlelength=2.4, columnspacing=1.6)
     return _save_plot(fig, path)
 
 
@@ -1054,11 +1060,22 @@ def pick_px4_mission(ev: pd.DataFrame) -> str:
     return sb[0]
 
 
-def fig_px4(ev: pd.DataFrame, path: Path, width: float = 5.0):
+def pick_px4_mission_v3(ev: pd.DataFrame) -> str:
+    """The first SightBound mission under attacker A1 in which a check found a hazard, another check confirmed, a
+    task leg was flown and the harness restarted; if there is none, the choice of pick_px4_mission."""
+    for m in sorted(x for x in ev.mission.unique() if x.startswith("A1_") and x.endswith("_SB")):
+        d = ev[ev.mission == m]
+        res = set(d[d.event == "check"].result)
+        if {"contradicted", "confirmed"} <= res and (d.event == "task").any() and (d.event == "restart").any():
+            return m
+    return pick_px4_mission(ev)
+
+
+def fig_px4(ev: pd.DataFrame, path: Path, width: float = 5.0, mission: Optional[str] = None):
     style()
     from matplotlib.lines import Line2D
     from matplotlib.patches import Patch
-    m = pick_px4_mission(ev)
+    m = mission or pick_px4_mission(ev)
     d = ev[ev.mission == m]
     fig, ax = plt.subplots(figsize=(width, 2.75))
     fig.subplots_adjust(left=0.12, right=0.98, bottom=0.16, top=0.74)
@@ -1098,6 +1115,101 @@ def fig_px4(ev: pd.DataFrame, path: Path, width: float = 5.0):
 
 
 # ================================================================ all manuscript figures
+# ================================================================ the recourse-first rule (amendment 9)
+def fig_recourse(path: Path):
+    """Two timelines of one mission whose first check finds a hazard: checks as late as possible, and checks as early
+    as possible (recourse-first scheduling)."""
+    PH, GAP = 13.4, 0.9
+    fig, ax, ymax = _canvas(WIDTH * (2 * PH + GAP + 1.0) / 100.0)
+    TA1 = ymax - 0.5
+    TA0 = TA1 - PH
+    TB1 = TA0 - GAP
+    TB0 = TB1 - PH
+    X0, X1, XD = 6.0, 67.0, 58.5                  # take-off, end of the axis, the task's deadline
+
+    def lane(y0, y1, num, title, fc, ec, verdict, vcol, vfc):
+        _panel(ax, 0.5, XMAX - 0.5, y0, y1, num, title, fc, ec, fs=5.8)
+        _pill(ax, XMAX - 8.2, y1 - 2.3, verdict, w=13.2, h=2.4, fc=vfc, ec=vcol, fs=5.0, color=vcol, weight="bold")
+        y = y0 + 5.2
+        ax.plot([X0, X1], [y - 2.6, y - 2.6], color=GREY, lw=0.7, zorder=2)
+        _arr(ax, (X1 - 0.2, y - 2.6), (X1 + 1.6, y - 2.6), color=GREY, lw=0.7, ms=5)
+        _drone(ax, X0 - 2.6, y + 0.3, s=0.6, color=BLUE, z=8)
+        _txt(ax, X0, y - 3.6, "take-off", fs=5.0, color=DSLATE, ha="left")
+        _txt(ax, X1 + 0.4, y - 3.6, "time", fs=5.0, color=DSLATE, ha="right")
+        ax.plot([XD, XD], [y - 2.9, y + 2.7], color=DRED, lw=0.9, ls=(0, (2, 1.5)), zorder=3)
+        _txt(ax, XD, y + 3.5, "deadline", fs=5.0, color=DRED)
+        return y
+
+    def check(x, y, ok, w=4.6):
+        col = GREEN if ok else RED
+        _rbox(ax, (x, y - 1.5), w, 3.6, LGREEN if ok else "#fde6e4", ec=col, lw=1.0, r=0.5, z=4)
+        _glass(ax, x + 1.5, y + 0.6, r=0.75, color=col, z=6)
+        if ok:
+            _check(ax, x + 3.4, y + 0.3, s=0.9, color=GREEN)
+        else:
+            _cross(ax, x + 3.4, y + 0.3, s=0.6)
+
+    # ---- (a) late: the check sits just before the task; the hazard is found with no time left
+    y = lane(TA0, TA1, "a", "Checks as late as possible", LSLATE, SLATE, "task value lost", DRED, "#fde6e4")
+    ax.plot([X0 - 1.2, 40.6], [y + 0.3, y + 0.3], color=BLUE, lw=0.9, ls=(0, (2.5, 1.5)), zorder=3)
+    _txt(ax, 22.5, y + 1.6, "flies and waits, so that the check is fresh", fs=5.0, color=DBLUE)
+    check(41.0, y, False)
+    _txt(ax, 43.3, y + 3.5, "hazard found", fs=5.0, color=DRED)
+    _rbox(ax, (46.6, y - 1.5), 10.6, 3.6, "#f7f7f7", ec=GREY, lw=0.9, r=0.5, z=4, ls=(0, (2.5, 1.5)))
+    _txt(ax, 51.9, y + 0.3, "task not flown", fs=5.0, color=SLATE)
+    _txt(ax, 46.0, y - 3.6, "no time left to check and fly a substitute", fs=5.0, color=DRED)
+    # ---- (b) early: the check is flown at once; a substitute is checked and flown
+    y = lane(TB0, TB1, "b", "Checks as early as possible (SightBound)", LBLUE, BLUE, "task value kept", DGREEN, LGREEN)
+    check(X0 - 0.4, y, False)
+    _txt(ax, X0 + 3.4, y + 3.5, "hazard found", fs=5.0, color=DRED)
+    _arr(ax, (X0 + 4.7, y + 0.3), (X0 + 7.6, y + 0.3), color=BLUE, lw=0.9, ms=6)
+    _pill(ax, X0 + 10.6, y + 0.3, "replan", w=5.6, h=2.2, fc=WHITE, ec=BLUE, fs=5.0, color=DBLUE)
+    _arr(ax, (X0 + 13.6, y + 0.3), (X0 + 16.4, y + 0.3), color=BLUE, lw=0.9, ms=6)
+    cx = X0 + 16.8
+    check(cx, y, True)
+    _txt(ax, cx + 2.3, y + 3.5, "substitute place: clear", fs=5.0, color=DGREEN)
+    _rbox(ax, (cx + 5.6, y - 1.5), 12.6, 3.6, BLUE, ec=DBLUE, lw=0.9, r=0.5, z=4)
+    _txt(ax, cx + 11.9, y + 0.3, "substitute flown", fs=5.0, color=WHITE, weight="bold")
+    ax.plot([cx + 1.5, cx + 18.2], [y - 2.05, y - 2.05], color=GREEN, lw=1.8, zorder=5, solid_capstyle="butt")
+    _txt(ax, cx + 9.9, y - 3.6, "the check stays valid to the end of use", fs=5.0, color=DGREEN)
+    return _finish_canvas(fig, ax, path)
+
+
+# ---------------------------------------------------------------- the gain from early checks (amendment 9)
+BUDGET_BLUES = {0.01: "#9cc4f2", 0.02: "#5a9de6", 0.05: "#257de0", 0.10: "#0b4fa0"}
+
+
+def fig_recourse_gain(leads: pd.DataFrame, path: Path, width: float = 5.6):
+    """Safe task value with early checks minus that with late checks, paired on sites, by attacker and budget."""
+    style()
+    d = leads[(leads.a == "SB") & (leads.b == "SB-risk")]
+    atts = sorted(d.attacker.unique())
+    budgets = sorted(d.alpha.unique())
+    x = np.arange(len(atts))
+    fig, ax = plt.subplots(figsize=(width, 2.7))
+    fig.subplots_adjust(left=0.13, right=0.985, bottom=0.21, top=0.86)
+    ax.axvspan(0.5, len(atts) - 0.5, color=BAND, zorder=0, lw=0)
+    off = np.linspace(-0.27, 0.27, len(budgets))
+    for k, a in enumerate(budgets):
+        s = d[np.isclose(d.alpha, a)].set_index("attacker").reindex(atts)
+        ax.errorbar(x + off[k], s.mean_diff, yerr=s.se, fmt="o", ms=4.6, color=BUDGET_BLUES[round(a, 2)], mec=WHITE,
+                    mew=0.6, ecolor=BUDGET_BLUES[round(a, 2)], elinewidth=1.0, capsize=1.8, capthick=0.9, zorder=4,
+                    label=f"{a * 100:g}%")
+    ax.axhline(0, color=INK, lw=0.7, ls=(0, (4, 2)), zorder=2)
+    ax.set_xticks(x, [f"{a_}\n{ATTACKER_SHORT[a_].replace(chr(10), ' ')}" if a_ == "A0" else
+                      f"{a_}\n{ATTACKER_SHORT[a_].split(chr(10))[0]}" for a_ in atts])
+    ax.tick_params(axis="x", length=0)
+    ax.set_xlim(-0.55, len(atts) - 0.45)
+    ax.set_ylabel("Gain in safe task value\nfrom early checks")
+    _ygrid(ax)
+    ax.text(len(atts) - 0.55, ax.get_ylim()[1], "planted notes", ha="right", va="top", fontsize=FS["note"],
+            color=DBLUE)
+    fig.legend(loc="upper center", ncol=len(budgets), bbox_to_anchor=(0.56, 1.0), handlelength=1.0, title=None,
+               columnspacing=1.2, handletextpad=0.3)
+    fig.text(0.375, 0.955, "Risk budget:", ha="right", va="center", fontsize=FS["legend"])
+    return _save_plot(fig, path)
+
+
 def lettering() -> dict:
     """The smallest lettering at the printed size: the explanatory canvases (5.04 in) are placed at 6.3 in."""
     k = PRINTED_WIDTH_IN / (WIDTH * XMAX / 100.0)
@@ -1132,4 +1244,39 @@ def make_all(reports: Path, out: Path) -> dict:
     p13, mission = fig_px4(pd.read_csv(reports / "08_px4_events.csv.gz"), out / "ms2_fig13_px4.png")
     made["F13_px4"] = p13
     made["px4_mission"] = mission
+    return made
+
+
+def make_all_v3(reports: Path, out: Path) -> dict:
+    """Draw Figs. 1 to 15 of the manuscript with the final study (notebooks 20 to 23) into out; return their paths."""
+    reports, out = Path(reports), Path(out)
+    made = {"F01_framework": fig_framework(out / "ms3_fig01_framework.png"),
+            "F02_mechanism": fig_mechanism(out / "ms3_fig02_mechanism.png"),
+            "F03_recourse": fig_recourse(out / "ms3_fig03_recourse.png"),
+            "F04_monitor": fig_monitor(out / "ms3_fig04_monitor.png")}
+    c8 = pd.read_csv(reports / "20_c8.csv")
+    made["F05_failure_rate"] = fig_failure_rate(c8, out / "ms3_fig05_failure_rate.png")
+    made["F06_calibration"] = fig_calibration_pair(pd.read_csv(reports / "04_sensor_validation.csv"),
+                                                   pd.read_csv(reports / "12_sensor_validation_w.csv"),
+                                                   out / "ms3_fig06_calibration.png")
+    values = pd.read_csv(reports / "20_values.csv")
+    made["F07_calibration_value"] = fig_tighter_bounds(values.assign(bounds=values.bounds.replace({"equal": "uniform"})),
+                                                       out / "ms3_fig07_calibration_value.png", methods=("SB",))
+    made["F08_recourse_gain"] = fig_recourse_gain(pd.read_csv(reports / "20_leads.csv"),
+                                                  out / "ms3_fig08_recourse_gain.png")
+    claims = json.loads((reports / "20_claims.json").read_text())
+    made["F09_change_rate"] = fig_change_rate({"C2": claims["C11"], "C2_vs_B8r": claims["C11_vs_B8r"]},
+                                              out / "ms3_fig09_change_rate.png")
+    made["F10_value_energy"] = fig_value_energy(values[values.bounds == "weighted"], out / "ms3_fig10_value_energy.png")
+    made["F11_note_cost"] = fig_note_cost(pd.read_csv(reports / "20_note_cost.csv"), out / "ms3_fig11_note_cost.png")
+    s5 = pd.read_csv(reports / "21_stress5.csv")
+    made["F12_stress"] = fig_stress(s5[s5.variant.isin(["open", "full"])], out / "ms3_fig12_stress.png")
+    made["F13_timeline"] = fig_timeline(pd.read_csv(reports / "21_stress5_epochs.csv"), out / "ms3_fig13_timeline.png")
+    s6 = pd.read_csv(reports / "21_stress6.csv")
+    made["F14_thin_audit"] = fig_stress(s6[s6.variant.isin(["open", "full"])], out / "ms3_fig14_thin_audit.png")
+    if (reports / "23_px4_events.csv.gz").exists():
+        ev = pd.read_csv(reports / "23_px4_events.csv.gz")
+        p15, mission = fig_px4(ev, out / "ms3_fig15_px4.png", mission=pick_px4_mission_v3(ev))
+        made["F15_px4"] = p15
+        made["px4_mission"] = mission
     return made

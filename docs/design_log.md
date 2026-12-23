@@ -119,3 +119,17 @@ Build notes that do not change the plan. Changes to plan v2 are recorded in `ame
   optimality check with solver status, stress at both audit shares, model layer and PX4. Notebook 19 delivers the
   code, checks that `SB-risk` reproduces notebook 06, writes the development record and commits the freeze. The
   throwaway offline copy was recreated for the offline checks and is deleted again when they end.
+- Notebooks 19 to 23 (23 December 2026): notebook 19 on a high-memory CPU runtime found five blocks of notebook 06
+  identical with the new code (`SB-risk`, B8r, B5) and the development record equal to the numbers amendment 9 quotes;
+  freeze 5 committed (nb19) before any test-3 site existed. Notebook 20 flew the 797,000 missions of the test-3 grid
+  with no software error (nb20a) and then the planning-level optimality check (nb20b); notebook 21 flew the stress-5
+  and stress-6 runs; notebook 22 ran the model layer on a GPU and notebook 23 the PX4 missions. Notebooks 20 to 23
+  shared the repository on Drive on separate runtimes: the commit nb20a also carries `reports/22_notes_test.csv`,
+  which notebook 22 had already written in its Stage 2 and no later stage changes. The throwaway offline copy was
+  deleted when the offline checks ended.
+- Manuscript figures of the final study (23 December 2026). `src/ms_figures.py` gains `fig_recourse` (two timelines of
+  one mission: checks as late as possible against checks as early as possible), `fig_recourse_gain` (the paired gain
+  from early checks by attacker and budget) and `make_all_v3`, which draws Figs. 1 to 15 from the reports of notebooks
+  19 to 23 into `figures/ms3_fig01` to `ms3_fig15`; `fig_tighter_bounds` takes the methods to draw. `make_all` and the
+  figures of notebook 18 are unchanged. Notebook 24 also writes `results/numbers_5.json` and adds
+  `tests/test_ms_figures_v3.py`.
