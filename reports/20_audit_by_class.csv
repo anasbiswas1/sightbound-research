@@ -1,0 +1,5 @@
+class,audited,false_at_obs,misses,changed_within_h,eps_bound
+corridor_clear|pair,10905,2198,0,2203,0.0006916724759527
+no_cable|pair,49,49,0,49,0.0027920759676958
+pad_clear|pair,15697,5808,3,5826,0.000726740058833
+roof_safe|pair,3789,157,1,157,0.0007033479442544

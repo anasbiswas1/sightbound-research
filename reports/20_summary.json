@@ -1,0 +1,40 @@
+{
+  "missions": 797000,
+  "errors": 0,
+  "namespace": "sightbound-test-3",
+  "stranded_by_method": {
+    "B0": 0,
+    "B1": 2840,
+    "B2": 0,
+    "B3": 0,
+    "B5": 0,
+    "B6": 0,
+    "B7": 0,
+    "B8": 0,
+    "B8r": 0,
+    "SB": 0,
+    "SB-risk": 0
+  },
+  "missions_by_method": {
+    "B0": 28000,
+    "B1": 28000,
+    "B2": 28000,
+    "B3": 84000,
+    "B5": 84000,
+    "B6": 28000,
+    "B7": 28000,
+    "B8": 84000,
+    "B8r": 84000,
+    "SB": 84000,
+    "SB-risk": 84000
+  },
+  "max_risk_spent_minus_budget_SB": 0.0,
+  "audited_checks": 30440,
+  "audited_false_at_obs": 8212,
+  "audited_misses": 4,
+  "procedure_share_sb": {
+    "pair": 1.0
+  },
+  "plan_time_s_mean_SB": 0.008949999692894117,
+  "plans_per_mission_SB": 2.7643690476190477
+}
