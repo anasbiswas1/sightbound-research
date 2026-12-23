@@ -370,6 +370,8 @@ def run_px4_mission(site: Site, mission: Mission, alpha: float, bounds: Dict[str
                                "spent_before": before[2], "spent_after": round(st.risk.spent, 9)})
                 restarted = True
             inst = px4_instance(build_instance(site, mission, st, bounds))
+            inst.meta["schedule"] = config.SCHEDULE                     # amendment 9
+            inst.meta["headroom"] = config.RECOURSE_HEADROOM
             plan = plan_greedy(inst)
             res.n_plans += 1
             if plan.status == "infeasible" or not plan.tasks():

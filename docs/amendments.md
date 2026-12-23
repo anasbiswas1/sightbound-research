@@ -291,3 +291,48 @@ amendment 7 (`docs/preregistration_4.md`), on stress sites in a namespace never 
    above 1.1% over the whole run.
 4. **Code.** Additive (`config.py`, `runner.py`, `monitor.py`, `study3.py`): with the default audit share every block
    key, mission and monitor decision is unchanged, which notebook 16, Stage 2, checks against notebooks 06 and 15.
+
+## Amendment 9 (after notebook 18, development data only): recourse-first scheduling and the final study
+
+1. **Why.** In the first test the local policy with reuse (B8r, the stronger variant of B8) kept more safe task value
+   than SightBound under attackers A1 to A5 at a 10% budget (`reports/06_paired_all_cells.csv`). Two of those test
+   missions (sites 262 and 2612, A1, 10%) were replayed to see why. Everything below was then designed on development
+   sites only. The cause is the rule that picks the timing of a plan: of the feasible schedules of one task set the
+   greedy planner kept the one with the lowest risk, which flies each check as late as it can. When a late check finds
+   a planted hazard, no time is left to fly a substitute task.
+2. **The change (`planner_greedy._build`, `config.SCHEDULE = "recourse"`).** Of the feasible schedules of the chosen
+   task set, the planner keeps the one that starts every stop as early as it can, provided it fits the risk budget; if
+   none does, it keeps the lowest-risk schedule as before. The objective order is now value, then recourse time, then
+   risk, then energy. The gate, the ledger, the charges, Proposition 1 and Proposition 2 are untouched: the rule only
+   picks among plans the checker already accepts. The rule before this amendment stays in the code as method
+   `SB-risk` (`mission.run_method`), so "SB" in notebooks 02 to 18 is `SB-risk` from here on. B3 shares SightBound's
+   planner and so takes the new rule too; B8, B8r and the reference baselines plan one leg at a time and are unchanged.
+3. **Development record (notebook 19, Stage 3; 600 sites of `sightbound-dev-3`, seven attackers, four budgets, the
+   usage-weighted bounds of notebook 12; 100,800 missions).** First action of a mission, median: 89 s after take-off
+   with the new rule against 180.5 s with the old one (no attacker, 10% budget). Safe task value, new rule minus old:
+   higher in all 24 cells with an attacker (+0.05 to +0.37; pooled over A1 to A6: +0.10, +0.13, +0.26 and +0.27 at
+   budgets of 1%, 2%, 5% and 10%) and within noise without one (-0.04 to 0.00, |t| at most 1.5). Against B8r: the new
+   rule is ahead in all 28 cells (+0.12 to +1.05, t at least 4.0); the old rule was behind B8r in the 10 cells A1 to A5
+   at 5% and 10%. Missions that failed: 0.17%, 0.31%, 0.67% and 0.67% at the four budgets (old rule: 0.17%, 0.24%,
+   0.43%, 0.43%); the risk spent never passed the budget and no mission was stranded.
+4. **A variant that was tried and dropped.** Letting the early schedule use only a half or a quarter of the unspent
+   budget (`RECOURSE_HEADROOM`) gave up the gain at a 1% budget (2.98 against 3.09, mean over A1 to A6) and was no
+   better elsewhere, so the final rule uses the whole budget (headroom 1).
+5. **Overlap, stated before the test.** Keeping slack so that a plan can recover is standard practice in robust and
+   proactive scheduling. What is specific here is its use as an objective tier for evidence planning: the thing put
+   early is the check, so that a contradicted check leaves time to verify and fly a substitute.
+6. **New records per mission (`mission.Result`).** `first_action_s`, `n_checks_used` (checks that supported at least
+   one task leg) and `n_checks_shared` (checks that supported two or more), and for every task leg the record that
+   supported each fact it needed.
+7. **Reuse break-even (a remark for the paper, `study5.break_even`).** Two uses of one fact a gap g apart cost
+   `eps + lambda (g + d)` with one shared check and `2 eps + lambda d` with two, so sharing is cheaper exactly when
+   `g < eps / lambda`: about 15 s for a pad, 35 s for a corridor, 141 s for a roof and 47 min for a cable with the
+   paired look and the usage-weighted bounds.
+8. **The final study (`docs/preregistration_5.md`).** Because the planner changed, the evaluation is flown again with
+   the final planner on sites never used before: the test grid with the old rule as an ablation, a planning-level
+   optimality check that saves the solver's status, the stress runs at both audit shares, the model layer and the PX4
+   runs. The exact-planner missions of notebook 06 are not repeated: the exact planner minimises risk after value and
+   has no recourse tier, so it is compared at the planning level only.
+9. **Code.** `config.py`, `planner_greedy.py`, `mission.py`, `runner.py`, `px4_bridge.py` and the new `study5.py`;
+   `tests/test_recourse.py`. An instance without a rule keeps the old one, so every earlier module and test is
+   unchanged; notebook 19, Stage 2, checks that `SB-risk` reproduces missions of notebook 06 exactly.

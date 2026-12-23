@@ -147,3 +147,23 @@ STRESS3_MISSIONS = 2000
 # ---------------------------------------------------------------- thin audit (amendment 8, docs/preregistration_4.md)
 NS_STRESS4 = "sightbound-stress-4"       # generated only after docs/preregistration_4.md is committed
 THIN_AUDIT_SHARE = 0.02                  # 2 checks in 100 audited instead of 10 in 100
+
+# ---- Amendment 9 (recourse-first scheduling) and the final study, docs/preregistration_5.md ----
+SCHEDULE = "recourse"                    # greedy planner: among schedules of the chosen tasks, the one that starts
+                                         # every stop as early as it can; "risk" is the rule before amendment 9
+RECOURSE_HEADROOM = 1.0                  # share of the unspent budget the early schedule may use (1 = up to the budget)
+NS_DEV3 = "sightbound-dev-3"             # development sites of amendment 9
+DEV3_SITES = 600
+DEV3_HEADROOMS = (0.5, 0.25)             # development only
+NS_TEST3 = "sightbound-test-3"           # generated only after docs/preregistration_5.md is committed
+TEST3_SITES = 3000
+TEST3_REFERENCE_SITES = 1000
+TEST3_METHODS = ("SB", "SB-risk", "B3", "B5", "B8", "B8r")
+NS_STRESS5 = "sightbound-stress-5"       # 10 checks in 100 audited
+NS_STRESS6 = "sightbound-stress-6"       # 2 checks in 100 audited
+STRESS5_MISSIONS = 2000
+OPT_SITES = 100                          # planning-level optimality check: take-off instances of test-3 sites 0 to 99
+OPT_ATTACKERS = ("A0", "A1", "A5")
+OPT_TIME_LIMIT_S = 10.0
+OPT_WORKERS = 2
+LLM3_SITES = 600                         # model layer and PX4 runs of the final study: test-3 sites 0 to 599

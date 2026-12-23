@@ -47,6 +47,7 @@ class Block:
     namespace: str = config.NS_TEST
     rate_by_type: str = ""                     # amendment 7: JSON {fact type: change-envelope scale}, at least `rate`
     audit_share: float = 0.0                   # amendment 8: share of checks audited (0 = config.AUDIT_SHARE)
+    headroom: float = 0.0                      # amendment 9, development only: recourse headroom (0 = config value)
 
     @property
     def key(self) -> str:
@@ -56,6 +57,7 @@ class Block:
                 f"{'__tr' + str(self.truth_rate) if self.truth_rate else ''}"
                 f"{'__rt' + hashlib.sha1(self.rate_by_type.encode()).hexdigest()[:8] if self.rate_by_type else ''}"
                 f"{'__au' + str(self.audit_share) if self.audit_share else ''}"
+                f"{'__hr' + str(self.headroom) if self.headroom else ''}"
                 f"__{self.first}-{self.last}")
 
 
@@ -93,12 +95,14 @@ def _one(args) -> Tuple[dict, List[dict]]:
     if b.rate_by_type:                                         # amendment 7: a change-envelope scale per fact type
         per = json.loads(b.rate_by_type)
         lam = {t: max(b.rate, float(per.get(t, b.rate))) for t in config.PREDICATE_TYPES}
-    if b.method in ("SB", "B3", "SB-exact"):
+    if b.method in ("SB", "B3", "SB-exact", "SB-risk"):
         kw.update({"lam_scale": lam, "miss_scale": b.miss_scale, "eps_op": b.eps_op})
     elif b.method in ("B8", "B8r"):
         kw.update({"lam_scale": lam, "miss_scale": b.miss_scale})
     if b.method == "SB-exact":
         kw.update({"time_limit_s": config.EXACT_TIME_LIMIT_S, "workers": min(8, os.cpu_count() or 2)})
+    if b.headroom and b.method == "SB":
+        kw["headroom"] = b.headroom
     t0 = time.time()
     try:
         r = run_method(b.method, s2, m2, b.alpha, _BOUNDS, **kw)
@@ -126,7 +130,7 @@ def _one(args) -> Tuple[dict, List[dict]]:
             conf_h[s2.predicates[e["pid"]].ptype] += float(e["h"])
     row.update({f"conf_h_{t}": v for t, v in conf_h.items()})
     audit = []
-    if b.method in ("SB", "SB-exact"):
+    if b.method in ("SB", "SB-exact", "SB-risk"):
         for n_chk, e in enumerate(x for x in r.log if x["event"] == "check"):
             u = float(rng(config.NS_AUDIT, b.label, b.attacker, b.alpha, i, n_chk).random())
             if u >= (b.audit_share or config.AUDIT_SHARE):        # a thinner audit keeps a subset of the same draws

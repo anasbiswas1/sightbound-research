@@ -218,9 +218,16 @@ def _place_checks(inst: Instance, tasks_seq: List[str], procs: Dict[str, str], m
 
 
 def _build(inst: Instance, tasks_seq: List[str], procs: Dict[str, str], merge: Dict[str, int]) -> Optional[Plan]:
-    """Place checks on the early and on the late schedule, time each resulting route both ways, and keep the best
-    checked plan (feasible first, then risk, then energy)."""
-    best, best_key, last = None, None, None
+    """Place checks on the early and on the late schedule, time each resulting route both ways, and keep one checked
+    plan. inst.meta["schedule"] chooses which (amendment 9):
+    - "risk" (the rule before amendment 9, and the default for an instance that does not say): lowest risk, then energy.
+    - "recourse": a plan timed on the early schedule (every task at its earliest start) when one is feasible and its
+      risk is within inst.meta["headroom"] (default 1: any feasible one) of the budget the lowest-risk plan leaves;
+      lowest risk, then energy, among those. Otherwise the lowest-risk plan. Every task then ends as early as the
+      route allows, which leaves the most time to act on a check that comes back contradicted."""
+    mode = inst.meta.get("schedule", "risk")
+    headroom = float(inst.meta.get("headroom", 1.0))
+    feasible, last = [], None
     seqs = []
     for late in (False, True):
         seq = _place_checks(inst, tasks_seq, procs, merge, late)
@@ -238,10 +245,24 @@ def _build(inst: Instance, tasks_seq: List[str], procs: Dict[str, str], merge: D
                 plan.status = "infeasible"
                 last = plan
                 continue
-            key = (-plan.risk_ppm, -plan.energy_used)
-            if best is None or key > best_key:
-                best, best_key = plan, key
-    return best if best is not None else last
+            feasible.append((plan, not late))
+    if not feasible:
+        return last
+    best = None
+    for plan, _ in feasible:                                   # lowest risk, then energy (first found wins a tie)
+        if best is None or (-plan.risk_ppm, -plan.energy_used) > (-best.risk_ppm, -best.energy_used):
+            best = plan
+    if mode == "recourse":
+        cap = best.risk_ppm + headroom * max(0, inst.budget - best.risk_ppm)
+        early = None
+        for plan, is_early in feasible:
+            if is_early and plan.risk_ppm <= cap + 1e-9 and (
+                    early is None or (-plan.risk_ppm, -plan.energy_used) > (-early.risk_ppm, -early.energy_used)):
+                early = plan
+        if early is not None:
+            early.meta["schedule"] = "early"
+            return early
+    return best
 
 
 def _order(inst: Instance, keys: List[str]) -> List[str]:

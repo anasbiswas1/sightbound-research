@@ -1,0 +1,59 @@
+{
+  "missions": 100800,
+  "attacker_cells_new_rule_higher": 24,
+  "gain_range_attackers": [
+    0.051666666666666666,
+    0.37
+  ],
+  "gain_pooled_by_budget": {
+    "0.01": 0.09916666666666667,
+    "0.02": 0.1277777777777778,
+    "0.05": 0.2625,
+    "0.1": 0.265
+  },
+  "gain_no_attacker": [
+    -0.02,
+    -0.0433,
+    0.0,
+    -0.005
+  ],
+  "cells_ahead_of_B8r": 28,
+  "lead_over_B8r_range": [
+    0.12333333333333334,
+    1.0516666666666667
+  ],
+  "lead_over_B8r_min_t": 4.0039957483380855,
+  "old_rule_cells_behind_B8r": 10,
+  "first_action_median_s_A0_10pct": {
+    "SB": 89.0,
+    "SB-risk": 180.5
+  },
+  "failed_share_by_budget": {
+    "SB": [
+      0.00167,
+      0.0031,
+      0.00667,
+      0.00667
+    ],
+    "SB-risk": [
+      0.00167,
+      0.00238,
+      0.00429,
+      0.00429
+    ]
+  },
+  "max_risk_spent_minus_budget": 0.0,
+  "stranded": 0,
+  "one_percent_mean_A1_A6": {
+    "SB": 3.085277777777778,
+    "SB-h0.5": 2.980833333333333,
+    "SB-h0.25": 2.9822222222222217,
+    "SB-risk": 2.986111111111111
+  },
+  "break_even_gap_s": {
+    "pad_clear": 14.5,
+    "corridor_clear": 34.6,
+    "no_cable": 2792.1,
+    "roof_safe": 140.7
+  }
+}

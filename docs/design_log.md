@@ -111,3 +111,11 @@ Build notes that do not change the plan. Changes to plan v2 are recorded in `ame
   lettering of 8 pt or more in Arial or Liberation Sans; Figs. 6 and 7 are now placed at 5.6 in and 6.3 in so their
   keys sit beside the plot. Notebook 18 draws them into `figures/ms2_fig01` to `ms2_fig13` and adds
   `tests/test_ms_figures.py`; `src/paper_figures.py` is unchanged.
+- Recourse-first scheduling and the final study (23 December 2026, after a full review of the manuscript). The review
+  found B8r ahead of SightBound under A1 to A5 at a 10% budget in the first test. Replaying two of those missions
+  showed late checks leaving no time for a substitute task. Amendment 9 changes the schedule rule of the greedy planner
+  (development sites only: 600 sites of `sightbound-dev-3`), keeps the old rule as `SB-risk`, and adds per-mission
+  records of reuse and first action. `docs/preregistration_5.md` fixes the final study on fresh sites: test grid,
+  optimality check with solver status, stress at both audit shares, model layer and PX4. Notebook 19 delivers the
+  code, checks that `SB-risk` reproduces notebook 06, writes the development record and commits the freeze. The
+  throwaway offline copy was recreated for the offline checks and is deleted again when they end.

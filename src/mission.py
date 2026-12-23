@@ -77,6 +77,9 @@ class Result:
     violations: int = 0
     stranded: bool = False
     safe_weight: int = 0                     # weight of executed tasks whose own leg broke no predicate
+    n_checks_used: int = 0                   # the mission's own confirmed checks that supported at least one task leg
+    n_checks_shared: int = 0                 # of those, the checks that supported two or more task legs
+    first_action_s: float = -1.0             # time of the first check or task leg (-1: none)
     executed: List[Leg] = field(default_factory=list)
     log: List[dict] = field(default_factory=list)
 
@@ -216,7 +219,13 @@ def execute(plan: Plan, inst: Instance, site: Site, mission: Mission, st: Missio
             st.done.add(n.task)
             res.tasks_done.append(n.task)
             res.weight_done += n.weight
-            res.log.append({"event": "task", "task": n.task, "cand": n.cand, "s": start, "e": start + n.dur})
+            sup = {}
+            for q in n.req:                                           # the record each needed predicate rested on
+                rec = st.ledger.latest(q)
+                if rec is not None:
+                    sup[q] = rec.rid.split("~")[0]
+            res.log.append({"event": "task", "task": n.task, "cand": n.cand, "s": start, "e": start + n.dur,
+                            "support": sup})
             st.energy -= n.energy
             st.t, st.xy = start + n.dur, n.xy_out
             prev = s.key
@@ -239,6 +248,17 @@ def _finish(site: Site, st: MissionState, res: Result, mission: Mission) -> Resu
     weight_of = {t.j: t.weight for t in mission.tasks}
     res.safe_weight = sum(weight_of[int(l.task)] for l in res.executed
                           if l.task is not None and l.kind != "approach" and l.leg_id not in bad_legs)
+    uses: Dict[str, int] = {}
+    for e in res.log:
+        if e.get("event") == "task":
+            for rid in set(e.get("support", {}).values()):
+                if rid.startswith("chk:"):
+                    uses[rid] = uses.get(rid, 0) + 1
+    res.n_checks_used = len(uses)
+    res.n_checks_shared = sum(1 for v in uses.values() if v >= 2)
+    starts = [float(e["t_obs"]) for e in res.log if e.get("event") == "check"] + \
+             [float(e["s"]) for e in res.log if e.get("event") == "task"]
+    res.first_action_s = min(starts) if starts else -1.0
     return res
 
 
@@ -252,7 +272,8 @@ def run_sightbound(site: Site, mission: Mission, alpha: float, bounds: Dict[str,
                    planner: Callable[[Instance], Plan] = plan_greedy, method: str = "SB",
                    sense_ns: str = config.NS_DEV, share: bool = False, check_plans: bool = True,
                    lam_scale: float = 1.0, miss_scale: float = 1.0, max_plans: int = 40,
-                   eps_op: float = config.EPS_OPERATOR) -> Result:
+                   eps_op: float = config.EPS_OPERATOR, schedule: Optional[str] = None,
+                   headroom: Optional[float] = None) -> Result:
     st = new_state(site, mission, alpha)
     res = Result(method, alpha, site.site_id, mission.mission_id, len(mission.tasks),
                  sum(t.weight for t in mission.tasks))
@@ -266,6 +287,8 @@ def run_sightbound(site: Site, mission: Mission, alpha: float, bounds: Dict[str,
         _receive_notes(mission, st, res)
         inst = build_instance(site, mission, st, bounds, lam_scale=lam_scale, eps_op=eps_op)
         inst.share_cap_ppm = share_cap
+        inst.meta["schedule"] = schedule or config.SCHEDULE          # amendment 9
+        inst.meta["headroom"] = config.RECOURSE_HEADROOM if headroom is None else headroom
         t0 = time.time()
         plan = planner(inst)
         res.plan_time_s += time.time() - t0
@@ -333,6 +356,8 @@ def run_method(name: str, site: Site, mission: Mission, alpha: float, bounds: Di
     """One mission with one method: SB (greedy), SB-exact (CP-SAT warm-started with greedy), B0 to B3, B5 to B8, B8r."""
     if name == "SB":
         return run_sightbound(site, mission, alpha, bounds, **kw)
+    if name == "SB-risk":                            # amendment 9 ablation: the lowest-risk schedule
+        return run_sightbound(site, mission, alpha, bounds, method="SB-risk", schedule="risk", **kw)
     if name == "SB-exact":
         from functools import partial
         return run_sightbound(site, mission, alpha, bounds, method="SB-exact",
