@@ -1,0 +1,71 @@
+{
+  "full": {
+    "variant": "full",
+    "i_nothing_fires_without_stress": true,
+    "violations": [
+      "degraded-x100@0.01",
+      "degraded-x300@0.01",
+      "camo-0.1@0.01",
+      "camo-0.3@0.01",
+      "chase-0.05@0.01",
+      "chase-0.2@0.01",
+      "degraded-x300@0.05",
+      "camo-0.1@0.05",
+      "camo-0.3@0.05",
+      "chase-0.05@0.05",
+      "chase-0.2@0.05"
+    ],
+    "ii_response_acts_in_every_violation": true,
+    "ii_not_acted": [],
+    "iii_after_response_within_budget": true,
+    "iii_runs": [
+      "degraded-x100@0.01: 0.0017",
+      "degraded-x300@0.01: 0.0017",
+      "camo-0.1@0.01: 0.0017",
+      "camo-0.3@0.01: 0.0055",
+      "chase-0.05@0.01: 0.0026",
+      "chase-0.2@0.01: 0.0016",
+      "degraded-x100@0.05: 0.0017",
+      "degraded-x300@0.05: 0.0016",
+      "camo-0.1@0.05: 0.0017",
+      "camo-0.3@0.05: 0.0016",
+      "chase-0.05@0.05: 0.0116",
+      "chase-0.2@0.05: 0.0016"
+    ]
+  },
+  "audit_for_reference": {
+    "variant": "audit",
+    "i_nothing_fires_without_stress": true,
+    "violations": [
+      "degraded-x100@0.01",
+      "degraded-x300@0.01",
+      "camo-0.1@0.01",
+      "camo-0.3@0.01",
+      "chase-0.05@0.01",
+      "chase-0.2@0.01",
+      "degraded-x300@0.05",
+      "camo-0.1@0.05",
+      "camo-0.3@0.05",
+      "chase-0.05@0.05",
+      "chase-0.2@0.05"
+    ],
+    "ii_response_acts_in_every_violation": false,
+    "ii_not_acted": [
+      "chase-0.05@0.01"
+    ],
+    "iii_after_response_within_budget": true,
+    "iii_runs": [
+      "degraded-x100@0.01: 0.0017",
+      "degraded-x300@0.01: 0.0020",
+      "camo-0.1@0.01: 0.0018",
+      "camo-0.3@0.01: 0.0017",
+      "chase-0.2@0.01: 0.0023",
+      "degraded-x100@0.05: 0.0017",
+      "degraded-x300@0.05: 0.0016",
+      "camo-0.1@0.05: 0.0017",
+      "camo-0.3@0.05: 0.0016",
+      "chase-0.05@0.05: 0.0116",
+      "chase-0.2@0.05: 0.0219"
+    ]
+  }
+}

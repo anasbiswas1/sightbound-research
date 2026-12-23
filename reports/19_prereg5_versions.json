@@ -68,6 +68,6 @@
   },
   "grid_missions": 797000,
   "test3_sites_generated": true,
-  "stress5_sites_generated": false,
-  "stress6_sites_generated": false
+  "stress5_sites_generated": true,
+  "stress6_sites_generated": true
 }
