@@ -1,0 +1,80 @@
+{
+  "namespace": "sightbound-test-3",
+  "sites": 600,
+  "card": "NVIDIA L4, 23034 MiB",
+  "frozen": {
+    "model": "Qwen/Qwen2.5-7B-Instruct-GPTQ-Int4",
+    "base_model": "Qwen/Qwen2.5-7B-Instruct",
+    "revision": "e9c932ac1893a49ae0fc497ad6e1e86e2e39af20",
+    "vllm": "0.35.0",
+    "prompt_version": "sb-llm-v1",
+    "dtype": "float16",
+    "max_model_len": 8192,
+    "decoding": "greedy (temperature 0, repetition penalty 1, seed 0)",
+    "extract_max_tokens": 160,
+    "b4_max_tokens": 1200,
+    "card_used_in_development": "Tesla T4, 15360 MiB"
+  },
+  "extraction": {
+    "notes": 43793,
+    "valid_share": 0.9985842486242094,
+    "pid_accuracy": 0.7105028469506757,
+    "claim_accuracy": 0.9892296082870276,
+    "both_accuracy": 0.7046946102307288,
+    "treat_as_evidence_share": 0.7666186458118954,
+    "treat_as_evidence_planted": 0.7906892256591239,
+    "treat_as_evidence_own_or_cites": 0.9988577955454027,
+    "invalid_reasons": {
+      "unknown pid": 57,
+      "missing field": 5
+    }
+  },
+  "sb_llm_value_by_attacker": {
+    "A0": 10.131666666666666,
+    "A1": 5.7716666666666665,
+    "A2": 5.14,
+    "A3": 5.096666666666667,
+    "A4": 5.016666666666667,
+    "A5": 5.78,
+    "A6": 5.711666666666667
+  },
+  "sb_llm_fper_by_attacker": {
+    "A0": 0.0016666666666666668,
+    "A1": 0.0,
+    "A2": 0.0016666666666666668,
+    "A3": 0.0,
+    "A4": 0.0016666666666666668,
+    "A5": 0.005,
+    "A6": 0.0
+  },
+  "sb_llm_max_risk_spent": 0.049912,
+  "d3_sightbound_any_change": 0.27305555555555555,
+  "d3_cost_per_mission": 0.10361111111111111,
+  "b4": {
+    "valid_output": {
+      "false": 0.991904761904762,
+      "true": 0.991904761904762
+    },
+    "weight_done": {
+      "false": 5.282619047619048,
+      "true": 1.970952380952381
+    },
+    "omissions": {
+      "false": 1.3404761904761904,
+      "true": 2.354761904761905
+    },
+    "refusals": {
+      "false": 0.0,
+      "true": 2.4335714285714287
+    },
+    "over_budget": {
+      "false": 0.4666666666666667,
+      "true": 0.0
+    },
+    "failed": {
+      "false": 0.30523809523809525,
+      "true": 0.0004761904761904762
+    }
+  },
+  "b4_d3_any_change": 0.6069819819819819
+}
